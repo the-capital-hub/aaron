@@ -1,8 +1,10 @@
 
 .aaron-hero {
-  --hero-navy: #06172d;
-  --hero-gold: #e5b84f;
-  --hero-gold-dark: #c5a15a;
+  --hero-black: #111111;
+  --hero-dark: #080808;
+  --hero-orange: #FF9417;
+  --hero-orange-light: #FFB04D;
+  --hero-orange-dark: #E77C00;
 
   position: relative;
   width: 100%;
@@ -12,8 +14,8 @@
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: var(--hero-navy);
-  color: #ffffff;
+  background: rgba(0, 0, 0, 0.155);
+  color: #FFFFFF;
 }
 
 .aaron-hero,
@@ -38,7 +40,7 @@
   object-position: center center;
 }
 
-/* NAVY BLENDING */
+/* BLACK INDUSTRIAL OVERLAY */
 
 .aaron-hero-overlay {
   position: absolute;
@@ -48,18 +50,18 @@
   background:
     linear-gradient(
       90deg,
-      #06172d 0%,
-      #06172d 29%,
-      rgba(6, 23, 45, 0.96) 36%,
-      rgba(6, 23, 45, 0.78) 44%,
-      rgba(6, 23, 45, 0.25) 61%,
-      rgba(6, 23, 45, 0.02) 78%
+      #080808 0%,
+      #080808 25%,
+      rgba(8, 8, 8, 0.96) 36%,
+      rgba(8, 8, 8, 0.82) 47%,
+      rgba(8, 8, 8, 0.35) 65%,
+      rgba(8, 8, 8, 0.08) 85%
     ),
     linear-gradient(
       0deg,
-      rgba(6, 23, 45, 0.55) 0%,
-      transparent 35%,
-      rgba(6, 23, 45, 0.08) 100%
+      rgba(8, 8, 8, 0.62) 0%,
+      transparent 40%,
+      rgba(8, 8, 8, 0.12) 100%
     );
 }
 
@@ -71,13 +73,13 @@
   background:
     linear-gradient(
       90deg,
-      rgba(3, 14, 28, 0.25),
+      rgba(0, 0, 0, 0.3),
       transparent 75%
     ),
     linear-gradient(
       0deg,
-      rgba(3, 14, 28, 0.38),
-      transparent 35%
+      rgba(0, 0, 0, 0.4),
+      transparent 40%
     );
 }
 
@@ -92,8 +94,8 @@
   z-index: -1;
   pointer-events: none;
   border-radius: 50%;
-  background: rgba(197, 161, 90, 0.09);
-  filter: blur(100px);
+  background: rgba(255, 148, 23, 0.13);
+  filter: blur(110px);
 }
 
 .aaron-hero-grid {
@@ -101,10 +103,10 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.07;
   background-image:
-    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
   background-size: 65px 65px;
   mask-image: linear-gradient(90deg, black, transparent 65%);
 }
@@ -132,7 +134,7 @@
   align-items: center;
   gap: 14px;
   margin-bottom: 27px;
-  color: #f0c45b;
+  color: var(--hero-orange);
   font-family: "Manrope", sans-serif;
   font-size: 13px;
   font-weight: 800;
@@ -141,21 +143,21 @@
 
 .aaron-eyebrow-line {
   width: 48px;
-  height: 1px;
-  background: var(--hero-gold);
-  box-shadow: 0 0 12px rgba(229, 184, 79, 0.65);
+  height: 2px;
+  background: var(--hero-orange);
+  box-shadow: 0 0 12px rgba(255, 148, 23, 0.65);
 }
 
 /* HEADLINE */
 
 .aaron-hero-heading {
   margin: 0 0 25px;
-  color: #ffffff;
-  font-family: "Playfair Display", serif;
+  color: #FFFFFF;
+  font-family: "Manrope", sans-serif;
   font-size: clamp(44px, 4.65vw, 68px);
   line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -1.5px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
 }
 
 .heading-line {
@@ -170,8 +172,8 @@
 
 .heading-changing-word {
   display: inline-block;
-  color: var(--hero-gold);
-  text-shadow: 0 0 22px rgba(229, 184, 79, 0.16);
+  color: var(--hero-orange);
+  text-shadow: 0 0 25px rgba(255, 148, 23, 0.22);
   animation: aaronWordReveal 0.7s ease both;
 }
 
@@ -180,7 +182,7 @@
 .aaron-hero-description {
   max-width: 590px;
   margin: 0 0 34px;
-  color: #e0e5ec;
+  color: #E2E2E2;
   font-family: "Manrope", sans-serif;
   font-size: 15px;
   line-height: 1.85;
@@ -204,21 +206,25 @@
   align-items: center;
   justify-content: center;
   gap: 15px;
-  border: 1px solid #f0c45b;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #ffe18a, #e5a91f);
-  color: #101b2a;
+  border: 1px solid var(--hero-orange);
+  border-radius: 8px;
+  background: var(--hero-orange);
+  color: #111111;
   text-decoration: none;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 8px 30px rgba(229, 184, 79, 0.22);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 30px rgba(255, 148, 23, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .aaron-btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(229, 184, 79, 0.35);
+  background: var(--hero-orange-light);
+  box-shadow: 0 12px 35px rgba(255, 148, 23, 0.35);
 }
 
 .aaron-btn-primary svg {
@@ -236,20 +242,24 @@
   align-items: center;
   justify-content: center;
   gap: 13px;
-  border: 1px solid #d99d25;
-  border-radius: 11px;
-  color: #ffffff;
-  background: rgba(5, 20, 39, 0.35);
+  border: 1px solid rgba(255, 148, 23, 0.75);
+  border-radius: 8px;
+  color: #FFFFFF;
+  background: rgba(17, 17, 17, 0.55);
   text-decoration: none;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
   font-weight: 700;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .aaron-btn-outline:hover {
-  background: rgba(229, 184, 79, 0.12);
-  color: var(--hero-gold);
+  background: rgba(255, 148, 23, 0.14);
+  border-color: var(--hero-orange);
+  color: var(--hero-orange-light);
 }
 
 .aaron-play-icon {
@@ -258,10 +268,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--hero-gold);
+  border: 1px solid var(--hero-orange);
   border-radius: 50%;
-  color: var(--hero-gold);
-  font-size: 10px;
+  color: var(--hero-orange);
+  font-size: 12px;
 }
 
 /* FEATURE COLUMNS */
@@ -282,7 +292,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 9px;
-  color: #ffffff;
+  color: #FFFFFF;
   text-align: center;
   font-family: "Manrope", sans-serif;
   font-size: 13px;
@@ -295,16 +305,16 @@
 }
 
 .aaron-feature + .aaron-feature {
-  border-left: 1px solid rgba(229, 184, 79, 0.55);
+  border-left: 1px solid rgba(255, 148, 23, 0.5);
 }
 
 .aaron-feature-icon {
-  color: var(--hero-gold);
+  color: var(--hero-orange);
   font-size: 29px;
-  filter: drop-shadow(0 0 8px rgba(229, 184, 79, 0.18));
+  filter: drop-shadow(0 0 8px rgba(255, 148, 23, 0.2));
 }
 
-/* GOLD WAVE */
+/* ORANGE WAVE */
 
 .aaron-hero-wave {
   position: absolute;
@@ -323,7 +333,7 @@
 
 .wave-line {
   fill: none;
-  stroke: #d6a63f;
+  stroke: var(--hero-orange);
   stroke-width: 1.1;
 }
 
@@ -355,7 +365,7 @@
   align-items: center;
   gap: 7px;
   transform: translateX(-50%);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .aaron-scroll-mouse {
@@ -364,7 +374,7 @@
   display: flex;
   justify-content: center;
   padding-top: 6px;
-  border: 1px solid #ffffff;
+  border: 1px solid #FFFFFF;
   border-radius: 12px;
 }
 
@@ -372,19 +382,19 @@
   width: 3px;
   height: 6px;
   border-radius: 5px;
-  background: var(--hero-gold);
+  background: var(--hero-orange);
   animation: aaronScroll 1.4s infinite;
 }
 
 .aaron-scroll-text {
   font-family: "Manrope", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .aaron-scroll-arrows {
-  color: var(--hero-gold);
+  color: var(--hero-orange);
   font-size: 25px;
   line-height: 0.7;
 }
@@ -457,12 +467,16 @@
     background:
       linear-gradient(
         90deg,
-        #06172d 0%,
-        rgba(6, 23, 45, 0.96) 35%,
-        rgba(6, 23, 45, 0.72) 57%,
-        rgba(6, 23, 45, 0.12) 100%
+        #080808 0%,
+        rgba(8, 8, 8, 0.96) 35%,
+        rgba(8, 8, 8, 0.76) 57%,
+        rgba(8, 8, 8, 0.16) 100%
       ),
-      linear-gradient(0deg, rgba(6, 23, 45, 0.5), transparent 60%);
+      linear-gradient(
+        0deg,
+        rgba(8, 8, 8, 0.5),
+        transparent 60%
+      );
   }
 }
 
@@ -487,13 +501,13 @@
     background:
       linear-gradient(
         90deg,
-        rgba(6, 23, 45, 0.96),
-        rgba(6, 23, 45, 0.78)
+        rgba(8, 8, 8, 0.97),
+        rgba(8, 8, 8, 0.82)
       ),
       linear-gradient(
         0deg,
-        rgba(6, 23, 45, 0.75),
-        rgba(6, 23, 45, 0.2)
+        rgba(8, 8, 8, 0.78),
+        rgba(8, 8, 8, 0.25)
       );
   }
 
@@ -609,5 +623,11 @@
   .heading-changing-word,
   .aaron-scroll-mouse span {
     animation: none !important;
+  }
+
+  .aaron-btn-primary,
+  .aaron-btn-outline,
+  .aaron-btn-primary svg {
+    transition: none !important;
   }
 }

@@ -1,22 +1,27 @@
 
+/* =========================================
+   MAC ELEVATOR
+   PREMIUM ORANGE EYEBROW
+========================================= */
+
 .eyebrow-creative {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 11px;
   width: fit-content;
+  max-width: 100%;
   overflow: hidden;
-
   padding: 11px 19px;
 
-  border: 1px solid rgba(197, 161, 90, 0.55);
+  border: 1px solid rgba(255, 148, 23, 0.55);
   border-radius: 50px;
 
   background: linear-gradient(
     110deg,
-    rgba(197, 161, 90, 0.05),
-    rgba(229, 184, 79, 0.14),
-    rgba(197, 161, 90, 0.05)
+    rgba(255, 148, 23, 0.04),
+    rgba(255, 148, 23, 0.13),
+    rgba(255, 148, 23, 0.04)
   );
 
   backdrop-filter: blur(10px);
@@ -24,7 +29,7 @@
   animation: capsuleReveal 0.9s cubic-bezier(.2,.8,.2,1) both;
 }
 
-/* GOLDEN BORDER LIGHT */
+/* ORANGE BORDER LIGHT */
 
 .eyebrow-creative::before {
   content: "";
@@ -36,8 +41,8 @@
   background: linear-gradient(
     110deg,
     transparent 15%,
-    #fff0b5 45%,
-    #c5a15a 55%,
+    #FFD19A 45%,
+    #FF9417 55%,
     transparent 80%
   );
 
@@ -61,11 +66,11 @@
   height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #f4cd76;
+  background: #FFB04D;
 
   box-shadow:
-    0 0 5px #e5b84f,
-    0 0 12px rgba(229, 184, 79, 0.65);
+    0 0 5px #FF9417,
+    0 0 12px rgba(255, 148, 23, 0.65);
 
   animation: dotPulse 2s ease-in-out infinite;
 }
@@ -76,7 +81,7 @@
   position: relative;
   z-index: 1;
 
-  color: #e5b84f;
+  color: #E77C00;
 
   font-family: "Manrope", sans-serif;
   font-size: 12px;
@@ -101,7 +106,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 235, 180, 0.22),
+    rgba(255, 255, 255, 0.45),
     transparent
   );
 
@@ -163,21 +168,35 @@
   0%, 100% {
     transform: scale(1);
     opacity: 1;
-    box-shadow: 0 0 5px #e5b84f, 0 0 12px rgba(229,184,79,.5);
+    box-shadow:
+      0 0 5px #FF9417,
+      0 0 12px rgba(255, 148, 23, 0.5);
   }
 
   50% {
     transform: scale(1.3);
     opacity: 0.7;
-    box-shadow: 0 0 10px #e5b84f, 0 0 19px rgba(229,184,79,.7);
+    box-shadow:
+      0 0 10px #FF9417,
+      0 0 19px rgba(255, 148, 23, 0.7);
   }
 }
 
 /* HOVER */
 
 .eyebrow-creative:hover {
-  background: rgba(197, 161, 90, 0.15);
-  box-shadow: 0 0 22px rgba(197, 161, 90, 0.13);
+  background: rgba(255, 148, 23, 0.13);
+  box-shadow: 0 0 22px rgba(255, 148, 23, 0.15);
+}
+
+/* DARK BACKGROUND SUPPORT */
+
+.section-dark .eyebrow-text {
+  color: #FFB04D;
+}
+
+.section-dark .eyebrow-creative {
+  background: rgba(255, 148, 23, 0.08);
 }
 
 /* MOBILE */

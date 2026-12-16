@@ -1,17 +1,18 @@
 
 /* ============================================
-   AARON ELEVATORS
-   PREMIUM ARCHITECTURAL FOOTER
-   NAVY + GOLD FUSION
+   MAC ELEVATOR
+   PREMIUM INDUSTRIAL FOOTER
+   ORANGE + BLACK + WHITE
 ============================================ */
 
 .aaron-footer {
-  --af-navy: #061A32;
-  --af-deep: #031326;
-  --af-gold: #E5B84F;
-  --af-gold-light: #FFD979;
-  --af-white: #F6F7FA;
-  --af-muted: #B8C5D6;
+  --af-black: #111111;
+  --af-deep: #080808;
+  --af-orange: #FF9417;
+  --af-orange-light: #FFB04D;
+  --af-white: #FFFFFF;
+  --af-muted: #BDBDBD;
+  --af-border: rgba(255, 148, 23, 0.24);
 
   position: relative;
   isolation: isolate;
@@ -20,19 +21,19 @@
   background:
     radial-gradient(
       ellipse at 50% 0%,
-      rgba(23, 63, 108, 0.24),
+      rgba(255, 148, 23, 0.10),
       transparent 55%
     ),
     linear-gradient(
       115deg,
-      #071D37 0%,
-      #04162B 48%,
-      #061B34 100%
+      #171717 0%,
+      #0B0B0B 48%,
+      #151515 100%
     );
   font-family: var(--font-body);
 }
 
-/* ARCHITECTURAL BACKGROUND DETAILS */
+/* BACKGROUND DETAILS */
 
 .aaron-footer::before {
   content: "";
@@ -40,11 +41,11 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.23;
+  opacity: 0.18;
   background-image:
     radial-gradient(
       circle at 20% 20%,
-      rgba(229, 184, 79, 0.13) 1px,
+      rgba(255, 148, 23, 0.18) 1px,
       transparent 1.5px
     );
   background-size: 35px 35px;
@@ -76,7 +77,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(229, 184, 79, 0.5),
+    rgba(255, 148, 23, 0.55),
     transparent
   );
 }
@@ -115,7 +116,7 @@
 
 .af-tagline {
   margin-bottom: 13px;
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 800;
@@ -145,10 +146,10 @@
   height: 43px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--af-gold);
+  border: 1px solid var(--af-orange);
   border-radius: 50%;
   color: var(--af-white);
-  background: rgba(229, 184, 79, 0.025);
+  background: rgba(255, 148, 23, 0.04);
   font-size: 17px;
   transition:
     color 0.35s ease,
@@ -158,9 +159,9 @@
 }
 
 .af-socials a:hover {
-  color: var(--af-deep);
-  background: var(--af-gold);
-  box-shadow: 0 0 18px rgba(229, 184, 79, 0.35);
+  color: var(--af-black);
+  background: var(--af-orange);
+  box-shadow: 0 0 18px rgba(255, 148, 23, 0.35);
   transform: translateY(-4px);
 }
 
@@ -169,7 +170,7 @@
 .af-column {
   min-width: 0;
   padding-inline: 20px;
-  border-left: 1px solid rgba(229, 184, 79, 0.3);
+  border-left: 1px solid var(--af-border);
 }
 
 .af-heading {
@@ -184,10 +185,11 @@
   position: relative;
   display: block;
   width: 75px;
-  height: 2px;
+  height: 3px;
   margin-bottom: 15px;
   overflow: hidden;
-  background: rgba(229, 184, 79, 0.3);
+  background: rgba(255, 148, 23, 0.25);
+  border-radius: 10px;
 }
 
 .af-heading-line::after {
@@ -197,11 +199,11 @@
   width: 45%;
   background: linear-gradient(
     90deg,
-    var(--af-gold),
-    var(--af-gold-light),
-    var(--af-gold)
+    var(--af-orange),
+    var(--af-orange-light),
+    var(--af-orange)
   );
-  box-shadow: 0 0 10px var(--af-gold);
+  box-shadow: 0 0 10px var(--af-orange);
   animation: afHeadingLight 3s ease-in-out infinite alternate;
 }
 
@@ -243,13 +245,13 @@
 
 .af-links a svg {
   flex-shrink: 0;
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 13px;
   transition: transform 0.3s ease;
 }
 
 .af-links a:hover {
-  color: var(--af-gold-light);
+  color: var(--af-orange-light);
   transform: translateX(4px);
 }
 
@@ -262,7 +264,7 @@
 .af-office {
   min-width: 0;
   padding-left: 24px;
-  border-left: 1px solid rgba(229, 184, 79, 0.3);
+  border-left: 1px solid var(--af-border);
 }
 
 .af-office-heading {
@@ -279,28 +281,28 @@
 }
 
 .af-office-heading svg {
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 19px;
 }
 
 .af-office-heading strong {
-  color: var(--af-gold);
+  color: var(--af-orange);
 }
 
 .af-office-card {
   position: relative;
   padding: 13px;
-  border: 1px solid rgba(229, 184, 79, 0.6);
-  border-radius: 15px;
-  background: rgba(3, 19, 38, 0.48);
+  border: 1px solid rgba(255, 148, 23, 0.48);
+  border-radius: 12px;
+  background: rgba(8, 8, 8, 0.65);
   transition:
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
 .af-office-card:hover {
-  border-color: var(--af-gold-light);
-  box-shadow: 0 0 24px rgba(229, 184, 79, 0.08);
+  border-color: var(--af-orange-light);
+  box-shadow: 0 0 24px rgba(255, 148, 23, 0.09);
 }
 
 .af-contact-row {
@@ -309,7 +311,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  border-bottom: 1px solid rgba(229, 184, 79, 0.2);
+  border-bottom: 1px solid var(--af-border);
 }
 
 .af-contact-row:last-of-type {
@@ -322,11 +324,11 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 19px;
-  border: 1px solid rgba(229, 184, 79, 0.4);
+  border: 1px solid rgba(255, 148, 23, 0.4);
   border-radius: 50%;
-  background: rgba(229, 184, 79, 0.06);
+  background: rgba(255, 148, 23, 0.07);
 }
 
 .af-contact-row p,
@@ -347,7 +349,7 @@
 }
 
 .af-contact-row a:hover {
-  color: var(--af-gold-light);
+  color: var(--af-orange-light);
 }
 
 .af-phone-list {
@@ -365,7 +367,7 @@
 .af-phone-list span {
   width: 1px;
   height: 19px;
-  background: var(--af-gold);
+  background: var(--af-orange);
 }
 
 /* MAP */
@@ -375,9 +377,9 @@
   height: 130px;
   margin-top: 12px;
   overflow: hidden;
-  border: 1px solid rgba(229, 184, 79, 0.55);
-  border-radius: 11px;
-  background: #142B46;
+  border: 1px solid rgba(255, 148, 23, 0.45);
+  border-radius: 9px;
+  background: #202020;
 }
 
 .af-map iframe {
@@ -398,11 +400,11 @@
   align-items: center;
   gap: 9px;
   border-radius: 25px;
-  color: var(--af-deep);
+  color: var(--af-black);
   background: linear-gradient(
     110deg,
-    #F0C75F,
-    #FFD979
+    #FF9417,
+    #FFB04D
   );
   font-size: 12px;
   font-weight: 800;
@@ -411,7 +413,7 @@
 }
 
 .af-map-button:hover {
-  box-shadow: 0 0 20px rgba(229, 184, 79, 0.4);
+  box-shadow: 0 0 20px rgba(255, 148, 23, 0.4);
   transform: translateY(-2px);
 }
 
@@ -420,12 +422,12 @@
 .af-network {
   position: relative;
   padding-block: 15px;
-  border-bottom: 1px solid rgba(229, 184, 79, 0.55);
+  border-bottom: 1px solid rgba(255, 148, 23, 0.45);
   background: linear-gradient(
     90deg,
-    rgba(3, 19, 38, 0.5),
-    rgba(15, 43, 72, 0.25),
-    rgba(3, 19, 38, 0.5)
+    rgba(8, 8, 8, 0.5),
+    rgba(35, 25, 15, 0.3),
+    rgba(8, 8, 8, 0.5)
   );
   isolation: isolate;
 }
@@ -441,9 +443,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--af-gold),
-    #FFF0BB,
-    var(--af-gold),
+    var(--af-orange),
+    #FFD2A0,
+    var(--af-orange),
     transparent
   );
   background-size: 200% 100%;
@@ -451,8 +453,12 @@
 }
 
 @keyframes afBorderFlow {
-  from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
 }
 
 .af-network-top {
@@ -470,7 +476,7 @@
 }
 
 .af-india-icon {
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 35px;
   flex-shrink: 0;
 }
@@ -478,7 +484,7 @@
 .af-network-divider {
   width: 1px;
   height: 35px;
-  background: var(--af-gold);
+  background: var(--af-orange);
 }
 
 .af-network-title h3 {
@@ -489,7 +495,7 @@
 }
 
 .af-network-title h3 strong {
-  color: var(--af-gold);
+  color: var(--af-orange);
 }
 
 .af-network-benefits {
@@ -509,14 +515,14 @@
 }
 
 .af-network-benefits span svg {
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 16px;
 }
 
 .af-network-benefits > i {
   width: 1px;
   height: 20px;
-  background: rgba(229, 184, 79, 0.65);
+  background: rgba(255, 148, 23, 0.65);
 }
 
 /* CITIES */
@@ -538,16 +544,16 @@
 }
 
 .af-city-list span:hover {
-  color: var(--af-gold-light);
+  color: var(--af-orange-light);
 }
 
 .af-city-separator {
-  color: var(--af-gold);
+  color: var(--af-orange);
   font-size: 12px;
   font-style: normal;
 }
 
-/* ARCHITECTURAL SKYLINE AND GOLD WAVES */
+/* INDUSTRIAL ARCHITECTURAL DETAIL */
 
 .aaron-footer::after {
   content: "";
@@ -557,15 +563,15 @@
   bottom: 42px;
   width: 270px;
   height: 180px;
-  opacity: 0.42;
+  opacity: 0.35;
   pointer-events: none;
   background-repeat: no-repeat;
   background-position: right bottom;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180' fill='none' stroke='%23E5B84F' stroke-width='1.2'%3E%3Cpath d='M0 175h300 M10 175v-45h20v45 M30 175v-75h28v75 M37 100V75h14v25 M58 175v-55h20v55 M78 175V65h32v110 M86 65V45h16v20 M110 175v-90h24v90 M134 175v-50h27v50 M161 175V50h30v125 M169 50V25h14v25 M191 175v-72h25v72 M216 175V85h28v90 M225 85V62h10v23 M244 175v-50h24v50 M268 175v-88h20v88'/%3E%3Cpath d='M5 130l10-12 10 12 M80 65l14-18 14 18 M161 50l15-22 15 22 M216 85l14-20 14 20 M0 179c70-25 130-20 190-4s80 5 110-12'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180' fill='none' stroke='%23FF9417' stroke-width='1.2'%3E%3Cpath d='M0 175h300 M10 175v-45h20v45 M30 175v-75h28v75 M37 100V75h14v25 M58 175v-55h20v55 M78 175V65h32v110 M86 65V45h16v20 M110 175v-90h24v90 M134 175v-50h27v50 M161 175V50h30v125 M169 50V25h14v25 M191 175v-72h25v72 M216 175V85h28v90 M225 85V62h10v23 M244 175v-50h24v50 M268 175v-88h20v88'/%3E%3Cpath d='M5 130l10-12 10 12 M80 65l14-18 14 18 M161 50l15-22 15 22 M216 85l14-20 14 20 M0 179c70-25 130-20 190-4s80 5 110-12'/%3E%3C/svg%3E");
 }
 
-/* BOTTOM GOLD WAVE */
+/* BOTTOM WAVE */
 
 .af-network::before {
   content: "";
@@ -575,12 +581,12 @@
   width: 100%;
   height: 50px;
   z-index: -1;
-  opacity: 0.38;
+  opacity: 0.28;
   pointer-events: none;
   background-repeat: no-repeat;
   background-position: bottom;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' fill='none' stroke='%23E5B84F' stroke-width='1'%3E%3Cpath d='M0 60C180 15 270 15 450 60s270 35 450-5 270-65 540-20'/%3E%3Cpath d='M0 70C180 25 270 25 450 70s270 35 450-5 270-65 540-20' opacity='.5'/%3E%3Cpath d='M0 80C180 35 270 35 450 80s270 35 450-5 270-65 540-20' opacity='.3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' fill='none' stroke='%23FF9417' stroke-width='1'%3E%3Cpath d='M0 60C180 15 270 15 450 60s270 35 450-5 270-65 540-20'/%3E%3Cpath d='M0 70C180 25 270 25 450 70s270 35 450-5 270-65 540-20' opacity='.5'/%3E%3Cpath d='M0 80C180 35 270 35 450 80s270 35 450-5 270-65 540-20' opacity='.3'/%3E%3C/svg%3E");
 }
 
 /* COPYRIGHT */
@@ -588,7 +594,7 @@
 .af-bottom {
   position: relative;
   padding-block: 12px;
-  background: rgba(2, 15, 29, 0.78);
+  background: rgba(5, 5, 5, 0.85);
 }
 
 .af-bottom-inner {
@@ -617,13 +623,13 @@
 }
 
 .af-legal a:hover {
-  color: var(--af-gold-light);
+  color: var(--af-orange-light);
 }
 
 .af-legal > span {
   width: 1px;
   height: 19px;
-  background: var(--af-gold);
+  background: var(--af-orange);
 }
 
 .af-back-top {
@@ -632,18 +638,18 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 1px solid var(--af-gold);
-  border-radius: 12px;
-  color: var(--af-gold);
+  border: 1px solid var(--af-orange);
+  border-radius: 9px;
+  color: var(--af-orange);
   background: transparent;
   font-size: 17px;
   transition: all 0.35s ease;
 }
 
 .af-back-top:hover {
-  color: var(--af-deep);
-  background: var(--af-gold);
-  box-shadow: 0 0 18px rgba(229, 184, 79, 0.35);
+  color: var(--af-black);
+  background: var(--af-orange);
+  box-shadow: 0 0 18px rgba(255, 148, 23, 0.35);
   transform: translateY(-3px);
 }
 
@@ -659,7 +665,7 @@
     grid-column: 1 / -1;
     padding: 20px 0 0;
     border-left: none;
-    border-top: 1px solid rgba(229, 184, 79, 0.3);
+    border-top: 1px solid var(--af-border);
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 0 20px;
@@ -693,7 +699,7 @@
   .af-brand {
     grid-column: 1 / -1;
     padding-bottom: 18px;
-    border-bottom: 1px solid rgba(229, 184, 79, 0.3);
+    border-bottom: 1px solid var(--af-border);
   }
 
   .af-column {

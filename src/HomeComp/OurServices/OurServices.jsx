@@ -7,6 +7,7 @@ import {
   DraftingCompass,
   ArrowUpRight,
 } from "lucide-react";
+
 import "./OurServices.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
@@ -15,7 +16,7 @@ const services = [
     id: 1,
     title: "Elevator Installation",
     description:
-      "Professional elevator installation solutions designed around your building requirements.",
+      "Professional elevator installation solutions planned around your building layout, space and functional requirements.",
     image: "/assets/images/services/elevator-installation.webp",
     icon: Wrench,
     number: "01",
@@ -24,7 +25,7 @@ const services = [
     id: 2,
     title: "Maintenance & AMC",
     description:
-      "Planned elevator maintenance and annual maintenance support for dependable operation.",
+      "Planned elevator maintenance and annual maintenance support to help keep elevator systems operating reliably.",
     image: "/assets/images/services/elevator-maintenance.webp",
     icon: Settings,
     number: "02",
@@ -33,7 +34,7 @@ const services = [
     id: 3,
     title: "Elevator Modernization",
     description:
-      "Upgrade existing elevator systems with refreshed interiors and modern technology.",
+      "Upgrade existing elevator systems with refreshed interiors, updated components and modern technology.",
     image: "/assets/images/services/elevator-modernization.webp",
     icon: Layers3,
     number: "03",
@@ -42,7 +43,7 @@ const services = [
     id: 4,
     title: "Consultation & Design",
     description:
-      "Explore elevator design options and technical solutions for your project.",
+      "Explore elevator design options and technical solutions based on your building and project requirements.",
     image: "/assets/images/services/elevator-consultation.webp",
     icon: DraftingCompass,
     number: "04",
@@ -52,18 +53,18 @@ const services = [
 const OurServices = () => {
   const sectionRef = useRef(null);
 
+  // Scroll reveal animation
   useEffect(() => {
     const section = sectionRef.current;
+
     if (!section) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            section.classList.add("os-visible");
-            observer.unobserve(section);
-          }
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("os-visible");
+          observer.unobserve(section);
+        }
       },
       { threshold: 0.12 }
     );
@@ -74,21 +75,27 @@ const OurServices = () => {
   }, []);
 
   return (
-    <section className="os-section" id="services" ref={sectionRef}>
+    <section
+      className="os-section"
+      id="services"
+      ref={sectionRef}
+    >
       <div className="os-container">
+
         {/* Section Heading */}
         <div className="os-heading">
-            <Eyebrow>OUR SERVICES</Eyebrow>
-          
+          <Eyebrow>
+            MAC ELEVATOR SERVICES
+          </Eyebrow>
 
           <h2 className="os-title">
             Complete Elevator <span>Solutions</span>
           </h2>
 
           <p className="os-subtitle">
-            From installation to long term maintenance, discover elevator
-            solutions designed around safety, performance and your building
-            requirements.
+            From installation and maintenance to modernization
+            and consultation, explore elevator services designed
+            around your building requirements.
           </p>
         </div>
 
@@ -104,11 +111,12 @@ const OurServices = () => {
                 style={{ "--os-index": index }}
               >
                 <div className="os-card-inner">
+
                   {/* Image */}
                   <div className="os-image-wrap">
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} by MAC ELEVATOR`}
                       className="os-image"
                       loading="lazy"
                     />
@@ -120,7 +128,11 @@ const OurServices = () => {
                     </span>
 
                     <div className="os-icon">
-                      <Icon size={25} strokeWidth={1.7} />
+                      <Icon
+                        size={25}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
 
@@ -132,11 +144,18 @@ const OurServices = () => {
 
                     <p>{service.description}</p>
 
-                    <a href="#contact" className="os-button">
+                    <a
+                      href="#contact"
+                      className="os-button"
+                    >
                       <span>Explore Service</span>
-                      <ArrowUpRight size={17} />
+                      <ArrowUpRight
+                        size={17}
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
+
                 </div>
               </article>
             );
@@ -145,10 +164,15 @@ const OurServices = () => {
 
         {/* Bottom Decoration */}
         <div className="os-bottom">
-          <span />
-          <p>ENGINEERED FOR ELEVATION. DESIGNED FOR EXCELLENCE.</p>
-          <span />
+          <span aria-hidden="true" />
+
+          <p>
+            ENGINEERED FOR ELEVATION. DESIGNED FOR EXCELLENCE.
+          </p>
+
+          <span aria-hidden="true" />
         </div>
+
       </div>
     </section>
   );

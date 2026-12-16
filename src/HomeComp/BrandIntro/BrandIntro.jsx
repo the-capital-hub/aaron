@@ -104,11 +104,12 @@ const BrandIntro = () => {
       <div className="brand-intro-container">
 
         {/* LEFT CONTENT */}
+
         <div className="brand-intro-content">
 
           <div className="brand-eyebrow reveal-item">
             <span className="brand-eyebrow-dot"></span>
-            <span>THE AARON EXPERIENCE</span>
+            <span>THE MAC ELEVATOR EXPERIENCE</span>
           </div>
 
           <h2 className="brand-intro-title reveal-item">
@@ -121,19 +122,22 @@ const BrandIntro = () => {
           </div>
 
           <p className="brand-intro-description reveal-item">
-            Aaron Elevators brings together refined design,
-            precision engineering and modern technology to
-            transform everyday movement into an experience
-            of comfort, elegance and sophistication.
+            MAC ELEVATOR brings together thoughtful design,
+            engineering precision and modern technology
+            to deliver dependable vertical mobility
+            solutions for residential and commercial spaces.
           </p>
 
           {/* BRAND VALUES */}
+
           <div className="brand-values">
             {values.map((item, index) => (
               <div
                 className="brand-value reveal-item"
                 key={item.number}
-                style={{ "--item-index": index }}
+                style={{
+                  "--item-index": index,
+                }}
               >
                 <div className="brand-value-icon">
                   {item.icon}
@@ -152,6 +156,7 @@ const BrandIntro = () => {
           </div>
 
           {/* CTA */}
+
           <a
             href="/about"
             className="brand-intro-button reveal-item"
@@ -174,24 +179,24 @@ const BrandIntro = () => {
         </div>
 
         {/* RIGHT VISUAL */}
-        
-<div className="brand-intro-visual reveal-visual">
 
+        <div className="brand-intro-visual reveal-visual">
 
-  <div className="brand-image-frame">
-    <img
-      src="/images/home/aaron-brand-intro.png"
-      alt="Luxury glass elevator interior by Aaron Elevators"
-      loading="lazy"
-    />
+          <div className="brand-image-frame">
 
-    <div className="brand-image-shade"></div>
-  </div>
+            <img
+              src="/images/mega-elevator.png"
+              alt="Elevator interior by MAC ELEVATOR"
+              loading="lazy"
+            />
 
-  <div className="brand-image-outline"></div>
+            <div className="brand-image-shade"></div>
 
-</div>
+          </div>
 
+          <div className="brand-image-outline"></div>
+
+        </div>
 
       </div>
     </section>

@@ -8,6 +8,7 @@ import {
   MapPin,
   ArrowUpRight,
 } from "lucide-react";
+
 import "./OurProjects.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
@@ -58,18 +59,18 @@ const OurProjects = () => {
   const [activeFilter, setActiveFilter] = useState("All Projects");
   const sectionRef = useRef(null);
 
+  // Scroll reveal
   useEffect(() => {
     const section = sectionRef.current;
+
     if (!section) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            section.classList.add("op-visible");
-            observer.unobserve(section);
-          }
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("op-visible");
+          observer.unobserve(section);
+        }
       },
       { threshold: 0.12 }
     );
@@ -79,6 +80,7 @@ const OurProjects = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Project filtering
   const filteredProjects =
     activeFilter === "All Projects"
       ? projects
@@ -96,18 +98,18 @@ const OurProjects = () => {
 
         {/* Heading */}
         <div className="op-heading">
-            <Eyebrow>
-                OUR PROJECTS
+          <Eyebrow>
+            MAC ELEVATOR PROJECTS
+          </Eyebrow>
 
-            </Eyebrow>
-          
           <h2 className="op-title">
-            Recent Elevator <span>Installations</span>
+            Projects That <span>Elevate Standards</span>
           </h2>
 
           <p className="op-subtitle">
-            Explore elevator solutions across residential,
-            commercial, healthcare and industrial spaces.
+            Explore elevator project categories across
+            residential, commercial, healthcare and
+            industrial spaces.
           </p>
         </div>
 
@@ -121,6 +123,7 @@ const OurProjects = () => {
                 activeFilter === filter ? "active" : ""
               }`}
               onClick={() => setActiveFilter(filter)}
+              aria-pressed={activeFilter === filter}
             >
               {filter}
             </button>
@@ -144,7 +147,7 @@ const OurProjects = () => {
                   <div className="op-image-wrap">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} by MAC ELEVATOR`}
                       className="op-image"
                       loading="lazy"
                     />
@@ -152,12 +155,12 @@ const OurProjects = () => {
                     <div className="op-image-overlay" />
 
                     <span className="op-category">
-                      <Icon size={14} />
+                      <Icon size={14} aria-hidden="true" />
                       {project.category}
                     </span>
 
                     <span className="op-image-number">
-                      0{project.id}
+                      {String(project.id).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -166,7 +169,7 @@ const OurProjects = () => {
                     <h3>{project.title}</h3>
 
                     <div className="op-location">
-                      <MapPin size={15} />
+                      <MapPin size={15} aria-hidden="true" />
                       <span>{project.location}</span>
                     </div>
 
@@ -176,10 +179,11 @@ const OurProjects = () => {
                       href="#contact"
                       className="op-view-button"
                     >
-                      View Project
-                      <ArrowUpRight size={17} />
+                      Discuss Project
+                      <ArrowUpRight size={17} aria-hidden="true" />
                     </a>
                   </div>
+
                 </div>
               </article>
             );
@@ -192,7 +196,7 @@ const OurProjects = () => {
 
           <a href="#contact" className="op-all-button">
             Discuss Your Project
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
 
           <span className="op-bottom-line" />

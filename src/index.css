@@ -1,49 +1,57 @@
 
 /* =========================================
-   AARON ELEVATORS
+   MAC ELEVATOR
    GLOBAL DESIGN SYSTEM
-   Theme: Navy Gold Luxury Fusion
+   Theme: Premium Industrial Modern
 ========================================= */
 
 /* 01. DESIGN TOKENS */
 
 :root {
   /* Brand Colors */
-  --primary: #071B36;
-  --primary-light: #123C70;
-  --primary-dark: #041225;
+  --primary: #111111;
+  --primary-light: #292929;
+  --primary-dark: #080808;
 
-  --gold: #C5A15A;
-  --gold-light: #E2C78F;
-  --gold-dark: #A9823E;
+  --orange: #FF9417;
+  --orange-light: #FFB04D;
+  --orange-dark: #E77C00;
+
+  /* Backward Compatibility */
+  --gold: var(--orange);
+  --gold-light: var(--orange-light);
+  --gold-dark: var(--orange-dark);
 
   /* Neutral Colors */
   --white: #FFFFFF;
-  --off-white: #F7F8FA;
-  --light-gray: #E9EDF2;
-  --medium-gray: #A5AFBD;
-  --dark-gray: #586477;
-  --charcoal: #202B3C;
+  --off-white: #FAFAFA;
+  --light-gray: #EEEEEE;
+  --medium-gray: #A6A6A6;
+  --dark-gray: #666666;
+  --charcoal: #202020;
 
   /* Text Colors */
-  --text-primary: #071B36;
-  --text-secondary: #586477;
+  --text-primary: #111111;
+  --text-secondary: #666666;
   --text-light: #FFFFFF;
-  --text-gold: #C5A15A;
+  --text-orange: #FF9417;
+  --text-gold: var(--orange);
 
   /* Backgrounds */
   --bg-primary: #FFFFFF;
-  --bg-secondary: #F7F8FA;
-  --bg-dark: #071B36;
-  --bg-gold: #C5A15A;
+  --bg-secondary: #F7F7F7;
+  --bg-dark: #111111;
+  --bg-orange: #FF9417;
+  --bg-gold: var(--orange);
 
   /* Borders */
-  --border: #E3E8EF;
-  --border-dark: rgba(255, 255, 255, 0.15);
-  --border-gold: rgba(197, 161, 90, 0.5);
+  --border: #E6E6E6;
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-orange: rgba(255, 148, 23, 0.45);
+  --border-gold: var(--border-orange);
 
   /* Typography */
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Manrope', sans-serif;
   --font-body: 'Manrope', sans-serif;
 
   /* Font Sizes */
@@ -78,16 +86,17 @@
   --header-height: 80px;
 
   /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
   --radius-lg: 14px;
   --radius-xl: 20px;
   --radius-full: 999px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(7, 27, 54, 0.06);
-  --shadow-md: 0 8px 24px rgba(7, 27, 54, 0.10);
-  --shadow-lg: 0 16px 40px rgba(7, 27, 54, 0.14);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.13);
+  --shadow-orange: 0 8px 24px rgba(255, 148, 23, 0.20);
 
   /* Transitions */
   --transition-fast: 0.2s ease;
@@ -153,10 +162,10 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
   color: var(--text-primary);
   line-height: 1.15;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.6px;
 }
 
 h1 {
@@ -209,7 +218,7 @@ a {
 }
 
 a:hover {
-  color: var(--gold-dark);
+  color: var(--orange-dark);
 }
 
 
@@ -238,28 +247,31 @@ button {
 }
 
 .btn-primary {
-  color: var(--primary-dark);
-  background: var(--gold);
+  color: #111111;
+  background: var(--orange);
 }
 
 .btn-primary:hover {
-  background: var(--gold-light);
+  color: #111111;
+  background: var(--orange-light);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-orange);
 }
 
 .btn-outline {
-  color: var(--white);
+  color: var(--text-primary);
   background: transparent;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--orange);
 }
 
 .btn-outline:hover {
-  color: var(--primary);
-  background: var(--gold);
+  color: var(--white);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 
-/* 06. IMAGES */
+/* 06. IMAGES AND MEDIA */
 
 img,
 video {
@@ -276,7 +288,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 
@@ -303,6 +315,14 @@ textarea::placeholder {
   font-size: var(--text-sm);
 }
 
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--orange);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.12);
+}
+
 
 /* 08. LAYOUT SYSTEM */
 
@@ -327,10 +347,17 @@ textarea::placeholder {
   background: var(--bg-dark);
 }
 
+.section-orange {
+  color: var(--primary);
+  background: var(--bg-orange);
+}
+
 .section-dark h1,
 .section-dark h2,
 .section-dark h3,
 .section-dark h4,
+.section-dark h5,
+.section-dark h6,
 .section-dark p {
   color: var(--white);
 }
@@ -342,16 +369,17 @@ textarea::placeholder {
   display: inline-block;
   margin-bottom: 12px;
   font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-extrabold);
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--orange-dark);
 }
 
 .section-title {
   margin-bottom: 16px;
   font-family: var(--font-heading);
   font-size: var(--text-4xl);
+  font-weight: var(--weight-extrabold);
   color: var(--primary);
 }
 
@@ -361,8 +389,9 @@ textarea::placeholder {
   color: var(--text-secondary);
 }
 
+.orange-text,
 .gold-text {
-  color: var(--gold);
+  color: var(--orange);
 }
 
 .text-center {
@@ -409,12 +438,12 @@ textarea::placeholder {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-light);
+  background: var(--orange);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-dark);
+  background: var(--orange-dark);
 }
 
 

@@ -221,7 +221,7 @@ const Navbar = () => {
               onClick={closeMenus}
               aria-label="Aaron Elevators home"
             >
-              <img src="/images/logo.webp" alt="Aaron Elevators" />
+              <img src="/images/logo1.png" alt="Aaron Elevators" />
             </Link>
 
             {/* DESKTOP NAVIGATION */}
@@ -355,7 +355,7 @@ const Navbar = () => {
       >
         <div className="mobile-drawer-header">
           <Link to="/" onClick={closeMenus}>
-            <img src="/logo.webp" alt="Aaron Elevators" />
+            <img src="/images/logo1.png" alt="Aaron Elevators" />
           </Link>
 
           <button onClick={closeMenus} aria-label="Close menu">

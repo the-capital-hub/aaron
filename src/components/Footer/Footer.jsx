@@ -92,18 +92,22 @@ const Footer = () => {
           {/* BRAND */}
 
           <div className="af-brand">
-            <Link to="/" className="af-logo">
-              <img src="/images/logo.png" alt="Aaron Elevators" />
+            <Link to="/" className="af-logo" aria-label="MAC ELEVATOR home">
+              <img
+                src="/images/logo1.png"
+                alt="MAC ELEVATOR"
+              />
             </Link>
 
             <h3 className="af-tagline">
-              LUXURY. PRECISION. PERFORMANCE.
+              QUALITY. PRECISION. PERFORMANCE.
             </h3>
 
             <p className="af-description">
-              Designing, engineering, and manufacturing ultra-luxury
-              home lifts, glass panoramic capsules, high-speed passenger
-              elevators, and heavy industrial freight systems across India.
+              Discover dependable elevator solutions for residential,
+              commercial and industrial spaces. From modern home lifts
+              to passenger and goods elevators, MAC ELEVATOR focuses
+              on quality, functionality and reliable elevator services.
             </p>
 
             <div className="af-socials">
@@ -182,7 +186,7 @@ const Footer = () => {
             <h3 className="af-office-heading">
               <FaMapMarkerAlt />
               <span>HEAD OFFICE</span>
-              <strong>– BENGALURU</strong>
+              <strong> BENGALURU</strong>
             </h3>
 
             <div className="af-office-card">
@@ -223,7 +227,7 @@ const Footer = () => {
 
               <div className="af-map">
                 <iframe
-                  title="Aaron Elevators Bengaluru Office"
+                  title="MAC ELEVATOR Bengaluru Office"
                   src="https://maps.google.com/maps?q=KHB%20Colony%205th%20Block%20Koramangala%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -293,7 +297,7 @@ const Footer = () => {
         <div className="af-container af-bottom-inner">
 
           <p>
-            © {2026} The Capital Hub. All Rights Reserved.
+            © {year} MAC ELEVATOR. All Rights Reserved.
           </p>
 
           <div className="af-legal">

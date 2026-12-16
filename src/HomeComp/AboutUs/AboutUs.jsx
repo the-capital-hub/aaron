@@ -21,27 +21,29 @@ import Eyebrow from "../../components/Eyebrow/Eyebrow";
 const trustFeatures = [
   {
     icon: ShieldCheck,
-    title: "India's First Lifelong Warranty",
-    subtitle: "Full Equipment Coverage",
+    title: "Reliable Elevator Solutions",
+    subtitle: "Designed with Safety in Mind",
   },
   {
     icon: Zap,
-    title: "Single Phase 230V Power",
-    subtitle: "Plugs into Standard Socket",
+    title: "Modern Engineering",
+    subtitle: "Efficient Mobility Solutions",
   },
   {
     icon: Layers3,
-    title: "Zero Civil Pit Required",
-    subtitle: "100% Surface Mounted",
+    title: "Smart Space Utilisation",
+    subtitle: "Solutions for Modern Spaces",
   },
   {
     icon: Headset,
-    title: "24x7 Pan-India Support",
-    subtitle: "Dedicated Engineering Team",
+    title: "Dedicated Customer Support",
+    subtitle: "Service and Technical Assistance",
   },
 ];
 
-/* Performance Statistics */
+/* Performance Statistics
+   Verify these figures before publishing.
+*/
 
 const performanceStats = [
   {
@@ -62,7 +64,7 @@ const performanceStats = [
     icon: Award,
     value: 18,
     suffix: "+",
-    label: "Years Engineering Excellence",
+    label: "Years of Engineering Excellence",
     decimals: 0,
   },
   {
@@ -112,12 +114,9 @@ const AnimatedMetric = ({
       }
 
       const elapsed = timestamp - startTime;
-
       const progress = Math.min(elapsed / duration, 1);
 
-      // Smooth ease out
-      const easedProgress =
-        1 - Math.pow(1 - progress, 4);
+      const easedProgress = 1 - Math.pow(1 - progress, 4);
 
       const currentValue = value * easedProgress;
 
@@ -201,7 +200,7 @@ const AboutUs = () => {
 
               <img
                 src="/images/elevators/standard-ss-elevator.png"
-                alt="Luxury elevator by Aaron Elevators"
+                alt="Elevator solution by MAC ELEVATOR"
                 loading="lazy"
               />
 
@@ -209,7 +208,7 @@ const AboutUs = () => {
 
               <div className="about-image-caption">
                 <span>
-                  Luxury. Precision. Performance.
+                  Quality. Precision. Performance.
                 </span>
               </div>
 
@@ -225,18 +224,17 @@ const AboutUs = () => {
 
             <Eyebrow>ABOUT US</Eyebrow>
 
-            
-
             <h2 className="about-heading">
-              About Aaron <span>Elevators</span>
+              About <span>MAC ELEVATOR</span>
             </h2>
 
             <p className="about-description">
-              Aaron Elevators is a trusted name in vertical
-              mobility, delivering premium, safe and
-              aesthetically designed elevator solutions
-              for modern homes, commercial spaces and
-              large scale projects.
+              MAC ELEVATOR is focused on delivering
+              dependable elevator solutions designed
+              around safety, functionality and modern
+              architectural requirements. We aim to make
+              vertical mobility comfortable and convenient
+              for residential and commercial spaces.
             </p>
 
             {/* Our Story */}
@@ -246,12 +244,12 @@ const AboutUs = () => {
               <h3>Our Story</h3>
 
               <p>
-                Founded with a vision to make everyday
-                movement safer, smoother and more
-                comfortable, Aaron Elevators combines
-                modern engineering, refined design and
-                reliable service to create long lasting
-                value for our clients.
+                At MAC ELEVATOR, our approach is built
+                around quality, precision and customer
+                satisfaction. We believe that every
+                elevator should offer a dependable
+                experience through thoughtful design,
+                engineering and responsive support.
               </p>
 
             </div>

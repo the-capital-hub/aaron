@@ -10,7 +10,7 @@ const products = [
     name: "Golden Home Elevator",
     category: "Home Lifts",
     image: "/assets/images/elevators/golden-home-elevator.webp",
-    description: "Ultra luxury gold embossed cabin with MRL drive.",
+    description: "Elegant gold finish cabin with modern elevator engineering.",
     speed: "1 m/s",
     capacity: "300 kg to 450 kg",
     passengers: "4 to 6 Passengers",
@@ -27,7 +27,7 @@ const products = [
     name: "Rose Gold Home Elevator",
     category: "Home Lifts",
     image: "/assets/images/elevators/rose-gold-elevator.webp",
-    description: "Bespoke rose gold cabin with floral detailing.",
+    description: "Contemporary rose gold cabin with floral detailing.",
     speed: "1 m/s",
     capacity: "200 kg to 320 kg",
     passengers: "2 to 4 Passengers",
@@ -44,7 +44,7 @@ const products = [
     name: "Black Mirror Home Elevator",
     category: "Home Lifts",
     image: "/assets/images/elevators/black-mirror-elevator.webp",
-    description: "Obsidian black mirror cabin with ambient LED lighting.",
+    description: "Sleek black mirror cabin with ambient LED lighting.",
     speed: "1 m/s",
     capacity: "400 kg",
     passengers: "5 Passengers",
@@ -61,7 +61,7 @@ const products = [
     name: "Ultra Luxury Home Elevator",
     category: "Home Lifts",
     image: "/assets/images/elevators/ultra-luxury-elevator.webp",
-    description: "Grand royal gold cabin with crystal chandelier ceiling.",
+    description: "Statement cabin with decorative finishes and lighting.",
     speed: "1 m/s",
     capacity: "400 kg to 650 kg",
     passengers: "5 to 8 Passengers",
@@ -78,7 +78,7 @@ const products = [
     name: "Wooden Home Elevator",
     category: "Home Lifts",
     image: "/assets/images/elevators/wooden-home-elevator.webp",
-    description: "Handcrafted teak and walnut cabin with warm lighting.",
+    description: "Warm wooden cabin finish with ambient lighting.",
     speed: "1 m/s",
     capacity: "250 kg to 400 kg",
     passengers: "3 to 5 Passengers",
@@ -95,7 +95,7 @@ const products = [
     name: "Standard SS Elevator",
     category: "Passenger Lifts",
     image: "/assets/images/elevators/standard-ss-elevator.webp",
-    description: "Brushed stainless steel cabin with elegant LED lighting.",
+    description: "Brushed stainless steel cabin with modern LED lighting.",
     speed: "1 m/s",
     capacity: "320 kg to 400 kg",
     passengers: "4 to 5 Passengers",
@@ -112,7 +112,7 @@ const products = [
     name: "SS Matt Elevator",
     category: "Passenger Lifts",
     image: "/assets/images/elevators/ss-matt-elevator.webp",
-    description: "Matte black stainless steel with premium interior finish.",
+    description: "Matte black stainless steel with a refined interior finish.",
     speed: "1 m/s",
     capacity: "320 kg to 480 kg",
     passengers: "4 to 6 Passengers",
@@ -129,7 +129,7 @@ const products = [
     name: "Round Glass Elevator",
     category: "Glass & Capsule",
     image: "/assets/images/elevators/round-glass-elevator.webp",
-    description: "360 degree glass enclosure with a gold bronze frame.",
+    description: "Curved glass elevator with a modern structural frame.",
     speed: "1 m/s",
     capacity: "400 kg to 630 kg",
     passengers: "5 to 8 Passengers",
@@ -146,7 +146,7 @@ const products = [
     name: "Panoramic Glass Elevator",
     category: "Glass & Capsule",
     image: "/assets/images/elevators/panoramic-glass-elevator.webp",
-    description: "Transparent panoramic glass elevator with modern fittings.",
+    description: "Panoramic glass elevator with contemporary fittings.",
     speed: "1 m/s",
     capacity: "500 kg to 1000 kg",
     passengers: "6 to 13 Passengers",
@@ -163,7 +163,7 @@ const products = [
     name: "Lumiere Crystal Round",
     category: "Glass & Capsule",
     image: "/assets/images/elevators/lumiere-round-lift.webp",
-    description: "Crystal glass capsule lift for luxury homes and atriums.",
+    description: "Crystal glass capsule lift for homes and atriums.",
     speed: "1 m/s",
     capacity: "630 kg to 1150 kg",
     passengers: "8 to 15 Passengers",
@@ -218,8 +218,11 @@ function Check() {
 }
 
 function ProductCard({ product, index }) {
-  const message = `Hello Aaron Elevators, I would like to get a price quote for the ${product.name} model.`;
-  const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+  const message = `Hello MAC ELEVATOR, I would like to get a price quote for the ${product.name} model.`;
+
+  const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(
+    message
+  )}`;
 
   return (
     <article
@@ -229,7 +232,7 @@ function ProductCard({ product, index }) {
       <div className="aec-card-image">
         <img
           src={product.image}
-          alt={product.name}
+          alt={`${product.name} by MAC ELEVATOR`}
           loading="lazy"
           onError={(event) => {
             event.currentTarget.style.opacity = "0";
@@ -248,7 +251,7 @@ function ProductCard({ product, index }) {
 
         <div className="aec-image-content">
           <span className="aec-image-kicker">
-            AARON SIGNATURE COLLECTION
+            MAC ELEVATOR COLLECTION
           </span>
 
           <h3>{product.name}</h3>
@@ -279,7 +282,7 @@ function ProductCard({ product, index }) {
 
         <div className="aec-features">
           <span className="aec-feature-title">
-            SIGNATURE FEATURES
+            KEY FEATURES
           </span>
 
           {product.features.map((feature) => (
@@ -327,8 +330,10 @@ export default function OurElevatorCollection() {
           (product) => product.category === activeFilter
         );
 
+  // Scroll reveal
   useEffect(() => {
     const element = sectionRef.current;
+
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -346,6 +351,7 @@ export default function OurElevatorCollection() {
     return () => observer.disconnect();
   }, []);
 
+  // Reset product slider when filter changes
   useEffect(() => {
     if (!trackRef.current) return;
 
@@ -359,6 +365,7 @@ export default function OurElevatorCollection() {
     if (!trackRef.current) return;
 
     const card = trackRef.current.querySelector(".aec-card");
+
     if (!card) return;
 
     const distance = card.getBoundingClientRect().width + 22;
@@ -381,20 +388,21 @@ export default function OurElevatorCollection() {
         <div className="aec-heading">
           <div className="aec-eyebrow">
             <span className="aec-eyebrow-orb" />
-            <span>THE AARON COLLECTION</span>
-            <span className="aec-eyebrow-year">EST. EXCELLENCE</span>
+            <span>THE MAC ELEVATOR COLLECTION</span>
+            <span className="aec-eyebrow-year">ENGINEERED TO ELEVATE</span>
           </div>
 
           <div className="aec-heading-row">
             <div className="aec-heading-copy">
               <h2>
                 Elevate Your World.
-                <span> Discover Our Models.</span>
+                <span> Explore Our Elevators.</span>
               </h2>
 
               <p>
-                A refined collection of elevator solutions where
-                thoughtful engineering meets timeless design.
+                Explore elevator solutions designed to bring
+                together thoughtful engineering, functional
+                performance and contemporary design.
               </p>
             </div>
 
@@ -449,7 +457,7 @@ export default function OurElevatorCollection() {
           </span>
         </div>
 
-        {/* Cards */}
+        {/* Product cards */}
         <div className="aec-track-outer">
           <div
             className="aec-track"
@@ -470,6 +478,7 @@ export default function OurElevatorCollection() {
         <div className="aec-signature">
           <div className="aec-signature-heading">
             <span className="aec-signature-icon">✧</span>
+
             <div>
               <strong>Designed Around You</strong>
               <span>Every detail has a purpose.</span>
@@ -477,7 +486,7 @@ export default function OurElevatorCollection() {
           </div>
 
           <div className="aec-signature-points">
-            <span>Premium Design</span>
+            <span>Modern Design</span>
             <i />
             <span>Precision Engineering</span>
             <i />
@@ -489,6 +498,7 @@ export default function OurElevatorCollection() {
             <Arrow />
           </a>
         </div>
+
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
+
 import {
   ArrowRight,
   Headset,
@@ -32,21 +33,21 @@ const categories = [
 
 const faqData = [
   {
-    question: "What types of elevators does Aaron Elevators offer?",
+    question: "What types of elevators does MAC ELEVATOR offer?",
     answer:
-      "We offer various elevator solutions, including home lifts, passenger elevators, glass elevators, capsule elevators, hospital elevators, goods lifts and specialized elevator systems.",
+      "We offer different elevator solutions, including home elevators, passenger elevators, glass elevators, capsule elevators, hospital elevators, goods elevators and specialized elevator systems. Availability depends on project requirements.",
     category: "Technology & Types",
   },
   {
-    question: "Do you provide home elevators for existing houses?",
+    question: "Can you install a home elevator in an existing house?",
     answer:
-      "Yes, home elevator installations can be considered for existing properties, depending on available space, building structure and technical feasibility.",
+      "Yes, home elevator installation can be considered for existing properties, depending on available space, building structure and technical feasibility. A site assessment helps determine the suitable solution.",
     category: "Home & Residential",
   },
   {
     question: "How much does a home elevator cost?",
     answer:
-      "The cost depends on the number of floors, passenger capacity, elevator technology, cabin design, installation requirements and customization. Contact our team for a personalized quotation.",
+      "The cost depends on the number of floors, passenger capacity, elevator technology, cabin design, installation requirements and customization. Contact our team for a quotation based on your project.",
     category: "Overview & Pricing",
   },
   {
@@ -56,27 +57,27 @@ const faqData = [
     category: "Installation & Service",
   },
   {
-    question: "Do you provide elevator maintenance?",
+    question: "Does MAC ELEVATOR provide maintenance services?",
     answer:
-      "Yes, we provide maintenance and AMC-related services based on the elevator and applicable service agreement.",
+      "Elevator maintenance and Annual Maintenance Contract services can be discussed based on the elevator model and applicable service agreement. Contact our team for service details.",
     category: "Installation & Service",
   },
   {
     question: "Can I customize my elevator cabin?",
     answer:
-      "Yes, customization options may include cabin materials, finishes, lighting, flooring, mirrors and other interior elements, depending on the selected model.",
+      "Yes, customization options may include cabin materials, finishes, lighting, flooring, mirrors and other interior elements, depending on the selected elevator model.",
     category: "Home & Residential",
   },
   {
     question: "Do you provide elevators for hospitals?",
     answer:
-      "Yes, we offer specialized elevator configurations for hospitals and healthcare facilities.",
+      "We offer elevator solutions that can be configured for hospitals and healthcare facilities. The suitable configuration depends on passenger capacity, stretcher requirements and building specifications.",
     category: "Commercial & Hospital",
   },
   {
     question: "How can I book a site visit?",
     answer:
-      "You can contact our team through the website enquiry form or call our Bengaluru office to discuss your requirements and arrange a site assessment.",
+      "You can contact our team through the website enquiry form or WhatsApp to discuss your requirements and arrange a site assessment.",
     category: "Installation & Service",
   },
 ];
@@ -153,14 +154,14 @@ const FAQ = () => {
 
         {/* Heading */}
         <div className="aaron-faq-heading faq-reveal">
-            <Eyebrow>HAVE QUESTIONS?</Eyebrow>
-          
+          <Eyebrow>HAVE QUESTIONS?</Eyebrow>
+
           <h2>
             Frequently Asked Questions <span>(FAQ)</span>
           </h2>
 
           <p>
-            Clear, direct answers regarding elevator solutions,
+            Find answers about MAC ELEVATOR solutions,
             installation, pricing, maintenance and customer support.
           </p>
         </div>
@@ -297,10 +298,12 @@ const FAQ = () => {
               <div className="aaron-faq-empty">
                 <ShieldCheck size={32} />
                 <h3>More answers coming soon</h3>
+
                 <p>
                   Please contact our team for assistance with
                   compliance and safety related questions.
                 </p>
+
                 <a href="#contact">
                   Contact Our Team <ArrowRight size={16} />
                 </a>
@@ -321,11 +324,12 @@ const FAQ = () => {
                 <h3>Still have a technical query?</h3>
 
                 <p>
-                  Get expert guidance directly from our Senior Engineer.
+                  Get guidance from our elevator support team
+                  for your project requirements.
                 </p>
 
                 <a
-                  href="https://wa.me/917592056788?text=Hello%20Aaron%20Elevators%2C%20I%20have%20a%20technical%20query."
+                  href="https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20have%20a%20technical%20query."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="aaron-faq-whatsapp"
@@ -338,7 +342,7 @@ const FAQ = () => {
               <div className="aaron-faq-support-visual">
                 <img
                   src="/assets/images/faq/engineer-support.webp"
-                  alt="Aaron Elevators support engineer"
+                  alt="Elevator technical support"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
@@ -356,8 +360,8 @@ const FAQ = () => {
                 <h3>Need a Custom Solution?</h3>
 
                 <p>
-                  Our team will help you choose the right elevator
-                  for your space, usage and requirements.
+                  Our team can help you explore an elevator
+                  solution for your space, usage and requirements.
                 </p>
 
                 <a

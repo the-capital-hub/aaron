@@ -1,17 +1,22 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
 /* =========================================
-   AARON ELEVATORS
-   CINEMATIC PRODUCT COLLECTION
+   MAC ELEVATOR
+   PREMIUM INDUSTRIAL COLLECTION
 ========================================= */
 
 .aec-section {
-  --navy: #071b36;
-  --navy-soft: #102b49;
-  --gold: #c5a15a;
-  --gold-bright: #e5c77f;
-  --gold-light: #f8e9c4;
-  --cream: #faf9f6;
-  --text: #27364a;
+  --aec-black: #111111;
+  --aec-dark: #080808;
+  --aec-orange: #FF9417;
+  --aec-orange-bright: #FFB04D;
+  --aec-orange-light: #FFF0DC;
+  --aec-orange-dark: #E77C00;
+  --aec-white: #FFFFFF;
+  --aec-cream: #F8F8F8;
+  --aec-text: #333333;
+  --aec-muted: #737373;
 
   position: relative;
   width: 100%;
@@ -21,15 +26,15 @@
   background:
     radial-gradient(
       ellipse at 8% 12%,
-      rgba(197,161,90,.10),
+      rgba(255,148,23,.10),
       transparent 32%
     ),
     radial-gradient(
       ellipse at 92% 78%,
-      rgba(197,161,90,.09),
+      rgba(255,148,23,.08),
       transparent 30%
     ),
-    linear-gradient(135deg, #fcfbf8, #f6f3ec);
+    linear-gradient(135deg, #FFFFFF, #F7F7F7);
 }
 
 .aec-section *,
@@ -57,7 +62,7 @@
   gap: 10px;
   margin-bottom: 10px;
 
-  color: #927039;
+  color: var(--aec-orange-dark);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -69,9 +74,10 @@
   height: 9px;
   border-radius: 50%;
 
-  background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(197,161,90,.13),
-              0 0 16px rgba(197,161,90,.7);
+  background: var(--aec-orange);
+  box-shadow:
+    0 0 0 4px rgba(255,148,23,.13),
+    0 0 16px rgba(255,148,23,.7);
 
   animation: aec-orb-pulse 2.8s ease-in-out infinite;
 }
@@ -80,10 +86,10 @@
   margin-left: 4px;
   padding: 5px 10px;
 
-  border: 1px solid rgba(197,161,90,.4);
+  border: 1px solid rgba(255,148,23,.45);
   border-radius: 50px;
 
-  color: #8d754d;
+  color: #B96700;
   font-size: 12px;
   letter-spacing: 1px;
 }
@@ -102,24 +108,23 @@
 .aec-heading h2 {
   margin: 0;
 
-  color: var(--navy);
-  font-family: "Playfair Display", serif;
+  color: var(--aec-black);
+  font-family: "Manrope", sans-serif;
   font-size: clamp(35px, 4.2vw, 57px);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.13;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.8px;
 }
 
 .aec-heading h2 span {
-  color: #a7823e;
-  font-style: italic;
+  color: var(--aec-orange-dark);
 }
 
 .aec-heading p {
   max-width: 670px;
   margin: 10px 0 0;
 
-  color: #687589;
+  color: #686868;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
   line-height: 1.7;
@@ -130,7 +135,7 @@
   height: 1px;
   margin-top: 17px;
   overflow: hidden;
-  background: rgba(197,161,90,.25);
+  background: rgba(255,148,23,.25);
 }
 
 .aec-heading-line span {
@@ -141,9 +146,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--gold),
-    #fff0c5,
-    var(--gold)
+    var(--aec-orange),
+    #FFD5A1,
+    var(--aec-orange)
   );
 
   transition: width 1.3s ease .4s;
@@ -170,15 +175,15 @@
   width: 44px;
   height: 44px;
 
-  border: 1px solid rgba(197,161,90,.6);
+  border: 1px solid rgba(255,148,23,.6);
   border-radius: 50%;
 
-  background: #fff;
-  color: var(--navy);
+  background: #FFFFFF;
+  color: var(--aec-black);
 
   cursor: pointer;
 
-  box-shadow: 0 5px 16px rgba(7,27,54,.07);
+  box-shadow: 0 5px 16px rgba(0,0,0,.07);
 
   transition:
     color .3s ease,
@@ -189,12 +194,12 @@
 }
 
 .aec-navigation button:hover {
-  color: var(--gold-light);
-  background: var(--navy);
-  border-color: var(--navy);
+  color: #111111;
+  background: var(--aec-orange);
+  border-color: var(--aec-orange);
 
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(7,27,54,.2);
+  box-shadow: 0 10px 22px rgba(255,148,23,.22);
 }
 
 .aec-arrow {
@@ -241,11 +246,11 @@
   padding: 0 17px;
   flex-shrink: 0;
 
-  border: 1px solid rgba(197,161,90,.34);
+  border: 1px solid rgba(255,148,23,.38);
   border-radius: 50px;
 
-  background: rgba(255,255,255,.82);
-  color: var(--navy);
+  background: rgba(255,255,255,.92);
+  color: var(--aec-black);
 
   font-family: "Manrope", sans-serif;
   font-size: 12px;
@@ -262,15 +267,15 @@
 }
 
 .aec-filter:hover {
-  border-color: var(--gold);
+  border-color: var(--aec-orange);
   transform: translateY(-2px);
 }
 
 .aec-filter.is-active {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: #fff;
-  box-shadow: 0 5px 15px rgba(7,27,54,.16);
+  border-color: var(--aec-black);
+  background: var(--aec-black);
+  color: #FFFFFF;
+  box-shadow: 0 5px 15px rgba(0,0,0,.16);
 }
 
 .aec-filter span {
@@ -282,20 +287,20 @@
   padding: 0 5px;
 
   border-radius: 50px;
-  background: rgba(197,161,90,.2);
-  color: #8c6a2d;
+  background: rgba(255,148,23,.2);
+  color: #B96700;
   font-size: 12px;
 }
 
 .aec-filter.is-active span {
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--aec-orange);
+  color: var(--aec-black);
 }
 
 .aec-result-count {
   flex-shrink: 0;
 
-  color: #8a795e;
+  color: #777777;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -344,11 +349,11 @@
   overflow: hidden;
   scroll-snap-align: start;
 
-  border: 1px solid rgba(197,161,90,.42);
-  border-radius: 19px;
+  border: 1px solid rgba(255,148,23,.35);
+  border-radius: 14px;
 
-  background: #fff;
-  box-shadow: 0 9px 26px rgba(7,27,54,.07);
+  background: #FFFFFF;
+  box-shadow: 0 9px 26px rgba(0,0,0,.07);
 
   opacity: 0;
   transform: translateY(32px) scale(.98);
@@ -371,11 +376,11 @@
 
 .aec-card:hover {
   z-index: 2;
-  border-color: var(--gold);
+  border-color: var(--aec-orange);
 
   box-shadow:
-    0 18px 42px rgba(7,27,54,.14),
-    0 0 0 1px rgba(197,161,90,.13);
+    0 18px 42px rgba(0,0,0,.14),
+    0 0 0 1px rgba(255,148,23,.15);
 
   transform: translateY(-7px);
 }
@@ -394,7 +399,7 @@
   background: linear-gradient(
     135deg,
     transparent 15%,
-    rgba(229,199,127,.8) 48%,
+    rgba(255,176,77,.85) 48%,
     transparent 75%
   ) border-box;
 
@@ -427,7 +432,7 @@
   overflow: hidden;
   isolation: isolate;
 
-  background: linear-gradient(135deg, #071b36, #34445c);
+  background: linear-gradient(135deg, #111111, #3A3A3A);
 }
 
 .aec-card-image img {
@@ -456,9 +461,9 @@
   background:
     linear-gradient(
       180deg,
-      rgba(7,27,54,.05) 15%,
-      rgba(7,27,54,.12) 40%,
-      rgba(7,27,54,.94) 100%
+      rgba(0,0,0,.05) 15%,
+      rgba(0,0,0,.16) 40%,
+      rgba(0,0,0,.94) 100%
     );
 }
 
@@ -474,11 +479,11 @@
   min-height: 29px;
   padding: 0 12px;
 
-  border: 1px solid rgba(197,161,90,.7);
+  border: 1px solid rgba(255,148,23,.75);
   border-radius: 50px;
 
-  background: rgba(255,255,255,.94);
-  color: #88682d;
+  background: rgba(255,255,255,.96);
+  color: #B96700;
 
   font-family: "Manrope", sans-serif;
   font-size: 12px;
@@ -493,7 +498,7 @@
   right: 14px;
   z-index: 2;
 
-  color: rgba(255,255,255,.9);
+  color: rgba(255,255,255,.94);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -512,7 +517,7 @@
   display: block;
   margin-bottom: 6px;
 
-  color: var(--gold-bright);
+  color: var(--aec-orange-light);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -522,10 +527,10 @@
 .aec-image-content h3 {
   margin: 0;
 
-  color: #fff;
-  font-family: "Playfair Display", serif;
+  color: #FFFFFF;
+  font-family: "Manrope", sans-serif;
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
 }
 
@@ -537,7 +542,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 
-  color: #f3e6c9;
+  color: #F1E8DC;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   line-height: 1.5;
@@ -551,8 +556,8 @@
   top: 10px;
   z-index: 2;
 
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 10px;
+  border: 1px solid rgba(255,148,23,.35);
+  border-radius: 9px;
 
   opacity: 0;
   transform: scale(.96);
@@ -579,7 +584,7 @@
   justify-content: space-between;
 
   padding: 14px;
-  background: linear-gradient(180deg, #fff, #fffdf8);
+  background: linear-gradient(180deg, #FFFFFF, #FFFDF9);
 }
 
 .aec-spec-grid {
@@ -588,7 +593,7 @@
   gap: 9px;
 
   padding-bottom: 11px;
-  border-bottom: 1px solid rgba(197,161,90,.32);
+  border-bottom: 1px solid rgba(255,148,23,.32);
 }
 
 .aec-spec {
@@ -600,11 +605,11 @@
 
 .aec-spec:nth-child(2) {
   padding-left: 10px;
-  border-left: 1px solid rgba(197,161,90,.3);
+  border-left: 1px solid rgba(255,148,23,.3);
 }
 
 .aec-spec span {
-  color: #8b95a4;
+  color: #858585;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -613,7 +618,7 @@
 }
 
 .aec-spec strong {
-  color: var(--navy);
+  color: var(--aec-black);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -622,7 +627,7 @@
 }
 
 .aec-spec small {
-  color: #788396;
+  color: #777777;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   line-height: 1.4;
@@ -631,11 +636,11 @@
 .aec-spec-pit {
   grid-column: 1 / -1;
   padding-top: 9px;
-  border-top: 1px solid rgba(197,161,90,.23);
+  border-top: 1px solid rgba(255,148,23,.23);
 }
 
 .aec-spec-pit strong {
-  color: #28734d;
+  color: var(--aec-orange-dark);
 }
 
 /* =========================================
@@ -653,7 +658,7 @@
 .aec-feature-title {
   margin-bottom: 2px;
 
-  color: #9a804f;
+  color: var(--aec-orange-dark);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -665,7 +670,7 @@
   align-items: flex-start;
   gap: 8px;
 
-  color: #4b5869;
+  color: #4B4B4B;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 600;
@@ -680,7 +685,7 @@
   height: 17px;
   flex-shrink: 0;
 
-  color: #a7813c;
+  color: var(--aec-orange-dark);
 }
 
 .aec-check svg {
@@ -699,7 +704,7 @@
   gap: 8px;
 
   padding-top: 12px;
-  border-top: 1px solid rgba(197,161,90,.3);
+  border-top: 1px solid rgba(255,148,23,.3);
 }
 
 .aec-price {
@@ -709,7 +714,7 @@
 }
 
 .aec-price span {
-  color: #818b99;
+  color: #777777;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
@@ -718,7 +723,7 @@
 }
 
 .aec-price strong {
-  color: var(--navy);
+  color: var(--aec-black);
   font-family: "Manrope", sans-serif;
   font-size: 15px;
   font-weight: 900;
@@ -737,27 +742,23 @@
   flex-shrink: 0;
   overflow: hidden;
 
-  border: 1px solid #dfb858;
-  border-radius: 50px;
+  border: 1px solid var(--aec-orange);
+  border-radius: 7px;
 
-  background: linear-gradient(
-    110deg,
-    #e6bd62,
-    #fff1bd 48%,
-    #bd8b31
-  );
+  background: var(--aec-orange);
 
-  color: #211704;
+  color: #111111;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 900;
   text-decoration: none;
 
-  box-shadow: 0 5px 14px rgba(197,161,90,.22);
+  box-shadow: 0 5px 14px rgba(255,148,23,.22);
 
   transition:
     transform .3s ease,
-    box-shadow .3s ease;
+    box-shadow .3s ease,
+    background .3s ease;
 }
 
 .aec-quote-button::before {
@@ -772,7 +773,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255,255,255,.85),
+    rgba(255,255,255,.65),
     transparent
   );
 
@@ -785,8 +786,9 @@
 }
 
 .aec-quote-button:hover {
+  background: var(--aec-orange-bright);
   transform: translateY(-3px);
-  box-shadow: 0 9px 22px rgba(197,161,90,.36);
+  box-shadow: 0 9px 22px rgba(255,148,23,.36);
 }
 
 .aec-quote-button span,
@@ -813,13 +815,13 @@
   margin-top: 12px;
   padding: 13px 19px;
 
-  border: 1px solid rgba(197,161,90,.5);
-  border-radius: 14px;
+  border: 1px solid rgba(255,148,23,.55);
+  border-radius: 10px;
 
   background:
-    linear-gradient(110deg, #071b36, #102b49 65%, #071b36);
+    linear-gradient(110deg, #080808, #202020 65%, #080808);
 
-  box-shadow: 0 10px 25px rgba(7,27,54,.12);
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
 }
 
 .aec-signature-heading {
@@ -829,8 +831,8 @@
 }
 
 .aec-signature-icon {
-  color: var(--gold-bright);
-  font-family: "Playfair Display", serif;
+  color: var(--aec-orange);
+  font-family: "Manrope", sans-serif;
   font-size: 35px;
 }
 
@@ -841,14 +843,14 @@
 }
 
 .aec-signature-heading strong {
-  color: #fff;
+  color: #FFFFFF;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
 }
 
 .aec-signature-heading div span {
-  color: #c7d0dc;
+  color: #C7C7C7;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
 }
@@ -858,7 +860,7 @@
   align-items: center;
   gap: 13px;
 
-  color: #ead9b6;
+  color: #F5D1A5;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 700;
@@ -868,7 +870,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--aec-orange);
 }
 
 .aec-discover-link {
@@ -876,7 +878,7 @@
   align-items: center;
   gap: 8px;
 
-  color: var(--gold-bright);
+  color: var(--aec-orange-bright);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 900;
@@ -888,7 +890,7 @@
 }
 
 .aec-discover-link:hover {
-  color: #fff;
+  color: #FFFFFF;
   gap: 13px;
 }
 
@@ -903,13 +905,15 @@
 
 @keyframes aec-orb-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 4px rgba(197,161,90,.13),
-                0 0 12px rgba(197,161,90,.4);
+    box-shadow:
+      0 0 0 4px rgba(255,148,23,.13),
+      0 0 12px rgba(255,148,23,.4);
   }
 
   50% {
-    box-shadow: 0 0 0 7px rgba(197,161,90,.08),
-                0 0 19px rgba(197,161,90,.75);
+    box-shadow:
+      0 0 0 7px rgba(255,148,23,.08),
+      0 0 19px rgba(255,148,23,.75);
   }
 }
 
@@ -941,7 +945,7 @@
     width: 100%;
     justify-content: center;
     padding-top: 10px;
-    border-top: 1px solid rgba(240,209,138,.2);
+    border-top: 1px solid rgba(255,148,23,.2);
   }
 }
 

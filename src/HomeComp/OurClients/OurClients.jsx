@@ -90,7 +90,7 @@ const ClientCard = ({ client }) => {
 
   return (
     <div className="aoc-client-card">
-      <div className="aoc-card-shine" />
+      <div className="aoc-card-shine" aria-hidden="true" />
 
       {!imageFailed ? (
         <img
@@ -172,13 +172,22 @@ const OurClients = () => {
       }`}
     >
       {/* Background decorations */}
-      <div className="aoc-background-glow" />
+      <div
+        className="aoc-background-glow"
+        aria-hidden="true"
+      />
 
-      <div className="aoc-floating-orb aoc-orb-one">
+      <div
+        className="aoc-floating-orb aoc-orb-one"
+        aria-hidden="true"
+      >
         <span />
       </div>
 
-      <div className="aoc-floating-orb aoc-orb-two">
+      <div
+        className="aoc-floating-orb aoc-orb-two"
+        aria-hidden="true"
+      >
         <span />
       </div>
 
@@ -186,30 +195,38 @@ const OurClients = () => {
 
         {/* Section heading */}
         <div className="aoc-heading aoc-reveal">
+
           <span className="aoc-eyebrow">
-            <span className="aoc-eyebrow-dot" />
-            Trusted by Industry Leaders
+            <span
+              className="aoc-eyebrow-dot"
+              aria-hidden="true"
+            />
+            TRUSTED PARTNERS
           </span>
 
           <h2>
-            Our Prestigious
-            <span> Clients &amp; Commercial Partners</span>
+            Building Relationships.
+            <span> Elevating Possibilities.</span>
           </h2>
 
           <p>
-            Elevating premier banks, commercial enterprises,
-            healthcare institutions, and luxury residences across India.
+            MAC ELEVATOR values every partnership.
+            Our elevator solutions are designed to support
+            the diverse requirements of residential,
+            commercial and institutional spaces.
           </p>
         </div>
 
         {/* Client logo rows */}
         <div className="aoc-rows aoc-reveal aoc-delay-one">
+
           <ClientMarquee clients={clientRows[0]} />
 
           <ClientMarquee
             clients={clientRows[1]}
             reverse={true}
           />
+
         </div>
 
         {/* Industries strip */}
@@ -240,6 +257,7 @@ const OurClients = () => {
               </div>
             ))}
           </div>
+
         </div>
 
         {/* Decorative bottom line */}

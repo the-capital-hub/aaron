@@ -7,14 +7,15 @@ import {
   FaMicrochip,
   FaShieldAlt,
 } from "react-icons/fa";
+
 import "./Hero.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
 const rotatingWords = [
-  "Luxury & Innovation",
-  "Elegance & Comfort",
+  "Precision & Performance",
+  "Innovation & Comfort",
   "Technology & Safety",
-  "Style & Performance",
+  "Design & Reliability",
 ];
 
 const Hero = () => {
@@ -49,7 +50,7 @@ const Hero = () => {
         </video>
       </div>
 
-      {/* Video blending and navy overlays */}
+      {/* Video blending and dark overlays */}
       <div className="aaron-hero-overlay"></div>
       <div className="aaron-hero-vignette"></div>
 
@@ -62,15 +63,12 @@ const Hero = () => {
         {/* LEFT CONTENT */}
         <div className="aaron-hero-content">
 
-            <Eyebrow>LUXURY VERTICAL MOBILITY</Eyebrow>
-
-          {/* <div className="aaron-eyebrow">
-            <span className="aaron-eyebrow-line"></span>
-            <span>LUXURY VERTICAL MOBILITY</span>
-          </div> */}
+          <Eyebrow>ENGINEERED TO ELEVATE</Eyebrow>
 
           <h1 className="aaron-hero-heading">
-            <span className="heading-line">Elevate Your Lifestyle</span>
+            <span className="heading-line">
+              Elevate Your Lifestyle
+            </span>
 
             <span className="heading-second-line">
               with{" "}
@@ -84,8 +82,9 @@ const Hero = () => {
           </h1>
 
           <p className="aaron-hero-description">
-            Experience the perfect combination of advanced technology,
-            elegant design and reliable performance with Aaron Elevators.
+            Discover thoughtfully designed elevator solutions
+            that bring together modern engineering, refined design
+            and dependable performance with MAC ELEVATOR.
           </p>
 
           {/* ACTION BUTTONS */}
@@ -102,7 +101,7 @@ const Hero = () => {
             <a
               href="/videos/hero-elevator.mp4"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="aaron-btn-outline"
             >
               <span className="aaron-play-icon">
@@ -119,16 +118,16 @@ const Hero = () => {
             <div className="aaron-feature">
               <FaGem className="aaron-feature-icon" />
               <span>
-                Luxury
+                Refined
                 <br />
-                Engineering
+                Design
               </span>
             </div>
 
             <div className="aaron-feature">
               <FaMicrochip className="aaron-feature-icon" />
               <span>
-                Advanced
+                Modern
                 <br />
                 Technology
               </span>
@@ -137,9 +136,9 @@ const Hero = () => {
             <div className="aaron-feature">
               <FaShieldAlt className="aaron-feature-icon" />
               <span>
-                Reliable
+                Safety
                 <br />
-                Performance
+                Focused
               </span>
             </div>
 
@@ -148,7 +147,7 @@ const Hero = () => {
 
       </div>
 
-      {/* GOLD WAVE DECORATION */}
+      {/* ORANGE WAVE DECORATION */}
       <div className="aaron-hero-wave" aria-hidden="true">
         <svg
           viewBox="0 0 1440 180"
@@ -178,7 +177,11 @@ const Hero = () => {
         <span className="aaron-scroll-mouse">
           <span></span>
         </span>
-        <span className="aaron-scroll-text">SCROLL TO EXPLORE</span>
+
+        <span className="aaron-scroll-text">
+          SCROLL TO EXPLORE
+        </span>
+
         <span className="aaron-scroll-arrows">⌄</span>
       </div>
 

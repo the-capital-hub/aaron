@@ -24,161 +24,164 @@ const reviews = [
     date: "3 days ago",
     rating: 5,
     review:
-      "Installed the Aaron Golden Home Elevator in our 4-storey villa with zero civil pit damage to our marble flooring. The whisper-quiet gearless motor and gold embossed finishes exceeded all our expectations."
+      "Installed the home elevator in our 4-storey villa. The smooth operation, thoughtful design and overall finish exceeded our expectations."
   },
   {
     name: "Anoop Nair",
     date: "5 months ago",
     rating: 5,
     review:
-      "We had an excellent experience with Aaron Lift Company in Ernakulam. The lift quality, prompt installation in 8 days, and after-sales service support have been top-notch from start to finish."
+      "We had an excellent experience with the elevator installation. The lift quality, installation process and after-sales support were impressive."
   },
   {
     name: "Vikram Merchant",
     date: "1 week ago",
     rating: 5,
     review:
-      "Selected Aaron MRL elevators for our premium residential project in Koramangala. The engineering precision, ride comfort, and smooth gearless operation are outstanding."
+      "Selected an MRL elevator for our residential project. The engineering precision, ride comfort and smooth operation are outstanding."
   },
   {
     name: "Dr. K. S. Parthasarathy",
     date: "7 months ago",
     rating: 5,
     review:
-      "Safety and smooth operation were my top concerns for my elderly parents. The gearless technology provides gentle movement, and the automatic battery rescue gives total peace of mind during power cuts."
+      "Safety and smooth operation were my top concerns for my elderly parents. The elevator provides comfortable movement and peace of mind."
   },
   {
     name: "Mathew Thomas",
     date: "2 days ago",
     rating: 5,
     review:
-      "The best combination of aesthetics and functionality. The curved panoramic glass elevator transformed our duplex villa into an architectural masterpiece with whisper-quiet movement."
+      "The combination of aesthetics and functionality is excellent. The glass elevator transformed our home and adds a beautiful architectural touch."
   },
   {
     name: "Sneha Singhania",
     date: "4 months ago",
     rating: 5,
     review:
-      "Managing elevators for a 120-unit housing society requires a reliable AMC partner. Aaron’s preventive maintenance and 24/7 rapid emergency response team have kept our fleet running with zero downtime."
+      "We needed dependable elevator maintenance for our residential community. The maintenance support and service experience have been excellent."
   },
   {
     name: "Ananya Deshmukh",
     date: "2 weeks ago",
     rating: 5,
     review:
-      "We had limited space in our stairwell, but Aaron’s pitless design fitted into the exact available dimensions without structural changes. The compact footprint with a spacious cabin is perfect for our home."
+      "We had limited space in our stairwell, but the elevator design fitted our available space perfectly. The cabin is comfortable and practical."
   },
   {
     name: "Col. H. S. Randhawa (Retd.)",
     date: "9 months ago",
     rating: 5,
     review:
-      "Precision engineering and uncompromised safety are evident in every component. The emergency rescue device and sturdy stainless-steel construction give us complete confidence with zero hidden costs."
+      "The engineering quality and attention to safety are impressive. The elevator components and overall construction give us confidence."
   },
   {
     name: "Priya Sundaram",
     date: "Yesterday",
     rating: 5,
     review:
-      "Aaron’s energy-efficient gearless traction drive operates on standard domestic power with minimal energy draw. The soft LED lighting and standby power-saving modes keep electricity bills virtually unaffected."
+      "The elevator operates smoothly and efficiently. Its thoughtful design and comfortable operation make everyday movement easier."
   },
   {
     name: "K. V. Subba Rao",
     date: "3 months ago",
     rating: 5,
     review:
-      "As a senior citizen, I was looking for a home elevator that would improve mobility. Aaron Elevators provided the perfect wheelchair-friendly solution with smooth door sensors and easy operation."
+      "As a senior citizen, I wanted a home elevator that would improve mobility. The solution has made moving between floors much easier."
   },
   {
     name: "Suresh Kumar Patel",
     date: "5 days ago",
     rating: 5,
     review:
-      "Our villa required a customized elevator cabin with natural teak wood trims. Aaron’s design team created exact 3D renders before fabrication, and the finished ride is remarkably smooth and silent."
+      "We wanted a customized elevator cabin for our villa. The design process and finished installation met our expectations."
   },
   {
     name: "Kavita Krishnamurthy",
     date: "8 months ago",
     rating: 5,
     review:
-      "The glass structural shaft allows natural sunlight to filter through into our hallway. Operation is whisper-silent with zero vibration, making every floor easily accessible for all family members."
+      "The glass elevator shaft adds a beautiful touch to our home. The smooth operation makes moving between floors comfortable."
   },
   {
     name: "Tarun Agarwal",
     date: "3 weeks ago",
     rating: 5,
     review:
-      "Installing an Aaron home lift has been one of our best investments. The intuitive touch controls, full-height light curtains for door safety, and quick response time make it a pleasure to use daily."
+      "The elevator has been a great addition to our home. Its controls are intuitive and the everyday experience is comfortable."
   },
   {
     name: "Dr. Radhika Nair",
     date: "2 months ago",
     rating: 5,
     review:
-      "The pitless hydraulic system was installed without cutting into our ground floor tiles. My senior family members can now move between floors independently and safely without climbing steep stairs."
+      "The elevator has improved accessibility for our senior family members. They can now move between floors more comfortably."
   },
   {
     name: "Arvind Swaminathan",
     date: "4 days ago",
     rating: 5,
     review:
-      "The engineering precision and material quality of Aaron elevators are top class. The automatic floor leveling aligns flush with every landing, eliminating trip hazards completely."
+      "The engineering precision and material quality are impressive. The elevator provides smooth and comfortable floor-to-floor movement."
   },
   {
     name: "Pooja Sharma",
     date: "11 months ago",
     rating: 5,
     review:
-      "The modern interior design with brushed rose gold stainless steel and smart digital indicator looks luxurious. The responsive touch screen and ambient floor lights significantly enhance our property value."
+      "The modern cabin interior and elegant finish look beautiful. The controls and lighting enhance the overall experience."
   },
   {
     name: "Rohan Mehra",
     date: "1 month ago",
     rating: 5,
     review:
-      "Aaron Elevators built a bespoke outdoor glass panoramic capsule for our beachside villa in Alibaug. Weatherproof IP-rated components and salt-resistant stainless steel construction have held up flawlessly."
+      "We selected a customized glass panoramic elevator for our villa. The design and overall installation quality have been impressive."
   },
   {
     name: "Bhavna Kulkarni",
     date: "6 months ago",
     rating: 5,
     review:
-      "The compact 2-passenger lift fit perfectly inside the spiral staircase cavity. The installation team was courteous, clean, and completed the commissioning 2 days ahead of schedule."
+      "The compact elevator design fitted perfectly into our available space. The installation team was courteous and professional."
   }
 ];
 
 const trustItems = [
   {
     icon: Award,
-    title: "ISO 9001:2015",
-    description: "Quality Management System Certified"
+    title: "Quality Focus",
+    description: "Commitment to quality and workmanship"
   },
   {
     icon: ShieldCheck,
-    title: "BIS Standards",
-    description: "IS 14665 Indian Lift Safety Compliant"
+    title: "Safety First",
+    description: "Safety focused elevator solutions"
   },
   {
     icon: BadgeCheck,
-    title: "European CE Norms",
-    description: "EN81 Machine Room Less Safety Standard"
+    title: "Modern Engineering",
+    description: "Thoughtful design and engineering"
   },
   {
     icon: Wrench,
-    title: "Lifelong Warranty",
-    description: "Comprehensive Equipment Coverage"
+    title: "Service Support",
+    description: "Maintenance and technical assistance"
   }
 ];
 
 const metrics = [
   { value: "6,300+", label: "Elevators Installed" },
   { value: "85+", label: "Indian Cities" },
-  { value: "18+", label: "Years of Excellence" }
+  { value: "18+", label: "Years of Experience" }
 ];
 
 function StarRating({ rating = 5 }) {
   return (
-    <div className="aet-stars" aria-label={`${rating} out of 5 stars`}>
+    <div
+      className="aet-stars"
+      aria-label={`${rating} out of 5 stars`}
+    >
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}
@@ -274,21 +277,20 @@ export default function ClientTestimonials() {
 
         {/* Heading */}
         <div className="aet-heading aet-reveal aet-delay-1">
-            <Eyebrow>
-                Client Testimonials
-
-            </Eyebrow>
-          
+          <Eyebrow>
+            CUSTOMER EXPERIENCES
+          </Eyebrow>
 
           <h2>
-            Trusted by <span>Leading Businesses</span>
+            Trusted by <span>Our Customers</span>
             <br className="aet-desktop-break" />
             Across India
           </h2>
 
           <p>
-            Discover what our customers say about their
-            experience with Aaron Elevators.
+            Discover customer experiences and learn how
+            MAC ELEVATOR helps make everyday movement
+            more comfortable.
           </p>
         </div>
 
@@ -319,7 +321,7 @@ export default function ClientTestimonials() {
 
           <div className="aet-rating-verified">
             <CheckCircle2 size={19} />
-            <span>Verified Buyer Feedback</span>
+            <span>Customer Feedback</span>
           </div>
 
         </div>
@@ -395,7 +397,7 @@ export default function ClientTestimonials() {
                   <StarRating rating={review.rating} />
 
                   <span className="aet-review-source">
-                    Google Review
+                    Customer Feedback
                   </span>
                 </div>
 
@@ -411,7 +413,7 @@ export default function ClientTestimonials() {
 
                   <span>
                     <CheckCircle2 size={14} />
-                    Customer Review
+                    Customer Experience
                   </span>
 
                   <span className="aet-review-number">
@@ -455,7 +457,7 @@ export default function ClientTestimonials() {
 
         {/* Trust Heading */}
         <div className="aet-trust-heading aet-reveal aet-delay-2">
-          <span>THE AARON ASSURANCE</span>
+          <span>THE MAC ELEVATOR ASSURANCE</span>
           <div />
         </div>
 
@@ -498,7 +500,7 @@ export default function ClientTestimonials() {
         {/* Bottom Note */}
         <div className="aet-bottom-note aet-reveal aet-delay-5">
           <MapPin size={15} />
-          <span>Engineering excellence across India</span>
+          <span>Elevator solutions across India</span>
           <MoveRight size={15} />
         </div>
 
