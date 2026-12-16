@@ -99,7 +99,7 @@ const OurProjects = () => {
         {/* Heading */}
         <div className="op-heading">
           <Eyebrow>
-            MAC ELEVATOR PROJECTS
+            MNC ELEVATOR PROJECTS
           </Eyebrow>
 
           <h2 className="op-title">
@@ -147,7 +147,7 @@ const OurProjects = () => {
                   <div className="op-image-wrap">
                     <img
                       src={project.image}
-                      alt={`${project.title} by MAC ELEVATOR`}
+                      alt={`${project.title} by MNC ELEVATOR`}
                       className="op-image"
                       loading="lazy"
                     />

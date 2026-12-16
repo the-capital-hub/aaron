@@ -93,7 +93,7 @@ const WhyChooseUs = () => {
     return () => observer.disconnect();
   }, []);
 
-  const heading = ["Why Choose", "MAC ELEVATOR?"];
+  const heading = ["Why Choose", "MNC ELEVATOR?"];
 
   return (
     <section
@@ -119,7 +119,7 @@ const WhyChooseUs = () => {
           {/* Left Content */}
           <div className="why-content">
             <Eyebrow>
-              WHY CHOOSE MAC ELEVATOR
+              WHY CHOOSE MNC ELEVATOR
             </Eyebrow>
 
             <h2 className="why-heading">
@@ -242,7 +242,7 @@ const WhyChooseUs = () => {
 
               <div
                 className="why-image-label"
-                aria-label="MAC ELEVATOR"
+                aria-label="MNC ELEVATOR"
               >
                 <span>ME</span>
               </div>

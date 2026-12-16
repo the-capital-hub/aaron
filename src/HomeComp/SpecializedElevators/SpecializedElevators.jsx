@@ -9,7 +9,7 @@ const products = [
     category: "Car Elevators",
     image: "/assets/images/specialized/apex-autovault-car-lift.webp",
     description:
-      "Single Vehicle Machine Room Less Elevator for Luxury Garages and Showrooms.",
+      "Single Vehicle MNChine Room Less Elevator for Luxury Garages and Showrooms.",
     speed: "0.25 m/s - 0.5 m/s",
     capacity: "3,000 kg - 5,000 kg (SUVs, Sports Cars & EV Vehicles)",
     pit: "1200mm Heavy Duty Pit or Ramp Access",
@@ -20,14 +20,14 @@ const products = [
     ],
     price: "₹40 – ₹45 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Single%20Car%20Elevator.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Single%20Car%20Elevator.",
   },
   {
     name: "MRL Heavy Twin Car Elevator",
     category: "Car Elevators",
     image: "/assets/images/specialized/grand-autodrive-car-lift.webp",
     description:
-      "High Capacity Machine Room Less Twin Car Elevator for Residential and Commercial Parking.",
+      "High Capacity MNChine Room Less Twin Car Elevator for Residential and Commercial Parking.",
     speed: "0.2 m/s - 0.35 m/s",
     capacity: "5,000 kg - 7,000 kg (Twin Vehicle / Heavy Luxury SUVs)",
     pit: "900mm Shallow Pit / Drive In Ramp",
@@ -38,14 +38,14 @@ const products = [
     ],
     price: "₹38 – ₹40 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Heavy%20Twin%20Car%20Elevator.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Heavy%20Twin%20Car%20Elevator.",
   },
   {
     name: "MRL Stealth Luxury Car Elevator",
     category: "Car Elevators",
     image: "/assets/images/specialized/phantom-stealth-car-lift.webp",
     description:
-      "Discreet Machine Room Less Subterranean Vehicle Elevator with Flush Top Deck.",
+      "Discreet MNChine Room Less Subterranean Vehicle Elevator with Flush Top Deck.",
     speed: "0.15 m/s - 0.3 m/s",
     capacity: "3,500 kg - 6,000 kg (Supercars, Armored SUVs & EVs)",
     pit: "1500mm Water Tight Sub Grade Pit",
@@ -56,7 +56,7 @@ const products = [
     ],
     price: "₹42 – ₹44 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Stealth%20Luxury%20Car%20Elevator.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Stealth%20Luxury%20Car%20Elevator.",
   },
   {
     name: "Small Stainless Kitchen Lift",
@@ -74,7 +74,7 @@ const products = [
     ],
     price: "₹4 – ₹5 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Small%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Small%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Medium Stainless Kitchen Lift",
@@ -92,7 +92,7 @@ const products = [
     ],
     price: "₹5 – ₹6 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Medium%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Medium%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Heavy Duty Stainless Kitchen Lift",
@@ -110,7 +110,7 @@ const products = [
     ],
     price: "₹7 – ₹8 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Stretcher and Bed Hospital Elevator",
@@ -128,7 +128,7 @@ const products = [
     ],
     price: "₹12 – ₹24 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Stretcher%20and%20Bed%20Hospital%20Elevator.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Stretcher%20and%20Bed%20Hospital%20Elevator.",
   },
   {
     name: "Heavy Duty Industrial Freight Elevator",
@@ -137,7 +137,7 @@ const products = [
     description:
       "Material and Cargo Handling Lift for Factories, Warehouses and Logistics Facilities.",
     speed: "0.5 m/s - 1.0 m/s",
-    capacity: "1,000 kg - 5,000 kg (Pallet Jacks & Heavy Machinery)",
+    capacity: "1,000 kg - 5,000 kg (Pallet Jacks & Heavy MNChinery)",
     pit: "1500mm Industrial Pit",
     features: [
       "Diamond Plate Anti Skid Steel Floor",
@@ -146,7 +146,7 @@ const products = [
     ],
     price: "₹9.5 – ₹25 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Industrial%20Freight%20Elevator.",
+      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Industrial%20Freight%20Elevator.",
   },
 ];
 
@@ -225,7 +225,7 @@ function SpecializedElevators() {
       {/* Heading */}
       <div className="se-heading">
         <Eyebrow>
-          MAC ELEVATOR COLLECTION
+          MNC ELEVATOR COLLECTION
         </Eyebrow>
 
         <h2 className="se-title">
@@ -280,7 +280,7 @@ function SpecializedElevators() {
                 <div className="se-image-wrap">
                   <img
                     src={product.image}
-                    alt={`${product.name} by MAC ELEVATOR`}
+                    alt={`${product.name} by MNC ELEVATOR`}
                     className="se-product-image"
                     loading="lazy"
                   />

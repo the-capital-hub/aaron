@@ -33,7 +33,7 @@ const categories = [
 
 const faqData = [
   {
-    question: "What types of elevators does MAC ELEVATOR offer?",
+    question: "What types of elevators does MNC ELEVATOR offer?",
     answer:
       "We offer different elevator solutions, including home elevators, passenger elevators, glass elevators, capsule elevators, hospital elevators, goods elevators and specialized elevator systems. Availability depends on project requirements.",
     category: "Technology & Types",
@@ -57,7 +57,7 @@ const faqData = [
     category: "Installation & Service",
   },
   {
-    question: "Does MAC ELEVATOR provide maintenance services?",
+    question: "Does MNC ELEVATOR provide maintenance services?",
     answer:
       "Elevator maintenance and Annual Maintenance Contract services can be discussed based on the elevator model and applicable service agreement. Contact our team for service details.",
     category: "Installation & Service",
@@ -161,7 +161,7 @@ const FAQ = () => {
           </h2>
 
           <p>
-            Find answers about MAC ELEVATOR solutions,
+            Find answers about MNC ELEVATOR solutions,
             installation, pricing, maintenance and customer support.
           </p>
         </div>
@@ -329,7 +329,7 @@ const FAQ = () => {
                 </p>
 
                 <a
-                  href="https://wa.me/917592056788?text=Hello%20MAC%20ELEVATOR%2C%20I%20have%20a%20technical%20query."
+                  href="https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20have%20a%20technical%20query."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="aaron-faq-whatsapp"

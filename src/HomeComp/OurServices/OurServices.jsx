@@ -85,7 +85,7 @@ const OurServices = () => {
         {/* Section Heading */}
         <div className="os-heading">
           <Eyebrow>
-            MAC ELEVATOR SERVICES
+            MNC ELEVATOR SERVICES
           </Eyebrow>
 
           <h2 className="os-title">
@@ -116,7 +116,7 @@ const OurServices = () => {
                   <div className="os-image-wrap">
                     <img
                       src={service.image}
-                      alt={`${service.title} by MAC ELEVATOR`}
+                      alt={`${service.title} by MNC ELEVATOR`}
                       className="os-image"
                       loading="lazy"
                     />

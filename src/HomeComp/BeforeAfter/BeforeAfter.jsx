@@ -79,7 +79,7 @@ const BeforeAfter = () => {
 
           <h2 className="ba-title">
             Experience the Difference{" "}
-            <span>with MAC ELEVATOR</span>
+            <span>with MNC ELEVATOR</span>
           </h2>
 
           <p className="ba-subtitle">

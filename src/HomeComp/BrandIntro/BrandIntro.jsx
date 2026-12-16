@@ -109,7 +109,7 @@ const BrandIntro = () => {
 
           <div className="brand-eyebrow reveal-item">
             <span className="brand-eyebrow-dot"></span>
-            <span>THE MAC ELEVATOR EXPERIENCE</span>
+            <span>THE MNC ELEVATOR EXPERIENCE</span>
           </div>
 
           <h2 className="brand-intro-title reveal-item">
@@ -122,7 +122,7 @@ const BrandIntro = () => {
           </div>
 
           <p className="brand-intro-description reveal-item">
-            MAC ELEVATOR brings together thoughtful design,
+            MNC ELEVATOR brings together thoughtful design,
             engineering precision and modern technology
             to deliver dependable vertical mobility
             solutions for residential and commercial spaces.
@@ -186,7 +186,7 @@ const BrandIntro = () => {
 
             <img
               src="/images/mega-elevator.png"
-              alt="Elevator interior by MAC ELEVATOR"
+              alt="Elevator interior by MNC ELEVATOR"
               loading="lazy"
             />
 

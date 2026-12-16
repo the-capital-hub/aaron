@@ -210,7 +210,7 @@ const OurClients = () => {
           </h2>
 
           <p>
-            MAC ELEVATOR values every partnership.
+            MNC ELEVATOR values every partnership.
             Our elevator solutions are designed to support
             the diverse requirements of residential,
             commercial and institutional spaces.

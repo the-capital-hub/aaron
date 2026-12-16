@@ -19,7 +19,7 @@ const products = [
     features: [
       "Gold Embossed Mandala Ceiling",
       "Etched Gold Mirror Cabins",
-      "Zero Shaft Machine Room",
+      "Zero Shaft MNChine Room",
     ],
   },
   {
@@ -218,7 +218,7 @@ function Check() {
 }
 
 function ProductCard({ product, index }) {
-  const message = `Hello MAC ELEVATOR, I would like to get a price quote for the ${product.name} model.`;
+  const message = `Hello MNC ELEVATOR, I would like to get a price quote for the ${product.name} model.`;
 
   const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(
     message
@@ -232,7 +232,7 @@ function ProductCard({ product, index }) {
       <div className="aec-card-image">
         <img
           src={product.image}
-          alt={`${product.name} by MAC ELEVATOR`}
+          alt={`${product.name} by MNC ELEVATOR`}
           loading="lazy"
           onError={(event) => {
             event.currentTarget.style.opacity = "0";
@@ -251,7 +251,7 @@ function ProductCard({ product, index }) {
 
         <div className="aec-image-content">
           <span className="aec-image-kicker">
-            MAC ELEVATOR COLLECTION
+            MNC ELEVATOR COLLECTION
           </span>
 
           <h3>{product.name}</h3>
@@ -388,7 +388,7 @@ export default function OurElevatorCollection() {
         <div className="aec-heading">
           <div className="aec-eyebrow">
             <span className="aec-eyebrow-orb" />
-            <span>THE MAC ELEVATOR COLLECTION</span>
+            <span>THE MNC ELEVATOR COLLECTION</span>
             <span className="aec-eyebrow-year">ENGINEERED TO ELEVATE</span>
           </div>
 

@@ -84,7 +84,7 @@ const Hero = () => {
           <p className="aaron-hero-description">
             Discover thoughtfully designed elevator solutions
             that bring together modern engineering, refined design
-            and dependable performance with MAC ELEVATOR.
+            and dependable performance with MNC ELEVATOR.
           </p>
 
           {/* ACTION BUTTONS */}

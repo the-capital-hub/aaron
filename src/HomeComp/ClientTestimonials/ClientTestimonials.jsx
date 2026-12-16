@@ -289,7 +289,7 @@ export default function ClientTestimonials() {
 
           <p>
             Discover customer experiences and learn how
-            MAC ELEVATOR helps make everyday movement
+            MNC ELEVATOR helps make everyday movement
             more comfortable.
           </p>
         </div>
@@ -457,7 +457,7 @@ export default function ClientTestimonials() {
 
         {/* Trust Heading */}
         <div className="aet-trust-heading aet-reveal aet-delay-2">
-          <span>THE MAC ELEVATOR ASSURANCE</span>
+          <span>THE MNC ELEVATOR ASSURANCE</span>
           <div />
         </div>
 

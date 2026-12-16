@@ -92,10 +92,10 @@ const Footer = () => {
           {/* BRAND */}
 
           <div className="af-brand">
-            <Link to="/" className="af-logo" aria-label="MAC ELEVATOR home">
+            <Link to="/" className="af-logo" aria-label="MNC ELEVATOR home">
               <img
                 src="/images/logo1.png"
-                alt="MAC ELEVATOR"
+                alt="MNC ELEVATOR"
               />
             </Link>
 
@@ -106,7 +106,7 @@ const Footer = () => {
             <p className="af-description">
               Discover dependable elevator solutions for residential,
               commercial and industrial spaces. From modern home lifts
-              to passenger and goods elevators, MAC ELEVATOR focuses
+              to passenger and goods elevators, MNC ELEVATOR focuses
               on quality, functionality and reliable elevator services.
             </p>
 
@@ -227,7 +227,7 @@ const Footer = () => {
 
               <div className="af-map">
                 <iframe
-                  title="MAC ELEVATOR Bengaluru Office"
+                  title="MNC ELEVATOR Bengaluru Office"
                   src="https://maps.google.com/maps?q=KHB%20Colony%205th%20Block%20Koramangala%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -297,7 +297,7 @@ const Footer = () => {
         <div className="af-container af-bottom-inner">
 
           <p>
-            © {year} MAC ELEVATOR. All Rights Reserved.
+            © {year} MNC ELEVATOR. All Rights Reserved.
           </p>
 
           <div className="af-legal">

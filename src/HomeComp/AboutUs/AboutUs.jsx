@@ -200,7 +200,7 @@ const AboutUs = () => {
 
               <img
                 src="/images/elevators/standard-ss-elevator.png"
-                alt="Elevator solution by MAC ELEVATOR"
+                alt="Elevator solution by MNC ELEVATOR"
                 loading="lazy"
               />
 
@@ -225,11 +225,11 @@ const AboutUs = () => {
             <Eyebrow>ABOUT US</Eyebrow>
 
             <h2 className="about-heading">
-              About <span>MAC ELEVATOR</span>
+              About <span>MNC ELEVATOR</span>
             </h2>
 
             <p className="about-description">
-              MAC ELEVATOR is focused on delivering
+              MNC ELEVATOR is focused on delivering
               dependable elevator solutions designed
               around safety, functionality and modern
               architectural requirements. We aim to make
@@ -244,7 +244,7 @@ const AboutUs = () => {
               <h3>Our Story</h3>
 
               <p>
-                At MAC ELEVATOR, our approach is built
+                At MNC ELEVATOR, our approach is built
                 around quality, precision and customer
                 satisfaction. We believe that every
                 elevator should offer a dependable
