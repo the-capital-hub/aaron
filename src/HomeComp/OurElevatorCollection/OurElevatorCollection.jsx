@@ -1,0 +1,495 @@
+
+import React, { useEffect, useRef, useState } from "react";
+import "./OurElevatorCollection.css";
+
+const PHONE = "917592056788";
+
+const products = [
+  {
+    id: 1,
+    name: "Golden Home Elevator",
+    category: "Home Lifts",
+    image: "/assets/images/elevators/golden-home-elevator.webp",
+    description: "Ultra luxury gold embossed cabin with MRL drive.",
+    speed: "1 m/s",
+    capacity: "300 kg to 450 kg",
+    passengers: "4 to 6 Passengers",
+    pit: "Pitless / 100mm minimal pit",
+    price: "₹10 – ₹20 L*",
+    features: [
+      "Gold Embossed Mandala Ceiling",
+      "Etched Gold Mirror Cabins",
+      "Zero Shaft Machine Room",
+    ],
+  },
+  {
+    id: 2,
+    name: "Rose Gold Home Elevator",
+    category: "Home Lifts",
+    image: "/assets/images/elevators/rose-gold-elevator.webp",
+    description: "Bespoke rose gold cabin with floral detailing.",
+    speed: "1 m/s",
+    capacity: "200 kg to 320 kg",
+    passengers: "2 to 4 Passengers",
+    pit: "Zero Pit / Direct Floor Mounting",
+    price: "₹10 – ₹20 L*",
+    features: [
+      "Sunburst Floral Mandala Ceiling",
+      "Etched Rose Gold Mirror Walls",
+      "Inlaid Circular Flower Marble Floor",
+    ],
+  },
+  {
+    id: 3,
+    name: "Black Mirror Home Elevator",
+    category: "Home Lifts",
+    image: "/assets/images/elevators/black-mirror-elevator.webp",
+    description: "Obsidian black mirror cabin with ambient LED lighting.",
+    speed: "1 m/s",
+    capacity: "400 kg",
+    passengers: "5 Passengers",
+    pit: "150mm Shallow Pit",
+    price: "₹11 – ₹22 L*",
+    features: [
+      "Illuminated Diffuse Canopy Ceiling",
+      "Black Obsidian Mirror Panels",
+      "Glass Touch Operating Panel",
+    ],
+  },
+  {
+    id: 4,
+    name: "Ultra Luxury Home Elevator",
+    category: "Home Lifts",
+    image: "/assets/images/elevators/ultra-luxury-elevator.webp",
+    description: "Grand royal gold cabin with crystal chandelier ceiling.",
+    speed: "1 m/s",
+    capacity: "400 kg to 650 kg",
+    passengers: "5 to 8 Passengers",
+    pit: "100mm Minimal Pit / Ramp Option",
+    price: "₹15 – ₹28 L*",
+    features: [
+      "Crystal Chandelier Ceiling",
+      "Backlit Gold Geometric Jali",
+      "Textured Decorative Wall Panels",
+    ],
+  },
+  {
+    id: 5,
+    name: "Wooden Home Elevator",
+    category: "Home Lifts",
+    image: "/assets/images/elevators/wooden-home-elevator.webp",
+    description: "Handcrafted teak and walnut cabin with warm lighting.",
+    speed: "1 m/s",
+    capacity: "250 kg to 400 kg",
+    passengers: "3 to 5 Passengers",
+    pit: "Zero Pit / 100mm Shallow Pit",
+    price: "₹12 – ₹20 L*",
+    features: [
+      "Teak and Walnut Wood Paneling",
+      "Warm Ambient LED Strips",
+      "Ornate Backlit Ceiling",
+    ],
+  },
+  {
+    id: 6,
+    name: "Standard SS Elevator",
+    category: "Passenger Lifts",
+    image: "/assets/images/elevators/standard-ss-elevator.webp",
+    description: "Brushed stainless steel cabin with elegant LED lighting.",
+    speed: "1 m/s",
+    capacity: "320 kg to 400 kg",
+    passengers: "4 to 5 Passengers",
+    pit: "100mm Shallow Pit / Ramp Option",
+    price: "₹09 – ₹13 L*",
+    features: [
+      "Brushed Hairline Stainless Steel",
+      "Perimeter LED Cove Ceiling",
+      "Laser Cut Accent Panels",
+    ],
+  },
+  {
+    id: 7,
+    name: "SS Matt Elevator",
+    category: "Passenger Lifts",
+    image: "/assets/images/elevators/ss-matt-elevator.webp",
+    description: "Matte black stainless steel with premium interior finish.",
+    speed: "1 m/s",
+    capacity: "320 kg to 480 kg",
+    passengers: "4 to 6 Passengers",
+    pit: "150mm Shallow Pit / Ramp Option",
+    price: "₹11 – ₹13 L*",
+    features: [
+      "Matte Black Stainless Steel Cabin",
+      "Perimeter LED Cove Ceiling",
+      "Warm Accent LED Strips",
+    ],
+  },
+  {
+    id: 8,
+    name: "Round Glass Elevator",
+    category: "Glass & Capsule",
+    image: "/assets/images/elevators/round-glass-elevator.webp",
+    description: "360 degree glass enclosure with a gold bronze frame.",
+    speed: "1 m/s",
+    capacity: "400 kg to 630 kg",
+    passengers: "5 to 8 Passengers",
+    pit: "150mm Shallow Pit / MRL Drive",
+    price: "₹35 – ₹45 L*",
+    features: [
+      "360 Degree Curved Toughened Glass",
+      "Gold Bronze Anodized Structure",
+      "Circular Radial Ceiling Lighting",
+    ],
+  },
+  {
+    id: 9,
+    name: "Panoramic Glass Elevator",
+    category: "Glass & Capsule",
+    image: "/assets/images/elevators/panoramic-glass-elevator.webp",
+    description: "Transparent panoramic glass elevator with modern fittings.",
+    speed: "1 m/s",
+    capacity: "500 kg to 1000 kg",
+    passengers: "6 to 13 Passengers",
+    pit: "300mm Shallow Pit",
+    price: "₹25 – ₹35 L*",
+    features: [
+      "360 Degree Transparent Glass",
+      "Stainless Steel Spider Fittings",
+      "Perimeter LED Base Lighting",
+    ],
+  },
+  {
+    id: 10,
+    name: "Lumiere Crystal Round",
+    category: "Glass & Capsule",
+    image: "/assets/images/elevators/lumiere-round-lift.webp",
+    description: "Crystal glass capsule lift for luxury homes and atriums.",
+    speed: "1 m/s",
+    capacity: "630 kg to 1150 kg",
+    passengers: "8 to 15 Passengers",
+    pit: "350mm Shallow Pit",
+    price: "₹35 – ₹60 L*",
+    features: [
+      "Cylindrical Curved Toughened Glass",
+      "Champagne Gold Anodized Frame",
+      "Spotlight Ring and Floor LED Halo",
+    ],
+  },
+];
+
+const filters = [
+  "All Elevators",
+  "Home Lifts",
+  "Passenger Lifts",
+  "Glass & Capsule",
+];
+
+function Arrow({ left = false }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={left ? "aec-arrow aec-arrow-left" : "aec-arrow"}
+    >
+      <path
+        d="M5 12H19M12 5L19 12L12 19"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Check() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 12.5L9.5 17L19 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ProductCard({ product, index }) {
+  const message = `Hello Aaron Elevators, I would like to get a price quote for the ${product.name} model.`;
+  const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+
+  return (
+    <article
+      className="aec-card"
+      style={{ "--card-index": index }}
+    >
+      <div className="aec-card-image">
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.style.opacity = "0";
+          }}
+        />
+
+        <div className="aec-image-shade" />
+
+        <span className="aec-category">
+          {product.category}
+        </span>
+
+        <span className="aec-model-number">
+          MODEL {String(product.id).padStart(2, "0")}
+        </span>
+
+        <div className="aec-image-content">
+          <span className="aec-image-kicker">
+            AARON SIGNATURE COLLECTION
+          </span>
+
+          <h3>{product.name}</h3>
+          <p>{product.description}</p>
+        </div>
+
+        <div className="aec-image-frame" />
+      </div>
+
+      <div className="aec-card-content">
+        <div className="aec-spec-grid">
+          <div className="aec-spec">
+            <span>Speed</span>
+            <strong>{product.speed}</strong>
+          </div>
+
+          <div className="aec-spec">
+            <span>Capacity</span>
+            <strong>{product.capacity}</strong>
+            <small>{product.passengers}</small>
+          </div>
+
+          <div className="aec-spec aec-spec-pit">
+            <span>Pit Requirement</span>
+            <strong>{product.pit}</strong>
+          </div>
+        </div>
+
+        <div className="aec-features">
+          <span className="aec-feature-title">
+            SIGNATURE FEATURES
+          </span>
+
+          {product.features.map((feature) => (
+            <div className="aec-feature" key={feature}>
+              <span className="aec-check">
+                <Check />
+              </span>
+              {feature}
+            </div>
+          ))}
+        </div>
+
+        <div className="aec-card-footer">
+          <div className="aec-price">
+            <span>Estimated Price</span>
+            <strong>{product.price}</strong>
+          </div>
+
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="aec-quote-button"
+          >
+            <span>Get Quote</span>
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function OurElevatorCollection() {
+  const sectionRef = useRef(null);
+  const trackRef = useRef(null);
+
+  const [activeFilter, setActiveFilter] = useState("All Elevators");
+  const [revealed, setRevealed] = useState(false);
+
+  const filteredProducts =
+    activeFilter === "All Elevators"
+      ? products
+      : products.filter(
+          (product) => product.category === activeFilter
+        );
+
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!trackRef.current) return;
+
+    trackRef.current.scrollTo({
+      left: 0,
+      behavior: "smooth",
+    });
+  }, [activeFilter]);
+
+  const scrollProducts = (direction) => {
+    if (!trackRef.current) return;
+
+    const card = trackRef.current.querySelector(".aec-card");
+    if (!card) return;
+
+    const distance = card.getBoundingClientRect().width + 22;
+
+    trackRef.current.scrollBy({
+      left: direction * distance,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      id="our-elevator-collection"
+      className={`aec-section ${revealed ? "aec-revealed" : ""}`}
+    >
+      <div className="aec-container">
+
+        {/* Heading */}
+        <div className="aec-heading">
+          <div className="aec-eyebrow">
+            <span className="aec-eyebrow-orb" />
+            <span>THE AARON COLLECTION</span>
+            <span className="aec-eyebrow-year">EST. EXCELLENCE</span>
+          </div>
+
+          <div className="aec-heading-row">
+            <div className="aec-heading-copy">
+              <h2>
+                Elevate Your World.
+                <span> Discover Our Models.</span>
+              </h2>
+
+              <p>
+                A refined collection of elevator solutions where
+                thoughtful engineering meets timeless design.
+              </p>
+            </div>
+
+            <div className="aec-navigation">
+              <button
+                type="button"
+                aria-label="Previous products"
+                onClick={() => scrollProducts(-1)}
+              >
+                <Arrow left />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next products"
+                onClick={() => scrollProducts(1)}
+              >
+                <Arrow />
+              </button>
+            </div>
+          </div>
+
+          <div className="aec-heading-line">
+            <span />
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div className="aec-filter-row">
+          <div className="aec-filters">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={`aec-filter ${
+                  activeFilter === filter ? "is-active" : ""
+                }`}
+                onClick={() => setActiveFilter(filter)}
+                aria-pressed={activeFilter === filter}
+              >
+                {filter}
+
+                {filter === "All Elevators" && (
+                  <span>{products.length}</span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <span className="aec-result-count">
+            SHOWING {filteredProducts.length} MODELS
+          </span>
+        </div>
+
+        {/* Cards */}
+        <div className="aec-track-outer">
+          <div
+            className="aec-track"
+            ref={trackRef}
+            key={activeFilter}
+          >
+            {filteredProducts.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                index={index}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom signature strip */}
+        <div className="aec-signature">
+          <div className="aec-signature-heading">
+            <span className="aec-signature-icon">✧</span>
+            <div>
+              <strong>Designed Around You</strong>
+              <span>Every detail has a purpose.</span>
+            </div>
+          </div>
+
+          <div className="aec-signature-points">
+            <span>Premium Design</span>
+            <i />
+            <span>Precision Engineering</span>
+            <i />
+            <span>Dedicated Support</span>
+          </div>
+
+          <a href="#contact" className="aec-discover-link">
+            DISCUSS YOUR PROJECT
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

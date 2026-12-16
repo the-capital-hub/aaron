@@ -1,0 +1,157 @@
+
+import React, { useEffect, useRef } from "react";
+import {
+  Wrench,
+  Settings,
+  Layers3,
+  DraftingCompass,
+  ArrowUpRight,
+} from "lucide-react";
+import "./OurServices.css";
+import Eyebrow from "../../components/Eyebrow/Eyebrow";
+
+const services = [
+  {
+    id: 1,
+    title: "Elevator Installation",
+    description:
+      "Professional elevator installation solutions designed around your building requirements.",
+    image: "/assets/images/services/elevator-installation.webp",
+    icon: Wrench,
+    number: "01",
+  },
+  {
+    id: 2,
+    title: "Maintenance & AMC",
+    description:
+      "Planned elevator maintenance and annual maintenance support for dependable operation.",
+    image: "/assets/images/services/elevator-maintenance.webp",
+    icon: Settings,
+    number: "02",
+  },
+  {
+    id: 3,
+    title: "Elevator Modernization",
+    description:
+      "Upgrade existing elevator systems with refreshed interiors and modern technology.",
+    image: "/assets/images/services/elevator-modernization.webp",
+    icon: Layers3,
+    number: "03",
+  },
+  {
+    id: 4,
+    title: "Consultation & Design",
+    description:
+      "Explore elevator design options and technical solutions for your project.",
+    image: "/assets/images/services/elevator-consultation.webp",
+    icon: DraftingCompass,
+    number: "04",
+  },
+];
+
+const OurServices = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add("os-visible");
+            observer.unobserve(section);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section className="os-section" id="services" ref={sectionRef}>
+      <div className="os-container">
+        {/* Section Heading */}
+        <div className="os-heading">
+            <Eyebrow>OUR SERVICES</Eyebrow>
+          
+
+          <h2 className="os-title">
+            Complete Elevator <span>Solutions</span>
+          </h2>
+
+          <p className="os-subtitle">
+            From installation to long term maintenance, discover elevator
+            solutions designed around safety, performance and your building
+            requirements.
+          </p>
+        </div>
+
+        {/* Services Grid */}
+        <div className="os-grid">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+
+            return (
+              <article
+                className="os-card"
+                key={service.id}
+                style={{ "--os-index": index }}
+              >
+                <div className="os-card-inner">
+                  {/* Image */}
+                  <div className="os-image-wrap">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="os-image"
+                      loading="lazy"
+                    />
+
+                    <div className="os-image-overlay" />
+
+                    <span className="os-number">
+                      {service.number}
+                    </span>
+
+                    <div className="os-icon">
+                      <Icon size={25} strokeWidth={1.7} />
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="os-content">
+                    <h3>{service.title}</h3>
+
+                    <span className="os-title-underline" />
+
+                    <p>{service.description}</p>
+
+                    <a href="#contact" className="os-button">
+                      <span>Explore Service</span>
+                      <ArrowUpRight size={17} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Bottom Decoration */}
+        <div className="os-bottom">
+          <span />
+          <p>ENGINEERED FOR ELEVATION. DESIGNED FOR EXCELLENCE.</p>
+          <span />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default OurServices;

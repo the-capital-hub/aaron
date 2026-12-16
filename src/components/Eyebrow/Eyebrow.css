@@ -1,0 +1,207 @@
+
+.eyebrow-creative {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  overflow: hidden;
+
+  padding: 11px 19px;
+
+  border: 1px solid rgba(197, 161, 90, 0.55);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(197, 161, 90, 0.05),
+    rgba(229, 184, 79, 0.14),
+    rgba(197, 161, 90, 0.05)
+  );
+
+  backdrop-filter: blur(10px);
+
+  animation: capsuleReveal 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* GOLDEN BORDER LIGHT */
+
+.eyebrow-creative::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    #fff0b5 45%,
+    #c5a15a 55%,
+    transparent 80%
+  );
+
+  background-size: 250% 100%;
+  animation: borderShine 4s linear infinite;
+
+  pointer-events: none;
+  opacity: 0.85;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* DOT */
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f4cd76;
+
+  box-shadow:
+    0 0 5px #e5b84f,
+    0 0 12px rgba(229, 184, 79, 0.65);
+
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* TEXT */
+
+.eyebrow-text {
+  position: relative;
+  z-index: 1;
+
+  color: #e5b84f;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  animation: textAppear 0.8s ease 0.25s both;
+}
+
+/* SOFT LIGHT SWEEP */
+
+.eyebrow-shine {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 35%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 235, 180, 0.22),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  pointer-events: none;
+
+  animation: capsuleShine 5s ease-in-out 1s infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes capsuleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes textAppear {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes borderShine {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes capsuleShine {
+  0%, 65% {
+    left: -60%;
+  }
+
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 5px #e5b84f, 0 0 12px rgba(229,184,79,.5);
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+    box-shadow: 0 0 10px #e5b84f, 0 0 19px rgba(229,184,79,.7);
+  }
+}
+
+/* HOVER */
+
+.eyebrow-creative:hover {
+  background: rgba(197, 161, 90, 0.15);
+  box-shadow: 0 0 22px rgba(197, 161, 90, 0.13);
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .eyebrow-creative {
+    padding: 10px 14px;
+    gap: 9px;
+  }
+
+  .eyebrow-text {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-creative,
+  .eyebrow-creative::before,
+  .eyebrow-dot,
+  .eyebrow-text,
+  .eyebrow-shine {
+    animation: none !important;
+  }
+}
