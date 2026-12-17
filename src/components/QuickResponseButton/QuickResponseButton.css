@@ -1,0 +1,441 @@
+
+/* =====================================
+   MAC ELEVATOR EMERGENCY WIDGET
+===================================== */
+
+.mac-emergency-widget {
+  position: fixed;
+  right: 25px;
+  bottom: 175px;
+  z-index: 9998;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Floating Button */
+
+.mac-emergency-toggle {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: #111111;
+  color: #FF9417;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.mac-emergency-toggle:hover {
+  background: #FF9417;
+  color: #111111;
+  transform: scale(1.08);
+}
+
+.mac-emergency-toggle.active {
+  background: #111111;
+  color: #FFFFFF;
+}
+
+/* Pulse */
+
+.mac-emergency-pulse {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #FF9417;
+  border-radius: 50%;
+  animation: macEmergencyPulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes macEmergencyPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* =====================================
+   POPUP PANEL
+===================================== */
+
+.mac-emergency-panel {
+  position: absolute;
+  right: 0;
+  bottom: 75px;
+  width: 360px;
+  max-height: min(650px, calc(100dvh - 130px));
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 16px;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.2);
+  animation: macEmergencyOpen 0.3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #FF9417 #F5F5F5;
+}
+
+@keyframes macEmergencyOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+
+.mac-emergency-header {
+  background: #111111;
+  color: #FFFFFF;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mac-emergency-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mac-emergency-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  background: #FF9417;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.mac-emergency-label {
+  display: block;
+  color: #FF9417;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.mac-emergency-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mac-emergency-header p {
+  margin: 5px 0 0;
+  color: #CCCCCC;
+  font-size: 12px;
+}
+
+.mac-emergency-close {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.mac-emergency-close:hover {
+  background: #FF9417;
+  color: #111111;
+}
+
+/* Alert */
+
+.mac-emergency-alert {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 15px;
+  margin: 15px 15px 5px;
+  background: #FFF4E7;
+  border: 1px solid #FFE0B9;
+  border-radius: 10px;
+  color: #E77C00;
+}
+
+.mac-emergency-alert > svg {
+  margin-top: 3px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.mac-emergency-alert h4 {
+  margin: 0 0 5px;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mac-emergency-alert p {
+  margin: 0;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Body */
+
+.mac-emergency-body {
+  padding: 15px;
+}
+
+.mac-emergency-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mac-emergency-section-title svg {
+  color: #FF9417;
+}
+
+/* Safety Steps */
+
+.mac-emergency-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.mac-emergency-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mac-step-number {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  border-radius: 50%;
+  background: #FFF0DC;
+  color: #E77C00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mac-emergency-step p {
+  margin: 3px 0 0;
+  color: #444444;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Contact Section */
+
+.mac-emergency-contact {
+  margin-top: 20px;
+  padding: 16px;
+  background: #F8F8F8;
+  border: 1px solid #EEEEEE;
+  border-radius: 12px;
+}
+
+.mac-emergency-contact h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.mac-emergency-contact p {
+  margin: 0 0 14px;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Call Button */
+
+.mac-emergency-call,
+.mac-emergency-whatsapp {
+  min-height: 45px;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.mac-emergency-call {
+  background: #FF9417;
+  color: #111111;
+}
+
+.mac-emergency-call:hover {
+  background: #111111;
+  color: #FFFFFF;
+}
+
+.mac-action-arrow {
+  margin-left: auto;
+}
+
+/* WhatsApp Button */
+
+.mac-emergency-whatsapp {
+  margin-top: 9px;
+  background: #25D366;
+  color: #FFFFFF;
+}
+
+.mac-emergency-whatsapp:hover {
+  background: #128C7E;
+  color: #FFFFFF;
+}
+
+/* Safety Note */
+
+.mac-emergency-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  margin-top: 15px;
+  background: #FFF8ED;
+  border-left: 3px solid #FF9417;
+  border-radius: 5px;
+}
+
+.mac-emergency-note svg {
+  color: #E77C00;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.mac-emergency-note p {
+  margin: 0;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* Helpline */
+
+.mac-emergency-helpline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #EAEAEA;
+  border-radius: 8px;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mac-emergency-helpline svg {
+  color: #E77C00;
+}
+
+/* Footer */
+
+.mac-emergency-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mac-emergency-footer svg {
+  color: #FF9417;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .mac-emergency-widget {
+    right: 16px;
+    bottom: 155px;
+  }
+
+  .mac-emergency-toggle {
+    width: 54px;
+    height: 54px;
+    font-size: 21px;
+  }
+
+  .mac-emergency-panel {
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100dvh - 180px);
+    bottom: 68px;
+  }
+
+  .mac-emergency-header {
+    padding: 16px;
+  }
+
+  .mac-emergency-body {
+    padding: 13px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-emergency-pulse {
+    animation: none;
+  }
+
+  .mac-emergency-panel {
+    animation: none;
+  }
+
+  .mac-emergency-toggle,
+  .mac-emergency-close,
+  .mac-emergency-call,
+  .mac-emergency-whatsapp {
+    transition: none;
+  }
+}

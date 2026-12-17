@@ -32,7 +32,7 @@ const Hero = () => {
   return (
     <section className="aaron-hero">
 
-      {/* Full cinematic video background */}
+      {/* Background Video */}
       <div className="aaron-hero-media">
         <video
           className="aaron-hero-video"
@@ -43,32 +43,27 @@ const Hero = () => {
           preload="metadata"
           poster="/images/home/elevator-poster.png"
         >
-          <source
-            src="/video/video.mp4"
-            type="video/mp4"
-          />
+          <source src="/video/video.mp4" type="video/mp4" />
         </video>
+        <div className="aaron-video-fallback" />
       </div>
 
-      {/* Video blending and dark overlays */}
-      <div className="aaron-hero-overlay"></div>
-      <div className="aaron-hero-vignette"></div>
+      {/* Background Overlays */}
+      <div className="aaron-hero-overlay" />
+      <div className="aaron-hero-vignette" />
+      <div className="aaron-hero-glow" />
+      <div className="aaron-hero-grid" />
 
-      {/* Background details */}
-      <div className="aaron-hero-glow"></div>
-      <div className="aaron-hero-grid"></div>
-
+      {/* Main Content */}
       <div className="aaron-hero-inner">
-
-        {/* LEFT CONTENT */}
         <div className="aaron-hero-content">
 
           <Eyebrow>ENGINEERED TO ELEVATE</Eyebrow>
 
           <h1 className="aaron-hero-heading">
-            <span className="heading-line">
-              Elevate Your Lifestyle
-            </span>
+            <h1 style={{color:"white"}}>Elevate Your Lifestyle
+</h1>
+            
 
             <span className="heading-second-line">
               with{" "}
@@ -87,9 +82,8 @@ const Hero = () => {
             and dependable performance with MNC ELEVATOR.
           </p>
 
-          {/* ACTION BUTTONS */}
+          {/* Action Buttons */}
           <div className="aaron-hero-actions">
-
             <a
               href="/products"
               className="aaron-btn-primary"
@@ -109,10 +103,9 @@ const Hero = () => {
               </span>
               Watch Our Video
             </a>
-
           </div>
 
-          {/* FEATURE HIGHLIGHTS */}
+          {/* Feature Highlights */}
           <div className="aaron-hero-features">
 
             <div className="aaron-feature">
@@ -144,10 +137,9 @@ const Hero = () => {
 
           </div>
         </div>
-
       </div>
 
-      {/* ORANGE WAVE DECORATION */}
+      {/* Orange Wave Decoration */}
       <div className="aaron-hero-wave" aria-hidden="true">
         <svg
           viewBox="0 0 1440 180"
@@ -172,10 +164,10 @@ const Hero = () => {
         </svg>
       </div>
 
-      {/* SCROLL INDICATOR */}
+      {/* Scroll Indicator */}
       <div className="aaron-scroll-indicator">
         <span className="aaron-scroll-mouse">
-          <span></span>
+          <span />
         </span>
 
         <span className="aaron-scroll-text">

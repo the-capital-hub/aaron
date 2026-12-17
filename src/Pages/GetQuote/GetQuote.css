@@ -1,0 +1,1021 @@
+
+.mnc-quote-page {
+  width: 100%;
+  overflow: hidden;
+  color: #111111;
+  background: #ffffff;
+  font-family: "Manrope", sans-serif;
+}
+
+.mnc-quote-container {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.mnc-quote-hero {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #111111;
+}
+
+.mnc-quote-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(
+      90deg,
+      #101010 0%,
+      rgba(16, 16, 16, 0.97) 29%,
+      rgba(16, 16, 16, 0.78) 48%,
+      rgba(16, 16, 16, 0.2) 100%
+    ),
+    url("/assets/images/emi-installation/emi-cta.webp");
+  background-size: cover;
+  background-position: center, center 48%;
+  transform: scale(1.02);
+}
+
+.mnc-quote-hero::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 100%;
+  background: #ff9417;
+}
+
+.mnc-quote-hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 38px;
+  padding-bottom: 38px;
+}
+
+.mnc-quote-hero-copy {
+  max-width: 650px;
+}
+
+.mnc-quote-hero-copy h1 {
+  max-width: 620px;
+  margin: 16px 0 14px;
+  color: #ffffff;
+  font-size: clamp(38px, 4.8vw, 58px);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -2px;
+}
+
+.mnc-quote-hero-copy h1 span {
+  display: block;
+  color: #ff9417;
+}
+
+.mnc-quote-hero-copy > p {
+  max-width: 500px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mnc-quote-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.mnc-quote-hero-points > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mnc-quote-hero-points > div > span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 148, 23, 0.7);
+  border-radius: 9px;
+  color: #ff9417;
+  background: rgba(255, 148, 23, 0.08);
+}
+
+.mnc-quote-hero-points svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mnc-quote-hero-points p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mnc-quote-hero-note {
+  position: absolute;
+  right: 24px;
+  bottom: 38px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mnc-quote-hero-note svg {
+  width: 17px;
+  color: #ff9417;
+}
+
+/* MAIN SECTION */
+
+.mnc-quote-main {
+  position: relative;
+  padding: 32px 0 38px;
+  background:
+    radial-gradient(
+      ellipse at 100% 90%,
+      rgba(255, 148, 23, 0.075),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+.mnc-quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.48fr);
+  align-items: start;
+  gap: 32px;
+}
+
+/* SIDEBAR */
+
+.mnc-quote-sidebar {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.mnc-quote-sidebar-heading h2 {
+  margin: 12px 0 12px;
+  color: #111111;
+  font-size: clamp(27px, 2.5vw, 35px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.mnc-quote-sidebar-heading h2 span {
+  display: block;
+  color: #e87900;
+}
+
+.mnc-quote-sidebar-heading > p {
+  max-width: 430px;
+  margin: 0;
+  color: #686868;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* BENEFITS */
+
+.mnc-quote-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.mnc-quote-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mnc-quote-benefit-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ffe1bf;
+  border-radius: 12px;
+  color: #ed8000;
+  background: #fff5ea;
+  transition: 0.3s ease;
+}
+
+.mnc-quote-benefit:hover .mnc-quote-benefit-icon {
+  color: #ffffff;
+  background: #ff9417;
+  border-color: #ff9417;
+  transform: translateY(-3px);
+}
+
+.mnc-quote-benefit-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.mnc-quote-benefit-content {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.mnc-quote-benefit-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mnc-quote-benefit-top > span {
+  color: #e87900;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mnc-quote-benefit-top h3 {
+  margin: 0;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mnc-quote-benefit-content > p {
+  margin: 5px 0 0;
+  color: #707070;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* SIDEBAR IMAGE */
+
+.mnc-quote-sidebar-image {
+  position: relative;
+  height: 220px;
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111111;
+}
+
+.mnc-quote-sidebar-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+.mnc-quote-sidebar-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.mnc-quote-sidebar-image:hover img {
+  transform: scale(1.07);
+}
+
+.mnc-quote-image-overlay {
+  position: absolute;
+  z-index: 1;
+  right: 17px;
+  bottom: 16px;
+  left: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.mnc-quote-image-overlay span {
+  color: #ffad49;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mnc-quote-image-overlay h3 {
+  max-width: 230px;
+  margin: 6px 0 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.mnc-quote-image-overlay > svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #111111;
+  background: #ff9417;
+}
+
+/* HELP CARD */
+
+.mnc-quote-help {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #f1dfca;
+  border-radius: 12px;
+  background: #fffaf4;
+}
+
+.mnc-quote-help-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background: #111111;
+}
+
+.mnc-quote-help-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mnc-quote-help h3 {
+  margin: 0 0 5px;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mnc-quote-help p {
+  margin: 0;
+  color: #737373;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mnc-quote-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  color: #e87900;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mnc-quote-help a svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.mnc-quote-help a:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* FORM CARD */
+
+.mnc-quote-form-card {
+  min-width: 0;
+  padding: 25px 25px 22px;
+  border: 1px solid #e7e7e7;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow:
+    0 12px 38px rgba(0, 0, 0, 0.045),
+    0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.mnc-quote-form-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.mnc-quote-form-header-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  color: #ffffff;
+  background: #ff9417;
+  box-shadow: 0 7px 16px rgba(255, 148, 23, 0.2);
+}
+
+.mnc-quote-form-header-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.mnc-quote-form-kicker {
+  color: #e87900;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.mnc-quote-form-header h2 {
+  margin: 4px 0;
+  color: #111111;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.mnc-quote-form-header p {
+  margin: 0;
+  color: #727272;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mnc-quote-required-note {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin: 13px 0 17px;
+  color: #777777;
+  font-size: 11px;
+}
+
+.mnc-quote-required-note span {
+  color: #e87900;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* FORM SECTIONS */
+
+.mnc-quote-form-section {
+  margin-bottom: 23px;
+}
+
+.mnc-quote-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #f0e6dc;
+}
+
+.mnc-quote-section-number {
+  width: 38px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #ff9417;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mnc-quote-section-heading h3 {
+  margin: 0 0 4px;
+  color: #171717;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.mnc-quote-section-heading p {
+  margin: 0;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mnc-quote-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 16px;
+}
+
+.mnc-quote-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mnc-quote-field-full {
+  grid-column: 1 / -1;
+}
+
+.mnc-quote-field label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: #272727;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-quote-field label > span:not(.mnc-quote-optional) {
+  color: #ed7500;
+}
+
+.mnc-quote-optional {
+  margin-left: auto;
+  color: #999999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.mnc-quote-field input,
+.mnc-quote-field select,
+.mnc-quote-field textarea {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  outline: none;
+  color: #222222;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.mnc-quote-field input::placeholder,
+.mnc-quote-field textarea::placeholder {
+  color: #999999;
+}
+
+.mnc-quote-field select {
+  cursor: pointer;
+}
+
+.mnc-quote-field input:focus,
+.mnc-quote-field select:focus,
+.mnc-quote-field textarea:focus {
+  border-color: #ff9417;
+  background: #fffdfa;
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.12);
+}
+
+.mnc-quote-field input[aria-invalid="true"],
+.mnc-quote-field select[aria-invalid="true"] {
+  border-color: #d83b3b;
+  box-shadow: 0 0 0 2px rgba(216, 59, 59, 0.08);
+}
+
+/* INPUT ICONS */
+
+.mnc-quote-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mnc-quote-input-wrap > svg {
+  position: absolute;
+  left: 12px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  color: #777777;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.mnc-quote-input-wrap:focus-within > svg {
+  color: #ed8000;
+}
+
+.mnc-quote-input-wrap input {
+  padding-left: 38px;
+}
+
+.mnc-quote-select-wrap {
+  position: relative;
+}
+
+.mnc-quote-select-wrap select {
+  appearance: none;
+  padding-right: 35px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px;
+}
+
+.mnc-quote-textarea-wrap {
+  align-items: flex-start;
+}
+
+.mnc-quote-textarea-wrap > svg {
+  top: 14px;
+}
+
+.mnc-quote-field textarea {
+  min-height: 105px;
+  height: 105px;
+  padding: 12px 12px 12px 38px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+/* VALIDATION */
+
+.mnc-quote-error {
+  color: #d83b3b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* SUBMIT */
+
+.mnc-quote-form-bottom {
+  padding-top: 5px;
+}
+
+.mnc-quote-submit {
+  width: 100%;
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #ffffff;
+  background: #ff9417;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 148, 23, 0.16);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mnc-quote-submit:hover {
+  background: #e97b00;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(255, 148, 23, 0.24);
+}
+
+.mnc-quote-submit:active {
+  transform: translateY(0);
+}
+
+.mnc-quote-submit svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mnc-quote-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.mnc-quote-privacy svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #555555;
+}
+
+.mnc-quote-privacy p {
+  max-width: 440px;
+  margin: 0;
+  color: #777777;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* BOTTOM STRIP */
+
+.mnc-quote-bottom {
+  padding: 21px 0;
+  background: #111111;
+}
+
+.mnc-quote-bottom-inner {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mnc-quote-bottom-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: #111111;
+  background: #ff9417;
+}
+
+.mnc-quote-bottom-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mnc-quote-bottom-inner h2 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mnc-quote-bottom-inner p {
+  margin: 0;
+  color: #bcbcbc;
+  font-size: 12px;
+}
+
+.mnc-quote-bottom-call {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 148, 23, 0.6);
+  border-radius: 8px;
+  color: #ffab43;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.mnc-quote-bottom-call:hover {
+  color: #111111;
+  background: #ff9417;
+}
+
+.mnc-quote-bottom-call svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .mnc-quote-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 22px;
+  }
+
+  .mnc-quote-form-card {
+    padding: 21px 18px;
+  }
+
+  .mnc-quote-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-quote-field-full {
+    grid-column: auto;
+  }
+
+  .mnc-quote-hero-note {
+    display: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .mnc-quote-container {
+    width: min(100% - 32px, 560px);
+  }
+
+  .mnc-quote-hero {
+    min-height: 355px;
+  }
+
+  .mnc-quote-hero-image {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(16, 16, 16, 0.97),
+        rgba(16, 16, 16, 0.76)
+      ),
+      url("/assets/images/emi-installation/emi-cta.webp");
+    background-position: center;
+  }
+
+  .mnc-quote-hero-content {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .mnc-quote-hero-copy h1 {
+    font-size: clamp(34px, 8vw, 44px);
+    letter-spacing: -1.3px;
+  }
+
+  .mnc-quote-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-quote-hero-points {
+    gap: 12px 16px;
+    margin-top: 22px;
+  }
+
+  .mnc-quote-hero-points > div {
+    gap: 7px;
+  }
+
+  .mnc-quote-hero-points > div > span {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mnc-quote-hero-points p {
+    font-size: 11px;
+  }
+
+  .mnc-quote-main {
+    padding: 24px 0;
+  }
+
+  .mnc-quote-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mnc-quote-sidebar {
+    padding-top: 0;
+  }
+
+  .mnc-quote-sidebar-heading h2 {
+    font-size: 29px;
+  }
+
+  .mnc-quote-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mnc-quote-benefit {
+    gap: 10px;
+  }
+
+  .mnc-quote-benefit-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+  }
+
+  .mnc-quote-benefit-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mnc-quote-benefit-top {
+    display: block;
+  }
+
+  .mnc-quote-benefit-top > span {
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .mnc-quote-benefit-top h3 {
+    font-size: 12px;
+  }
+
+  .mnc-quote-benefit-content > p {
+    font-size: 11px;
+  }
+
+  .mnc-quote-sidebar-image {
+    height: 205px;
+    margin-top: 22px;
+  }
+
+  .mnc-quote-form-card {
+    padding: 19px 15px;
+    border-radius: 13px;
+  }
+
+  .mnc-quote-form-header {
+    gap: 11px;
+  }
+
+  .mnc-quote-form-header-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+  }
+
+  .mnc-quote-form-header h2 {
+    font-size: 21px;
+  }
+
+  .mnc-quote-section-heading {
+    gap: 10px;
+  }
+
+  .mnc-quote-section-heading h3 {
+    font-size: 14px;
+  }
+
+  .mnc-quote-bottom-inner {
+    flex-wrap: wrap;
+  }
+
+  .mnc-quote-bottom-call {
+    margin-left: 57px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 390px) {
+  .mnc-quote-container {
+    width: calc(100% - 26px);
+  }
+
+  .mnc-quote-hero-copy h1 {
+    font-size: 33px;
+  }
+
+  .mnc-quote-hero-points {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mnc-quote-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-quote-form-card {
+    padding: 16px 11px;
+  }
+
+  .mnc-quote-bottom-call {
+    margin-left: 0;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-quote-page *,
+  .mnc-quote-page *::before,
+  .mnc-quote-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,838 @@
+
+:root {
+  --mnc-orange: #ff9417;
+  --mnc-black: #111111;
+  --mnc-white: #ffffff;
+  --mnc-text: #202020;
+  --mnc-muted: #666666;
+  --mnc-light: #f7f7f7;
+}
+
+.mnc-services-page {
+  width: 100%;
+  overflow: hidden;
+  color: var(--mnc-text);
+  background: var(--mnc-white);
+}
+
+.mnc-services-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* COMMON BUTTONS */
+
+.mnc-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.mnc-btn-primary {
+  color: var(--mnc-black);
+  background: var(--mnc-orange);
+}
+
+.mnc-btn-primary:hover {
+  color: var(--mnc-white);
+  background: #e98000;
+  transform: translateY(-3px);
+}
+
+.mnc-btn-outline {
+  color: var(--mnc-white);
+  border-color: var(--mnc-orange);
+  background: transparent;
+}
+
+.mnc-btn-outline:hover {
+  color: var(--mnc-black);
+  background: var(--mnc-orange);
+}
+
+.mnc-play-icon {
+  width: 21px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 10px;
+}
+
+/* HERO */
+
+.mnc-services-hero {
+  min-height: 405px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--mnc-white);
+  background: var(--mnc-black);
+  isolation: isolate;
+}
+
+.mnc-services-hero-image {
+  position: absolute;
+  inset: 0 0 0 43%;
+  z-index: -3;
+  background-image: url("/images/elevators/standard-ss-elevator.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.mnc-services-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      #111111 0%,
+      #111111 37%,
+      rgba(17, 17, 17, 0.94) 46%,
+      rgba(17, 17, 17, 0.25) 72%,
+      rgba(17, 17, 17, 0.08) 100%
+    );
+}
+
+.mnc-services-hero-shape {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 45%;
+  width: 100px;
+  background: var(--mnc-orange);
+  opacity: 0.85;
+  clip-path: polygon(75% 0, 100% 0, 25% 100%, 0 100%);
+}
+
+.mnc-services-hero-content {
+  padding-top: 20px;
+  padding-bottom: 25px;
+}
+
+.mnc-services-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 25px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.mnc-services-breadcrumb a {
+  color: var(--mnc-white);
+  text-decoration: none;
+}
+
+.mnc-services-breadcrumb a:hover {
+  color: var(--mnc-orange);
+}
+
+.mnc-services-hero-copy {
+  width: min(490px, 50%);
+}
+
+.mnc-services-hero-copy h1 {
+  margin: 10px 0 12px;
+  color: var(--mnc-white);
+  font-size: clamp(36px, 4.5vw, 54px);
+  line-height: 1.04;
+  font-weight: 850;
+  letter-spacing: -1.8px;
+}
+
+.mnc-services-hero-copy h1 span {
+  display: block;
+  color: var(--mnc-orange);
+}
+
+.mnc-services-hero-lead {
+  max-width: 440px;
+  margin: 0 0 12px;
+  color: var(--mnc-white);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.mnc-services-hero-description {
+  max-width: 430px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mnc-services-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mnc-services-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 23px;
+}
+
+.mnc-services-hero-highlights div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mnc-white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mnc-services-hero-highlights svg {
+  color: var(--mnc-orange);
+  font-size: 24px;
+}
+
+/* SECTION HEADING */
+
+.mnc-services-section-heading {
+  max-width: 760px;
+  margin: 0 auto 27px;
+  text-align: center;
+}
+
+.mnc-services-section-heading h2 {
+  margin: 8px 0;
+  color: var(--mnc-black);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.mnc-services-section-heading p {
+  margin: 0;
+  color: var(--mnc-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* SERVICE CARDS */
+
+.mnc-services-list-section {
+  padding: 24px 0 28px;
+  background: #ffffff;
+}
+
+.mnc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mnc-service-card {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 39%;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid #e9e9e9;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mnc-service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.11);
+}
+
+.mnc-service-card-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5px 3px 3px 7px;
+}
+
+.mnc-service-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.mnc-service-card-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--mnc-orange);
+  font-size: 26px;
+}
+
+.mnc-service-card-heading h3 {
+  margin: 0;
+  color: var(--mnc-black);
+  font-size: 16px;
+  line-height: 1.12;
+  font-weight: 850;
+}
+
+.mnc-service-card-content > p {
+  margin: 12px 0 10px;
+  color: #424242;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.mnc-service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #e87900;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mnc-service-card-link svg {
+  transition: transform 0.25s ease;
+}
+
+.mnc-service-card-link:hover svg {
+  transform: translateX(5px);
+}
+
+.mnc-service-card-image {
+  min-height: 128px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #eeeeee;
+}
+
+.mnc-service-card-image img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mnc-service-card:hover .mnc-service-card-image img {
+  transform: scale(1.07);
+}
+
+.mnc-service-image-corner {
+  width: 27px;
+  height: 27px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--mnc-orange);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* PROCESS */
+
+.mnc-service-process {
+  position: relative;
+  padding: 27px 0 30px;
+  overflow: hidden;
+  color: var(--mnc-white);
+  background: #101010;
+  isolation: isolate;
+}
+
+.mnc-service-process-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.8)),
+    url("/images/elevators/standard-ss-elevator.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.mnc-heading-light h2 {
+  color: var(--mnc-white);
+}
+
+.mnc-heading-light p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mnc-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mnc-process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mnc-process-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 9px;
+  border: 2px solid var(--mnc-orange);
+  border-radius: 50%;
+  color: var(--mnc-orange);
+  background: #ffffff;
+  font-size: 25px;
+  transition: 0.3s ease;
+}
+
+.mnc-process-step:hover .mnc-process-icon {
+  color: var(--mnc-black);
+  background: var(--mnc-orange);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.mnc-process-number {
+  color: var(--mnc-orange);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-process-step h3 {
+  margin: 4px 0 5px;
+  color: var(--mnc-white);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.mnc-process-step p {
+  max-width: 190px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mnc-process-arrow {
+  position: absolute;
+  top: 18px;
+  right: -17px;
+  color: var(--mnc-orange);
+  font-size: 21px;
+}
+
+/* WHY CHOOSE US + FAQ */
+
+.mnc-service-trust-section {
+  padding: 28px 0;
+  background: #ffffff;
+}
+
+.mnc-service-trust-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.mnc-why-choose > h2,
+.mnc-service-faq > h2 {
+  max-width: 420px;
+  margin: 8px 0 15px;
+  color: var(--mnc-black);
+  font-size: clamp(24px, 2.8vw, 31px);
+  line-height: 1.12;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.mnc-advantages-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mnc-advantage-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 7px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.mnc-advantage-item:last-child {
+  border-bottom: 0;
+}
+
+.mnc-advantage-icon {
+  width: 52px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: #ed8200;
+  background: #fff0df;
+  font-size: 24px;
+}
+
+.mnc-advantage-item h3 {
+  margin: 0 0 3px;
+  color: var(--mnc-black);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mnc-advantage-item p {
+  margin: 0;
+  color: var(--mnc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* FAQ */
+
+.mnc-faq-list {
+  overflow: hidden;
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.mnc-faq-item {
+  border-bottom: 1px solid #e9e9e9;
+}
+
+.mnc-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.mnc-faq-item.active {
+  background: #fff8f0;
+}
+
+.mnc-faq-question {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  color: var(--mnc-black);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mnc-faq-question svg {
+  flex-shrink: 0;
+  color: #e87900;
+  font-size: 12px;
+}
+
+.mnc-faq-answer {
+  padding: 0 14px 13px;
+}
+
+.mnc-faq-answer p {
+  margin: 0;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* CONTACT CTA */
+
+.mnc-service-contact-section {
+  padding: 0 0 28px;
+  background: #ffffff;
+}
+
+.mnc-service-contact-card {
+  min-height: 175px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  color: var(--mnc-white);
+  background: var(--mnc-black);
+  isolation: isolate;
+}
+
+.mnc-service-contact-image {
+  position: absolute;
+  inset: 0 0 0 55%;
+  z-index: -2;
+  background-image: url("/images/elevators/standard-ss-elevator.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.mnc-service-contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #111111 0%,
+    #111111 48%,
+    rgba(17, 17, 17, 0.88) 58%,
+    rgba(17, 17, 17, 0.08) 100%
+  );
+}
+
+.mnc-service-contact-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54%;
+  z-index: -1;
+  width: 80px;
+  background: var(--mnc-orange);
+  clip-path: polygon(70% 0, 100% 0, 30% 100%, 0 100%);
+}
+
+.mnc-service-contact-content {
+  width: min(650px, 70%);
+  padding: 22px 30px;
+}
+
+.mnc-service-contact-content h2 {
+  margin: 8px 0;
+  color: var(--mnc-white);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.12;
+  font-weight: 850;
+}
+
+.mnc-service-contact-content > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mnc-service-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .mnc-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-service-trust-grid {
+    gap: 28px;
+  }
+
+  .mnc-services-hero-copy {
+    width: 58%;
+  }
+
+  .mnc-services-hero-image {
+    left: 38%;
+  }
+}
+
+@media (max-width: 700px) {
+  .mnc-services-container {
+    width: min(100% - 30px, 540px);
+  }
+
+  .mnc-services-hero {
+    min-height: auto;
+  }
+
+  .mnc-services-hero-image {
+    inset: 0;
+    opacity: 0.35;
+    background-position: center;
+  }
+
+  .mnc-services-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.97),
+      rgba(17, 17, 17, 0.78)
+    );
+  }
+
+  .mnc-services-hero-shape {
+    left: auto;
+    right: 0;
+    width: 55px;
+    opacity: 0.35;
+  }
+
+  .mnc-services-hero-content {
+    padding-top: 17px;
+    padding-bottom: 24px;
+  }
+
+  .mnc-services-breadcrumb {
+    margin-bottom: 22px;
+  }
+
+  .mnc-services-hero-copy {
+    width: 100%;
+  }
+
+  .mnc-services-hero-copy h1 {
+    max-width: 480px;
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  .mnc-services-hero-lead {
+    font-size: 15px;
+  }
+
+  .mnc-services-hero-highlights {
+    gap: 13px;
+  }
+
+  .mnc-services-hero-highlights div {
+    font-size: 11px;
+  }
+
+  .mnc-services-hero-highlights svg {
+    font-size: 20px;
+  }
+
+  .mnc-services-list-section,
+  .mnc-service-trust-section {
+    padding: 25px 0;
+  }
+
+  .mnc-services-section-heading {
+    margin-bottom: 20px;
+  }
+
+  .mnc-services-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .mnc-services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mnc-service-card {
+    min-height: 145px;
+  }
+
+  .mnc-service-card-heading h3 {
+    font-size: 15px;
+  }
+
+  .mnc-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 25px;
+  }
+
+  .mnc-process-arrow {
+    display: none;
+  }
+
+  .mnc-service-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mnc-why-choose > h2,
+  .mnc-service-faq > h2 {
+    font-size: 26px;
+  }
+
+  .mnc-service-contact-card {
+    min-height: 230px;
+  }
+
+  .mnc-service-contact-image {
+    inset: 0;
+    opacity: 0.3;
+  }
+
+  .mnc-service-contact-card::before {
+    background: rgba(17, 17, 17, 0.83);
+  }
+
+  .mnc-service-contact-card::after {
+    display: none;
+  }
+
+  .mnc-service-contact-content {
+    width: 100%;
+    padding: 23px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mnc-services-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mnc-services-hero-actions .mnc-btn {
+    width: 100%;
+  }
+
+  .mnc-services-hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mnc-service-card {
+    grid-template-columns: minmax(0, 1fr) 35%;
+  }
+
+  .mnc-service-card-image {
+    min-height: 135px;
+  }
+
+  .mnc-process-grid {
+    gap: 22px 12px;
+  }
+
+  .mnc-service-contact-actions {
+    flex-direction: column;
+  }
+
+  .mnc-service-contact-actions .mnc-btn {
+    width: 100%;
+  }
+}

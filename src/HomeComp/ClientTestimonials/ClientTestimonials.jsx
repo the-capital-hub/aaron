@@ -12,7 +12,7 @@ import {
   Wrench,
   Quote,
   MapPin,
-  MoveRight
+  MoveRight,
 } from "lucide-react";
 
 import "./ClientTestimonials.css";
@@ -24,169 +24,171 @@ const reviews = [
     date: "3 days ago",
     rating: 5,
     review:
-      "Installed the home elevator in our 4-storey villa. The smooth operation, thoughtful design and overall finish exceeded our expectations."
+      "Installed the home elevator in our 4-storey villa. The smooth operation, thoughtful design and overall finish exceeded our expectations.",
   },
   {
     name: "Anoop Nair",
     date: "5 months ago",
     rating: 5,
     review:
-      "We had an excellent experience with the elevator installation. The lift quality, installation process and after-sales support were impressive."
+      "We had an excellent experience with the elevator installation. The lift quality, installation process and after-sales support were impressive.",
   },
   {
     name: "Vikram Merchant",
     date: "1 week ago",
     rating: 5,
     review:
-      "Selected an MRL elevator for our residential project. The engineering precision, ride comfort and smooth operation are outstanding."
+      "Selected an MRL elevator for our residential project. The engineering precision, ride comfort and smooth operation are outstanding.",
   },
   {
     name: "Dr. K. S. Parthasarathy",
     date: "7 months ago",
     rating: 5,
     review:
-      "Safety and smooth operation were my top concerns for my elderly parents. The elevator provides comfortable movement and peace of mind."
+      "Safety and smooth operation were my top concerns for my elderly parents. The elevator provides comfortable movement and peace of mind.",
   },
   {
     name: "Mathew Thomas",
     date: "2 days ago",
     rating: 5,
     review:
-      "The combination of aesthetics and functionality is excellent. The glass elevator transformed our home and adds a beautiful architectural touch."
+      "The combination of aesthetics and functionality is excellent. The glass elevator transformed our home and adds a beautiful architectural touch.",
   },
   {
     name: "Sneha Singhania",
     date: "4 months ago",
     rating: 5,
     review:
-      "We needed dependable elevator maintenance for our residential community. The maintenance support and service experience have been excellent."
+      "We needed dependable elevator maintenance for our residential community. The maintenance support and service experience have been excellent.",
   },
   {
     name: "Ananya Deshmukh",
     date: "2 weeks ago",
     rating: 5,
     review:
-      "We had limited space in our stairwell, but the elevator design fitted our available space perfectly. The cabin is comfortable and practical."
+      "We had limited space in our stairwell, but the elevator design fitted our available space perfectly. The cabin is comfortable and practical.",
   },
   {
     name: "Col. H. S. Randhawa (Retd.)",
     date: "9 months ago",
     rating: 5,
     review:
-      "The engineering quality and attention to safety are impressive. The elevator components and overall construction give us confidence."
+      "The engineering quality and attention to safety are impressive. The elevator components and overall construction give us confidence.",
   },
   {
     name: "Priya Sundaram",
     date: "Yesterday",
     rating: 5,
     review:
-      "The elevator operates smoothly and efficiently. Its thoughtful design and comfortable operation make everyday movement easier."
+      "The elevator operates smoothly and efficiently. Its thoughtful design and comfortable operation make everyday movement easier.",
   },
   {
     name: "K. V. Subba Rao",
     date: "3 months ago",
     rating: 5,
     review:
-      "As a senior citizen, I wanted a home elevator that would improve mobility. The solution has made moving between floors much easier."
+      "As a senior citizen, I wanted a home elevator that would improve mobility. The solution has made moving between floors much easier.",
   },
   {
     name: "Suresh Kumar Patel",
     date: "5 days ago",
     rating: 5,
     review:
-      "We wanted a customized elevator cabin for our villa. The design process and finished installation met our expectations."
+      "We wanted a customized elevator cabin for our villa. The design process and finished installation met our expectations.",
   },
   {
     name: "Kavita Krishnamurthy",
     date: "8 months ago",
     rating: 5,
     review:
-      "The glass elevator shaft adds a beautiful touch to our home. The smooth operation makes moving between floors comfortable."
+      "The glass elevator shaft adds a beautiful touch to our home. The smooth operation makes moving between floors comfortable.",
   },
   {
     name: "Tarun Agarwal",
     date: "3 weeks ago",
     rating: 5,
     review:
-      "The elevator has been a great addition to our home. Its controls are intuitive and the everyday experience is comfortable."
+      "The elevator has been a great addition to our home. Its controls are intuitive and the everyday experience is comfortable.",
   },
   {
     name: "Dr. Radhika Nair",
     date: "2 months ago",
     rating: 5,
     review:
-      "The elevator has improved accessibility for our senior family members. They can now move between floors more comfortably."
+      "The elevator has improved accessibility for our senior family members. They can now move between floors more comfortably.",
   },
   {
     name: "Arvind Swaminathan",
     date: "4 days ago",
     rating: 5,
     review:
-      "The engineering precision and material quality are impressive. The elevator provides smooth and comfortable floor-to-floor movement."
+      "The engineering precision and material quality are impressive. The elevator provides smooth and comfortable floor-to-floor movement.",
   },
   {
     name: "Pooja Sharma",
     date: "11 months ago",
     rating: 5,
     review:
-      "The modern cabin interior and elegant finish look beautiful. The controls and lighting enhance the overall experience."
+      "The modern cabin interior and elegant finish look beautiful. The controls and lighting enhance the overall experience.",
   },
   {
     name: "Rohan Mehra",
     date: "1 month ago",
     rating: 5,
     review:
-      "We selected a customized glass panoramic elevator for our villa. The design and overall installation quality have been impressive."
+      "We selected a customized glass panoramic elevator for our villa. The design and overall installation quality have been impressive.",
   },
   {
     name: "Bhavna Kulkarni",
     date: "6 months ago",
     rating: 5,
     review:
-      "The compact elevator design fitted perfectly into our available space. The installation team was courteous and professional."
-  }
+      "The compact elevator design fitted perfectly into our available space. The installation team was courteous and professional.",
+  },
 ];
 
 const trustItems = [
   {
     icon: Award,
     title: "Quality Focus",
-    description: "Commitment to quality and workmanship"
+    description: "Commitment to quality and workmanship",
   },
   {
     icon: ShieldCheck,
     title: "Safety First",
-    description: "Safety focused elevator solutions"
+    description: "Safety focused elevator solutions",
   },
   {
     icon: BadgeCheck,
     title: "Modern Engineering",
-    description: "Thoughtful design and engineering"
+    description: "Thoughtful design and engineering",
   },
   {
     icon: Wrench,
     title: "Service Support",
-    description: "Maintenance and technical assistance"
-  }
+    description: "Maintenance and technical assistance",
+  },
 ];
 
 const metrics = [
   { value: "6,300+", label: "Elevators Installed" },
   { value: "85+", label: "Indian Cities" },
-  { value: "18+", label: "Years of Experience" }
+  { value: "18+", label: "Years of Experience" },
 ];
 
-function StarRating({ rating = 5 }) {
+function StarRating({ rating = 5, size = 15 }) {
   return (
     <div
       className="aet-stars"
+      role="img"
       aria-label={`${rating} out of 5 stars`}
     >
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}
-          size={15}
+          size={size}
           fill={index < rating ? "currentColor" : "none"}
+          aria-hidden="true"
         />
       ))}
     </div>
@@ -202,11 +204,23 @@ export default function ClientTestimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
 
-  // Scroll reveal
+  // Scroll reveal with fallback
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      reducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -217,7 +231,7 @@ export default function ClientTestimonials() {
       },
       {
         threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
+        rootMargin: "0px 0px -40px 0px",
       }
     );
 
@@ -226,7 +240,7 @@ export default function ClientTestimonials() {
     return () => observer.disconnect();
   }, []);
 
-  // Responsive cards
+  // Responsive carousel card count
   useEffect(() => {
     const updateVisibleCount = () => {
       if (window.innerWidth <= 600) {
@@ -247,24 +261,32 @@ export default function ClientTestimonials() {
     };
   }, []);
 
-  const maxIndex = Math.max(0, reviews.length - visibleCount);
+  const maxIndex = Math.max(
+    0,
+    reviews.length - visibleCount
+  );
 
+  // Keep active index within available range
   useEffect(() => {
-    setActiveIndex((current) => Math.min(current, maxIndex));
+    setActiveIndex((current) =>
+      Math.min(current, maxIndex)
+    );
   }, [maxIndex]);
 
-  // Carousel positioning
+  // Update carousel position
   useEffect(() => {
     const track = trackRef.current;
-    const card = cardRefs.current[activeIndex];
+    const activeCard = cardRefs.current[activeIndex];
 
-    if (track && card) {
-      track.style.transform = `translateX(-${card.offsetLeft}px)`;
+    if (track && activeCard) {
+      track.style.transform = `translate3d(-${activeCard.offsetLeft}px, 0, 0)`;
     }
   }, [activeIndex, visibleCount]);
 
   const goTo = (index) => {
-    setActiveIndex(Math.max(0, Math.min(index, maxIndex)));
+    setActiveIndex(
+      Math.max(0, Math.min(index, maxIndex))
+    );
   };
 
   return (
@@ -272,16 +294,15 @@ export default function ClientTestimonials() {
       className={`aet-section ${isVisible ? "aet-visible" : ""}`}
       id="reviews"
       ref={sectionRef}
+      aria-labelledby="aet-main-title"
     >
       <div className="aet-container">
 
-        {/* Heading */}
+        {/* Main Heading */}
         <div className="aet-heading aet-reveal aet-delay-1">
-          <Eyebrow>
-            CUSTOMER EXPERIENCES
-          </Eyebrow>
+          <Eyebrow>CUSTOMER EXPERIENCES</Eyebrow>
 
-          <h2>
+          <h2 id="aet-main-title">
             Trusted by <span>Our Customers</span>
             <br className="aet-desktop-break" />
             Across India
@@ -294,11 +315,15 @@ export default function ClientTestimonials() {
           </p>
         </div>
 
-        {/* Google Rating */}
-        <div className="aet-rating-panel aet-reveal aet-delay-2">
-
+        {/* Rating Panel */}
+        <div
+          className="aet-rating-panel aet-reveal aet-delay-2"
+          aria-label="Customer rating summary"
+        >
           <div className="aet-rating-brand">
-            <div className="aet-google-icon">G</div>
+            <div className="aet-google-icon" aria-hidden="true">
+              G
+            </div>
 
             <div>
               <div className="aet-rating-number">
@@ -323,12 +348,10 @@ export default function ClientTestimonials() {
             <CheckCircle2 size={19} />
             <span>Customer Feedback</span>
           </div>
-
         </div>
 
         {/* Review Heading */}
         <div className="aet-review-heading aet-reveal aet-delay-3">
-
           <div>
             <span className="aet-mini-label">
               CUSTOMER STORIES
@@ -338,12 +361,11 @@ export default function ClientTestimonials() {
           </div>
 
           <div className="aet-controls">
-
             <button
               type="button"
               onClick={() => goTo(activeIndex - 1)}
               disabled={activeIndex === 0}
-              aria-label="Previous review"
+              aria-label="Previous reviews"
             >
               <ChevronLeft size={20} />
             </button>
@@ -352,33 +374,40 @@ export default function ClientTestimonials() {
               type="button"
               onClick={() => goTo(activeIndex + 1)}
               disabled={activeIndex >= maxIndex}
-              aria-label="Next review"
+              aria-label="Next reviews"
             >
               <ChevronRight size={20} />
             </button>
-
           </div>
         </div>
 
-        {/* Carousel */}
-        <div className="aet-carousel-viewport aet-reveal aet-delay-4">
-
-          <div className="aet-track" ref={trackRef}>
-
+        {/* Reviews Carousel */}
+        <div
+          className="aet-carousel-viewport aet-reveal aet-delay-4"
+          role="region"
+          aria-label="Customer testimonials"
+          aria-roledescription="carousel"
+        >
+          <div
+            className="aet-track"
+            ref={trackRef}
+            aria-live="polite"
+          >
             {reviews.map((review, index) => (
               <article
                 className="aet-review-card"
-                key={review.name}
+                key={`${review.name}-${index}`}
                 ref={(element) => {
                   cardRefs.current[index] = element;
                 }}
+                aria-label={`Review ${index + 1} of ${reviews.length}`}
               >
-
                 <div className="aet-card-top">
-
                   <div className="aet-customer">
-
-                    <div className="aet-avatar">
+                    <div
+                      className="aet-avatar"
+                      aria-hidden="true"
+                    >
                       {review.name.charAt(0)}
                     </div>
 
@@ -386,11 +415,14 @@ export default function ClientTestimonials() {
                       <h4>{review.name}</h4>
                       <span>{review.date}</span>
                     </div>
-
                   </div>
 
-                  <div className="aet-google-symbol">G</div>
-
+                  <div
+                    className="aet-google-symbol"
+                    aria-hidden="true"
+                  >
+                    G
+                  </div>
                 </div>
 
                 <div className="aet-card-rating">
@@ -401,7 +433,7 @@ export default function ClientTestimonials() {
                   </span>
                 </div>
 
-                <div className="aet-quote-icon">
+                <div className="aet-quote-icon" aria-hidden="true">
                   <Quote size={26} fill="currentColor" />
                 </div>
 
@@ -410,7 +442,6 @@ export default function ClientTestimonials() {
                 </p>
 
                 <div className="aet-card-footer">
-
                   <span>
                     <CheckCircle2 size={14} />
                     Customer Experience
@@ -419,40 +450,39 @@ export default function ClientTestimonials() {
                   <span className="aet-review-number">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-
                 </div>
-
               </article>
             ))}
-
           </div>
-
         </div>
 
         {/* Pagination */}
         <div className="aet-pagination aet-reveal aet-delay-5">
-
           <div className="aet-pagination-dots">
-
-            {Array.from({ length: maxIndex + 1 }, (_, index) => (
-              <button
-                type="button"
-                key={index}
-                className={activeIndex === index ? "active" : ""}
-                onClick={() => goTo(index)}
-                aria-label={`Go to review group ${index + 1}`}
-                aria-current={activeIndex === index ? "true" : undefined}
-              />
-            ))}
-
+            {Array.from(
+              { length: maxIndex + 1 },
+              (_, index) => (
+                <button
+                  type="button"
+                  key={index}
+                  className={
+                    activeIndex === index ? "active" : ""
+                  }
+                  onClick={() => goTo(index)}
+                  aria-label={`Go to review group ${index + 1}`}
+                  aria-current={
+                    activeIndex === index ? "true" : undefined
+                  }
+                />
+              )
+            )}
           </div>
 
-          <span>
+          <span aria-live="polite">
             {String(activeIndex + 1).padStart(2, "0")}
             {" / "}
             {String(maxIndex + 1).padStart(2, "0")}
           </span>
-
         </div>
 
         {/* Trust Heading */}
@@ -463,13 +493,11 @@ export default function ClientTestimonials() {
 
         {/* Trust Cards */}
         <div className="aet-trust-grid aet-reveal aet-delay-3">
-
           {trustItems.map((item) => {
             const Icon = item.icon;
 
             return (
               <div className="aet-trust-item" key={item.title}>
-
                 <div className="aet-trust-icon">
                   <Icon size={24} strokeWidth={1.6} />
                 </div>
@@ -478,23 +506,19 @@ export default function ClientTestimonials() {
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
                 </div>
-
               </div>
             );
           })}
-
         </div>
 
-        {/* Metrics */}
+        {/* Company Metrics */}
         <div className="aet-metrics aet-reveal aet-delay-4">
-
           {metrics.map((metric) => (
             <div className="aet-metric" key={metric.label}>
               <strong>{metric.value}</strong>
               <span>{metric.label}</span>
             </div>
           ))}
-
         </div>
 
         {/* Bottom Note */}

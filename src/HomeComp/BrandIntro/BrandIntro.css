@@ -37,6 +37,8 @@
   box-sizing: border-box;
 }
 
+/* MAIN LAYOUT */
+
 .brand-intro-container {
   position: relative;
   width: min(1380px, 90%);
@@ -48,9 +50,7 @@
   gap: clamp(35px, 5vw, 75px);
 }
 
-/* =====================================
-   LEFT CONTENT
-===================================== */
+/* LEFT CONTENT */
 
 .brand-intro-content {
   position: relative;
@@ -110,8 +110,8 @@
   border-radius: 50%;
   background: linear-gradient(
     135deg,
-    #FFB04D,
-    #E77C00
+    var(--brand-orange-light),
+    var(--brand-orange-dark)
   );
 
   box-shadow: 0 0 12px rgba(255, 148, 23, 0.55);
@@ -200,9 +200,7 @@
   line-height: 1.85;
 }
 
-/* =====================================
-   BRAND VALUES
-===================================== */
+/* BRAND VALUES */
 
 .brand-values {
   display: grid;
@@ -278,20 +276,22 @@
   line-height: 1.4;
 }
 
+.brand-value h3 span {
+  color: var(--brand-muted);
+}
+
 .brand-value-number {
   position: absolute;
   top: 9px;
   right: 10px;
 
-  color: rgba(17, 17, 17, 0.25);
+  color: rgba(17, 17, 17, 0.3);
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 800;
 }
 
-/* =====================================
-   CTA BUTTON
-===================================== */
+/* CTA BUTTON */
 
 .brand-intro-button {
   position: relative;
@@ -351,8 +351,12 @@
 .brand-intro-button:hover {
   transform: translateY(-3px);
   background: var(--brand-black-light);
-
   box-shadow: 0 13px 28px rgba(17, 17, 17, 0.2);
+}
+
+.brand-intro-button:focus-visible {
+  outline: 3px solid var(--brand-orange-dark);
+  outline-offset: 5px;
 }
 
 .brand-button-arrow {
@@ -383,15 +387,15 @@
   background: rgba(255, 148, 23, 0.15);
 }
 
-/* =====================================
-   RIGHT IMAGE
-===================================== */
+/* RIGHT VISUAL */
 
 .brand-intro-visual {
   position: relative;
   min-width: 0;
   padding: 18px 13px 14px 0;
 }
+
+/* TOP LABEL */
 
 .brand-visual-top-label {
   position: absolute;
@@ -444,7 +448,7 @@
   object-fit: cover;
   object-position: center;
 
-  transform: scale(1.12);
+  transform: scale(1.08);
 
   transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -465,8 +469,8 @@
 
   background: linear-gradient(
     180deg,
-    transparent 48%,
-    rgba(8, 8, 8, 0.72) 100%
+    transparent 42%,
+    rgba(8, 8, 8, 0.78) 100%
   );
 
   pointer-events: none;
@@ -522,38 +526,10 @@
 .brand-image-caption strong {
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.5px;
 }
 
-/* IMAGE INDEX */
-
-.brand-image-index {
-  position: absolute;
-  right: 25px;
-  bottom: 29px;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  color: var(--brand-white);
-  font-family: "Manrope", sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.brand-image-index span:first-child {
-  color: var(--brand-orange-light);
-}
-
-.index-divider {
-  width: 24px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-/* ORANGE OUTLINE */
+/* IMAGE OUTLINE */
 
 .brand-image-outline {
   position: absolute;
@@ -582,7 +558,7 @@
   transform: translate(0, 0);
 }
 
-/* FLOATING MARK */
+/* FLOATING BRAND MARK */
 
 .brand-floating-mark {
   position: absolute;
@@ -623,7 +599,7 @@
 .brand-floating-mark span {
   color: var(--brand-orange-dark);
   font-family: "Manrope", sans-serif;
-  font-size: 31px;
+  font-size: 22px;
   font-weight: 900;
   line-height: 1;
 }
@@ -635,9 +611,7 @@
   letter-spacing: 0.3px;
 }
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
+/* SCROLL REVEAL */
 
 .reveal-item {
   opacity: 0;
@@ -699,9 +673,7 @@
   );
 }
 
-/* =====================================
-   KEYFRAMES
-===================================== */
+/* ANIMATIONS */
 
 @keyframes eyebrowShine {
   0%, 65% {
@@ -725,9 +697,7 @@
   }
 }
 
-/* =====================================
-   TABLET
-===================================== */
+/* TABLET */
 
 @media (max-width: 1024px) {
   .brand-intro-container {
@@ -762,11 +732,23 @@
     width: 68px;
     height: 68px;
   }
+
+  .reveal-visual {
+    clip-path: inset(
+      0 0 0 100%
+      round 70px 10px 70px 10px
+    );
+  }
+
+  .brand-intro.is-visible .reveal-visual {
+    clip-path: inset(
+      0 0 0 0
+      round 70px 10px 70px 10px
+    );
+  }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
+/* MOBILE */
 
 @media (max-width: 767px) {
   .brand-intro {
@@ -861,9 +843,8 @@
     left: 19px;
   }
 
-  .brand-image-index {
-    right: 17px;
-    bottom: 22px;
+  .brand-image-caption strong {
+    font-size: 13px;
   }
 
   .reveal-visual {
@@ -881,6 +862,8 @@
   }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 380px) {
   .brand-intro-title {
     font-size: 32px;
@@ -897,11 +880,14 @@
   .brand-value-number {
     display: none;
   }
+
+  .brand-visual-top-label {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .brand-intro *,

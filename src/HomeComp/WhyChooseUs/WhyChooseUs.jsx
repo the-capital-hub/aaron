@@ -7,8 +7,9 @@ import {
   Headset,
   ArrowUpRight,
   Award,
-  Zap,
-  Layers,
+  Building2,
+  PanelsTopLeft,
+  Wrench,
 } from "lucide-react";
 
 import "./WhyChooseUs.css";
@@ -18,53 +19,53 @@ const features = [
   {
     number: "01",
     icon: Settings,
-    title: "Premium Engineering",
+    title: "Thoughtful Engineering",
     description:
-      "Thoughtfully engineered elevator solutions with a focus on precision, comfort and performance.",
+      "Elevator solutions planned around precision, comfortable movement and practical performance.",
   },
   {
     number: "02",
     icon: ShieldCheck,
-    title: "Safety Focused",
+    title: "Safety Conscious Design",
     description:
-      "Safety remains at the heart of every elevator solution, from design to everyday use.",
+      "Safety considerations remain an important part of elevator planning and everyday operation.",
   },
   {
     number: "03",
     icon: Gem,
-    title: "Elegant Custom Designs",
+    title: "Design That Fits",
     description:
-      "Explore refined finishes and modern designs that complement your space and requirements.",
+      "Explore cabin finishes and design options suited to your space and project requirements.",
   },
   {
     number: "04",
     icon: Headset,
-    title: "Dedicated Support",
+    title: "Customer Assistance",
     description:
-      "Get assistance and service support for your elevator through a dedicated support team.",
+      "Get guidance and assistance for product enquiries, project planning and service requirements.",
   },
 ];
 
 const trustHighlights = [
   {
-    icon: Award,
-    title: "Quality Focused Solutions",
-    subtitle: "Attention to Every Detail",
-  },
-  {
-    icon: Zap,
-    title: "Modern Elevator Technology",
-    subtitle: "Designed for Performance",
-  },
-  {
-    icon: Layers,
-    title: "Flexible Design Options",
+    icon: Building2,
+    title: "Residential & Commercial",
     subtitle: "Solutions for Different Spaces",
   },
   {
-    icon: Headset,
-    title: "Customer Support",
-    subtitle: "Assistance for Your Requirements",
+    icon: PanelsTopLeft,
+    title: "Flexible Cabin Designs",
+    subtitle: "Finishes and Design Options",
+  },
+  {
+    icon: Wrench,
+    title: "Installation Support",
+    subtitle: "Project Coordination",
+  },
+  {
+    icon: Award,
+    title: "Service Assistance",
+    subtitle: "Support for Your Requirements",
   },
 ];
 
@@ -72,11 +73,19 @@ const WhyChooseUs = () => {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
 
-  // Section reveal animation
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -100,40 +109,37 @@ const WhyChooseUs = () => {
       className={`why-section ${visible ? "why-visible" : ""}`}
       ref={sectionRef}
       id="why-choose-us"
+      aria-labelledby="why-title"
     >
-      {/* Background Decorations */}
       <div
         className="why-decoration why-decoration-one"
         aria-hidden="true"
       />
+
       <div
         className="why-decoration why-decoration-two"
         aria-hidden="true"
       />
 
       <div className="why-container">
-
-        {/* Main Section */}
         <div className="why-main">
-
-          {/* Left Content */}
           <div className="why-content">
             <Eyebrow>
               WHY CHOOSE MNC ELEVATOR
             </Eyebrow>
 
-            <h2 className="why-heading">
+            <h2 className="why-heading" id="why-title">
               {heading.map((line, lineIndex) => (
                 <span
                   className={`why-heading-line ${
-                    lineIndex === 1 ? "why-heading-gold" : ""
+                    lineIndex === 1 ? "why-heading-orange" : ""
                   }`}
                   key={line}
                 >
                   {line.split(" ").map((word, index) => (
                     <span
                       className="why-word"
-                      key={word}
+                      key={`${lineIndex}-${index}`}
                       style={{
                         "--word-delay": `${
                           150 + lineIndex * 450 + index * 130
@@ -147,19 +153,18 @@ const WhyChooseUs = () => {
               ))}
             </h2>
 
-            <div className="why-heading-divider">
+            <div className="why-heading-divider" aria-hidden="true">
               <span />
               <i />
               <span />
             </div>
 
             <p className="why-description">
-              A thoughtful blend of engineering, elegant design
-              and customer focused support to make every journey
-              more comfortable.
+              A considered approach to elevator engineering, cabin
+              design and customer assistance, bringing together
+              practical solutions for modern spaces.
             </p>
 
-            {/* Feature Cards */}
             <div className="why-features">
               {features.map((feature, index) => {
                 const Icon = feature.icon;
@@ -174,13 +179,16 @@ const WhyChooseUs = () => {
                   >
                     <div className="why-feature-icon">
                       <Icon
-                        size={31}
-                        strokeWidth={1.6}
+                        size={29}
+                        strokeWidth={1.7}
                         aria-hidden="true"
                       />
                     </div>
 
-                    <div className="why-feature-separator" />
+                    <div
+                      className="why-feature-separator"
+                      aria-hidden="true"
+                    />
 
                     <div className="why-feature-details">
                       <span className="why-feature-number">
@@ -192,31 +200,26 @@ const WhyChooseUs = () => {
                       <p>{feature.description}</p>
                     </div>
 
-                    <span className="why-feature-arrow">
-                      <ArrowUpRight
-                        size={17}
-                        aria-hidden="true"
-                      />
+                    <span
+                      className="why-feature-arrow"
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRight size={17} />
                     </span>
                   </article>
                 );
               })}
             </div>
 
-            {/* CTA */}
             <a href="#services" className="why-button">
               <span>Explore Our Services</span>
 
-              <span className="why-button-icon">
-                <ArrowUpRight
-                  size={21}
-                  aria-hidden="true"
-                />
+              <span className="why-button-icon" aria-hidden="true">
+                <ArrowUpRight size={21} />
               </span>
             </a>
           </div>
 
-          {/* Right Image */}
           <div className="why-visual">
             <div className="why-image-outer">
               <div className="why-image-border" />
@@ -224,8 +227,9 @@ const WhyChooseUs = () => {
               <div className="why-image-inner">
                 <img
                   src="/images/elevators/golden-home-elevator.png"
-                  alt="Modern home elevator interior"
+                  alt="Golden finish home elevator cabin interior"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <div className="why-image-shade" />
@@ -259,7 +263,6 @@ const WhyChooseUs = () => {
           </div>
         </div>
 
-        {/* Trust Highlights */}
         <div className="why-trust">
           {trustHighlights.map((item, index) => {
             const Icon = item.icon;
@@ -274,7 +277,7 @@ const WhyChooseUs = () => {
               >
                 <div className="why-trust-icon">
                   <Icon
-                    size={25}
+                    size={24}
                     strokeWidth={1.7}
                     aria-hidden="true"
                   />
@@ -288,7 +291,6 @@ const WhyChooseUs = () => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

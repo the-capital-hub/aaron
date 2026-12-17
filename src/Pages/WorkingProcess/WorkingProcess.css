@@ -1,0 +1,2201 @@
+
+/* ==========================================
+   MNC ELEVATOR
+   WORKING PROCESS PAGE
+   Premium Industrial Orange Theme
+========================================== */
+
+.mnc-process-page {
+  --process-orange: #ff9417;
+  --process-black: #111111;
+  --process-white: #ffffff;
+  --process-text: #242424;
+  --process-muted: #696969;
+  --process-border: #e9e9e9;
+  --process-light: #fff5e9;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--process-text);
+  background: var(--process-white);
+  font-family: inherit;
+}
+
+.mnc-process-page *,
+.mnc-process-page *::before,
+.mnc-process-page *::after {
+  box-sizing: border-box;
+}
+
+.mnc-process-container {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.mnc-process-page a,
+.mnc-process-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mnc-process-page a:focus-visible,
+.mnc-process-page button:focus-visible {
+  outline: 2px solid var(--process-orange);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.mnc-process-hero {
+  min-height: 335px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #111111;
+}
+
+.mnc-process-hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.mnc-process-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 48%;
+  animation: processHeroZoom 1.1s ease both;
+}
+
+.mnc-process-hero-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.98) 0%,
+    rgba(10, 10, 10, 0.93) 34%,
+    rgba(10, 10, 10, 0.75) 55%,
+    rgba(10, 10, 10, 0.13) 100%
+  );
+}
+
+.mnc-process-hero-inner {
+  min-height: 335px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mnc-process-hero-copy {
+  max-width: 620px;
+  padding: 30px 0;
+  animation: processFadeUp 0.8s ease both;
+}
+
+.mnc-process-hero-copy h1 {
+  margin: 15px 0 5px;
+  color: #ffffff;
+  font-size: clamp(40px, 5vw, 63px);
+  line-height: 1.04;
+  font-weight: 850;
+  letter-spacing: -2px;
+}
+
+.mnc-process-hero-copy h1 span {
+  color: var(--process-orange);
+}
+
+.mnc-process-hero-copy h2 {
+  margin: 8px 0 11px;
+  color: #ffffff;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.mnc-process-hero-copy > p {
+  max-width: 475px;
+  margin: 0;
+  color: #dedede;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.mnc-process-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mnc-process-primary-btn {
+  min-height: 43px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--process-orange);
+  border-radius: 6px;
+  background: var(--process-orange);
+  color: #111111;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mnc-process-primary-btn:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #111111;
+  transform: translateY(-2px);
+}
+
+.mnc-process-outline-btn {
+  min-height: 43px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mnc-process-outline-btn:hover {
+  border-color: var(--process-orange);
+  background: var(--process-orange);
+  color: #111111;
+}
+
+.mnc-process-hero-tag {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.mnc-process-hero-tag span {
+  width: 25px;
+  height: 2px;
+  background: var(--process-orange);
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.mnc-process-section-heading {
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.mnc-process-section-heading h2 {
+  margin: 8px 0 6px;
+  color: #111111;
+  font-size: clamp(29px, 3.5vw, 40px);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -1.2px;
+}
+
+.mnc-process-section-heading h2 span {
+  color: var(--process-orange);
+}
+
+.mnc-process-section-heading > p {
+  margin: 0;
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   WORKING PROCESS OVERVIEW
+========================================== */
+
+.mnc-process-overview {
+  padding: 29px 0 40px;
+  background: #ffffff;
+}
+
+.mnc-process-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mnc-process-timeline::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: var(--process-orange);
+}
+
+.mnc-process-timeline-item {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  animation: processFadeUp 0.65s ease both;
+}
+
+.mnc-process-step-number {
+  width: 29px;
+  height: 29px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--process-orange);
+  color: #111111;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
+.mnc-process-step-icon {
+  width: 59px;
+  height: 59px;
+  margin: 8px 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0df;
+  color: #e47b00;
+  transition: all 0.3s ease;
+}
+
+.mnc-process-timeline-item:hover .mnc-process-step-icon {
+  background: var(--process-orange);
+  color: #111111;
+  transform: translateY(-4px);
+}
+
+.mnc-process-timeline-item h3 {
+  max-width: 140px;
+  min-height: 37px;
+  margin: 0 0 5px;
+  color: #111111;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 850;
+}
+
+.mnc-process-timeline-item > p {
+  max-width: 150px;
+  margin: 0;
+  color: #666666;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* ==========================================
+   INSTALLATION SECTION
+========================================== */
+
+.mnc-process-installation {
+  padding: 12px 0 20px;
+  background: #f7f7f7;
+}
+
+.mnc-process-installation-layout {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 17px;
+  border: 1px solid #ededed;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.mnc-process-installation-intro {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mnc-process-installation-intro h2 {
+  margin: 9px 0 9px;
+  color: #111111;
+  font-size: 31px;
+  line-height: 1.13;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.mnc-process-installation-intro h2 span {
+  color: var(--process-orange);
+}
+
+.mnc-process-installation-intro > p {
+  margin: 0;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.mnc-process-intro-image {
+  width: 100%;
+  flex: 1;
+  min-height: 160px;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #eeeeee;
+}
+
+.mnc-process-intro-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mnc-process-intro-image:hover img {
+  transform: scale(1.05);
+}
+
+/* INSTALLATION CARDS */
+
+.mnc-process-stage-area {
+  min-width: 0;
+}
+
+.mnc-process-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.mnc-process-stage-card {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.035);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-process-stage-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--process-orange);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.mnc-process-stage-card.active {
+  border-color: var(--process-orange);
+  box-shadow: 0 0 0 1px var(--process-orange);
+}
+
+.mnc-process-stage-image {
+  height: 105px;
+  position: relative;
+  overflow: hidden;
+  background: #eeeeee;
+}
+
+.mnc-process-stage-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mnc-process-stage-card:hover .mnc-process-stage-image img {
+  transform: scale(1.06);
+}
+
+.mnc-process-stage-badge {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 7px 0;
+  background: var(--process-orange);
+  color: #111111;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.mnc-process-stage-icon {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.93);
+  color: #d97600;
+}
+
+.mnc-process-stage-content {
+  padding: 9px 9px 11px;
+}
+
+.mnc-process-stage-content h3 {
+  margin: 0 0 4px;
+  color: #171717;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 850;
+}
+
+.mnc-process-stage-content p {
+  margin: 0;
+  color: #696969;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* SELECTED INSTALLATION DETAILS */
+
+.mnc-process-stage-detail {
+  min-height: 96px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #f2d8bc;
+  border-radius: 9px;
+  background: #fff8f0;
+  animation: processFadeUp 0.3s ease both;
+}
+
+.mnc-process-detail-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--process-orange);
+  color: #111111;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.mnc-process-stage-detail > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.mnc-process-stage-detail > div:nth-child(2) > span {
+  color: #c16c00;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.mnc-process-stage-detail h3 {
+  margin: 3px 0 4px;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.mnc-process-stage-detail p {
+  margin: 0;
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mnc-process-detail-next {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #edc69f;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #c16c00;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mnc-process-detail-next:hover {
+  border-color: var(--process-orange);
+  background: var(--process-orange);
+  color: #111111;
+}
+
+/* ==========================================
+   QUALITY AND SAFETY
+========================================== */
+
+.mnc-process-quality {
+  min-height: 160px;
+  position: relative;
+  isolation: isolate;
+  margin: 5px auto 19px;
+  width: min(1240px, calc(100% - 48px));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 13px;
+  background: #111111;
+}
+
+.mnc-process-quality-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.mnc-process-quality-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.mnc-process-quality-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #111111 0%,
+    #111111 48%,
+    rgba(17, 17, 17, 0.93) 69%,
+    rgba(17, 17, 17, 0.45) 100%
+  );
+}
+
+.mnc-process-quality-inner {
+  min-height: 160px;
+  padding-top: 19px;
+  padding-bottom: 19px;
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.mnc-process-quality-heading {
+  padding-left: 13px;
+  border-left: 3px solid var(--process-orange);
+}
+
+.mnc-process-quality-heading h2 {
+  margin: 7px 0 6px;
+  color: #ffffff;
+  font-size: 23px;
+  line-height: 1.17;
+  font-weight: 850;
+}
+
+.mnc-process-quality-heading > p {
+  margin: 0;
+  color: #cccccc;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mnc-process-quality-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.mnc-process-quality-item {
+  min-height: 91px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.mnc-process-quality-item svg {
+  margin-bottom: 8px;
+  color: var(--process-orange);
+}
+
+.mnc-process-quality-item h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.mnc-process-quality-item p {
+  margin: 2px 0 0;
+  color: #cccccc;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   AFTER INSTALLATION SUPPORT
+========================================== */
+
+.mnc-process-support {
+  padding: 0 0 20px;
+  background: #ffffff;
+}
+
+.mnc-process-support-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1.1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 17px;
+}
+
+.mnc-process-support-image {
+  height: 125px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #eeeeee;
+}
+
+.mnc-process-support-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mnc-process-support-image:hover img {
+  transform: scale(1.05);
+}
+
+.mnc-process-support-copy {
+  padding-right: 15px;
+}
+
+.mnc-process-support-copy h2 {
+  margin: 7px 0 6px;
+  color: #111111;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 850;
+}
+
+.mnc-process-support-copy > p {
+  margin: 0;
+  color: #686868;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mnc-process-support-services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid #e5e5e5;
+}
+
+.mnc-process-support-item {
+  min-height: 90px;
+  padding: 9px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  border-right: 1px solid #e5e5e5;
+}
+
+.mnc-process-support-item svg {
+  margin-bottom: 8px;
+  color: #ed8000;
+}
+
+.mnc-process-support-item h3 {
+  max-width: 100px;
+  margin: 0;
+  color: #171717;
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.mnc-process-cta {
+  min-height: 170px;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto 25px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border: 1px solid #f1e0cd;
+  border-radius: 15px;
+  background: #fff3e5;
+}
+
+.mnc-process-cta-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.mnc-process-cta-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mnc-process-cta-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #fff3e5 0%,
+    rgba(255, 243, 229, 0.98) 43%,
+    rgba(255, 243, 229, 0.82) 63%,
+    rgba(255, 243, 229, 0.13) 100%
+  );
+}
+
+.mnc-process-cta-inner {
+  min-height: 170px;
+  padding-top: 23px;
+  padding-bottom: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mnc-process-cta-copy {
+  max-width: 570px;
+}
+
+.mnc-process-cta-copy h2 {
+  margin: 8px 0 7px;
+  color: #111111;
+  font-size: clamp(27px, 3.2vw, 39px);
+  line-height: 1.17;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.mnc-process-cta-copy h2 span {
+  color: #e77c00;
+}
+
+.mnc-process-cta-copy > p {
+  max-width: 480px;
+  margin: 0;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mnc-process-cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mnc-process-contact-btn {
+  min-height: 43px;
+  padding: 11px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111111;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mnc-process-contact-btn:hover {
+  border-color: var(--process-orange);
+  background: var(--process-orange);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes processFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes processHeroZoom {
+  from {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .mnc-process-timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 25px;
+  }
+
+  .mnc-process-timeline::before {
+    display: none;
+  }
+
+  .mnc-process-installation-layout {
+    grid-template-columns: 175px minmax(0, 1fr);
+  }
+
+  .mnc-process-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-process-quality-inner {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .mnc-process-support-layout {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .mnc-process-support-services {
+    grid-column: 1 / -1;
+  }
+
+  .mnc-process-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .mnc-process-container {
+    width: calc(100% - 32px);
+  }
+
+  .mnc-process-hero,
+  .mnc-process-hero-inner {
+    min-height: 390px;
+  }
+
+  .mnc-process-hero-image img {
+    object-position: 62% center;
+  }
+
+  .mnc-process-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.97),
+      rgba(10, 10, 10, 0.86) 68%,
+      rgba(10, 10, 10, 0.48)
+    );
+  }
+
+  .mnc-process-hero-copy {
+    padding: 35px 0;
+  }
+
+  .mnc-process-hero-copy h1 {
+    font-size: clamp(38px, 9vw, 49px);
+    letter-spacing: -1.3px;
+  }
+
+  .mnc-process-hero-copy h2 {
+    font-size: 18px;
+  }
+
+  .mnc-process-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-process-hero-tag {
+    display: none;
+  }
+
+  .mnc-process-overview {
+    padding: 28px 0 32px;
+  }
+
+  .mnc-process-section-heading {
+    margin-bottom: 22px;
+  }
+
+  .mnc-process-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .mnc-process-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 12px;
+  }
+
+  .mnc-process-timeline-item h3 {
+    max-width: 165px;
+    min-height: auto;
+    font-size: 13px;
+  }
+
+  .mnc-process-timeline-item > p {
+    max-width: 170px;
+    font-size: 12px;
+  }
+
+  .mnc-process-installation {
+    padding: 12px 0 18px;
+  }
+
+  .mnc-process-installation-layout {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border-radius: 11px;
+  }
+
+  .mnc-process-installation-intro h2 {
+    max-width: 360px;
+    font-size: 32px;
+  }
+
+  .mnc-process-installation-intro > p {
+    font-size: 13px;
+  }
+
+  .mnc-process-intro-image {
+    height: 145px;
+    min-height: 145px;
+    flex: none;
+    margin-top: 12px;
+  }
+
+  .mnc-process-intro-image img {
+    min-height: 145px;
+  }
+
+  .mnc-process-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .mnc-process-stage-image {
+    height: 105px;
+  }
+
+  .mnc-process-stage-content {
+    padding: 9px;
+  }
+
+  .mnc-process-stage-content h3 {
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-content p {
+    font-size: 11px;
+  }
+
+  .mnc-process-stage-detail {
+    align-items: flex-start;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .mnc-process-detail-number {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mnc-process-stage-detail p {
+    font-size: 12px;
+  }
+
+  .mnc-process-quality {
+    width: calc(100% - 28px);
+    min-height: auto;
+    margin: 5px auto 19px;
+  }
+
+  .mnc-process-quality-overlay {
+    background: rgba(17, 17, 17, 0.93);
+  }
+
+  .mnc-process-quality-inner {
+    padding-top: 23px;
+    padding-bottom: 23px;
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .mnc-process-quality-heading h2 {
+    font-size: 24px;
+  }
+
+  .mnc-process-quality-heading > p {
+    max-width: 390px;
+    font-size: 12px;
+  }
+
+  .mnc-process-quality-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .mnc-process-quality-item {
+    min-height: 90px;
+    padding: 8px 5px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .mnc-process-quality-item h3,
+  .mnc-process-quality-item p {
+    font-size: 11px;
+  }
+
+  .mnc-process-support {
+    padding-bottom: 20px;
+  }
+
+  .mnc-process-support-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mnc-process-support-image {
+    height: 180px;
+  }
+
+  .mnc-process-support-copy {
+    padding-right: 0;
+  }
+
+  .mnc-process-support-copy h2 {
+    font-size: 23px;
+  }
+
+  .mnc-process-support-copy > p {
+    font-size: 12px;
+  }
+
+  .mnc-process-support-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .mnc-process-support-item {
+    min-height: 100px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .mnc-process-cta {
+    width: calc(100% - 28px);
+    min-height: 245px;
+    margin-bottom: 20px;
+  }
+
+  .mnc-process-cta-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 243, 229, 0.98),
+      rgba(255, 243, 229, 0.88)
+    );
+  }
+
+  .mnc-process-cta-inner {
+    min-height: 245px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    gap: 16px;
+  }
+
+  .mnc-process-cta-copy h2 {
+    font-size: 31px;
+  }
+
+  .mnc-process-cta-copy > p {
+    font-size: 12px;
+  }
+
+  .mnc-process-cta-actions {
+    width: 100%;
+  }
+
+  .mnc-process-cta-actions a {
+    flex: 1;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+  .mnc-process-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mnc-process-hero-actions a {
+    width: fit-content;
+  }
+
+  .mnc-process-stage-grid {
+    gap: 8px;
+  }
+
+  .mnc-process-stage-image {
+    height: 88px;
+  }
+
+  .mnc-process-stage-content h3 {
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-content p {
+    font-size: 11px;
+  }
+
+  .mnc-process-quality-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-process-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mnc-process-cta-actions a {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-process-page *,
+  .mnc-process-page *::before,
+  .mnc-process-page *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   MNC ELEVATOR
+   WORKING PROCESS PAGE
+   FINAL DESIGN POLISH
+===================================================== */
+
+.mnc-process-page {
+  --process-orange: #ff9417;
+  --process-black: #111111;
+  --process-white: #ffffff;
+  --process-text: #242424;
+  --process-muted: #686868;
+  --process-border: #e9e9e9;
+  --process-light: #fff5e9;
+
+  background: #ffffff;
+  color: var(--process-text);
+}
+
+/* GLOBAL TYPOGRAPHY */
+
+.mnc-process-page p,
+.mnc-process-page span,
+.mnc-process-page h3,
+.mnc-process-page a,
+.mnc-process-page button {
+  overflow-wrap: break-word;
+}
+
+.mnc-process-page p {
+  font-size: max(12px, 1em);
+}
+
+.mnc-process-page button {
+  font-family: inherit;
+}
+
+.mnc-process-page img {
+  max-width: 100%;
+}
+
+/* HERO POLISH */
+
+.mnc-process-hero {
+  min-height: 365px;
+}
+
+.mnc-process-hero-inner {
+  min-height: 365px;
+}
+
+.mnc-process-hero-copy {
+  max-width: 650px;
+}
+
+.mnc-process-hero-copy h1 {
+  font-size: clamp(42px, 5.3vw, 65px);
+  letter-spacing: -2.2px;
+}
+
+.mnc-process-hero-copy > p {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mnc-process-hero-actions {
+  gap: 13px;
+}
+
+.mnc-process-primary-btn,
+.mnc-process-outline-btn,
+.mnc-process-contact-btn {
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 5px;
+  font-size: 12px;
+  letter-spacing: 0.1px;
+}
+
+.mnc-process-primary-btn svg,
+.mnc-process-contact-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.mnc-process-primary-btn:hover svg,
+.mnc-process-contact-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* SECTION HEADINGS */
+
+.mnc-process-section-heading {
+  margin-bottom: 31px;
+}
+
+.mnc-process-section-heading h2 {
+  font-size: clamp(30px, 3.5vw, 42px);
+  letter-spacing: -1.4px;
+}
+
+.mnc-process-section-heading > p {
+  max-width: 590px;
+  margin-inline: auto;
+  font-size: 13px;
+}
+
+/* WORKING TIMELINE */
+
+.mnc-process-overview {
+  padding: 35px 0 38px;
+}
+
+.mnc-process-timeline {
+  gap: 14px;
+}
+
+.mnc-process-timeline::before {
+  top: 14px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #ff9417,
+    #ffc47d,
+    #ff9417
+  );
+}
+
+.mnc-process-timeline-item {
+  padding: 0 3px;
+}
+
+.mnc-process-step-number {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+.mnc-process-step-icon {
+  width: 64px;
+  height: 64px;
+  margin: 11px 0 10px;
+  border: 1px solid #ffe1bd;
+  background: #fff6eb;
+  color: #d97800;
+}
+
+.mnc-process-timeline-item h3 {
+  max-width: 155px;
+  min-height: 38px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mnc-process-timeline-item > p {
+  max-width: 160px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #666666;
+}
+
+/* INSTALLATION MAIN SECTION */
+
+.mnc-process-installation {
+  padding: 25px 0;
+  background: #f7f7f7;
+}
+
+.mnc-process-installation-layout {
+  padding: 19px;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 21px;
+  border-color: #eeeeee;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.035);
+}
+
+.mnc-process-installation-intro h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.mnc-process-installation-intro > p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mnc-process-intro-image {
+  min-height: 190px;
+  border-radius: 8px;
+}
+
+.mnc-process-intro-image img {
+  min-height: 190px;
+}
+
+/* INTRO NOTE */
+
+.mnc-process-intro-note {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid #f3ddc3;
+  border-radius: 7px;
+  background: #fff8f0;
+  color: #5b4936;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mnc-process-intro-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #df7900;
+}
+
+/* INSTALLATION STAGE HEADING */
+
+.mnc-process-stage-heading {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mnc-process-stage-heading > div > span {
+  color: #d97800;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+
+.mnc-process-stage-heading h3 {
+  margin: 4px 0 0;
+  color: #111111;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.mnc-process-stage-total {
+  padding: 7px 10px;
+  border: 1px solid #f2d7b9;
+  border-radius: 5px;
+  background: #fff5e9;
+  color: #b76600;
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+/* STAGE CARDS */
+
+.mnc-process-stage-grid {
+  gap: 12px;
+}
+
+.mnc-process-stage-card {
+  position: relative;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mnc-process-stage-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffb45e;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.075);
+}
+
+.mnc-process-stage-card.active {
+  border-color: #ff9417;
+  box-shadow: 0 0 0 1px #ff9417,
+    0 8px 20px rgba(255, 148, 23, 0.1);
+}
+
+.mnc-process-stage-image {
+  height: 112px;
+  background: #eeeeee;
+}
+
+.mnc-process-stage-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05),
+    transparent 45%,
+    rgba(0, 0, 0, 0.15)
+  );
+}
+
+.mnc-process-stage-badge {
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.mnc-process-stage-icon {
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  color: #d97800;
+}
+
+.mnc-process-stage-content {
+  padding: 11px 10px 9px;
+}
+
+.mnc-process-stage-content h3 {
+  min-height: 34px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.mnc-process-stage-content p {
+  min-height: 52px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ACTIVE CARD INDICATOR */
+
+.mnc-process-stage-indicator {
+  min-height: 30px;
+  padding: 0 10px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #d97800;
+}
+
+.mnc-process-stage-indicator svg {
+  transition: transform 0.25s ease;
+}
+
+.mnc-process-stage-card:hover .mnc-process-stage-indicator svg {
+  transform: translateX(3px);
+}
+
+/* SELECTED STAGE DETAILS */
+
+.mnc-process-stage-detail {
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 17px;
+  gap: 14px;
+  border: 1px solid #f0d8bd;
+  border-radius: 9px;
+  background: linear-gradient(
+    135deg,
+    #fff9f2,
+    #fff3e5
+  );
+}
+
+.mnc-process-detail-number {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.mnc-process-detail-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.mnc-process-detail-content > span {
+  color: #b96b0d;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.mnc-process-detail-content h3 {
+  margin: 5px 0 7px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.mnc-process-detail-content > p {
+  margin: 0;
+  color: #5e5e5e;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* STAGE CHECKLIST */
+
+.mnc-process-detail-checks {
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 14px;
+}
+
+.mnc-process-detail-checks span {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #393939;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mnc-process-detail-checks svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #d97800;
+}
+
+/* STAGE NAVIGATION */
+
+.mnc-process-detail-navigation {
+  margin-top: 16px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #ecd9c4;
+}
+
+.mnc-process-detail-navigation > span {
+  color: #777777;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-process-detail-navigation button {
+  min-height: 35px;
+  padding: 8px 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #e8c49f;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #252525;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mnc-process-detail-navigation button:hover {
+  border-color: #ff9417;
+  background: #ff9417;
+  color: #111111;
+}
+
+/* QUALITY SECTION */
+
+.mnc-process-quality {
+  min-height: 175px;
+  margin-top: 7px;
+  margin-bottom: 23px;
+  border-radius: 12px;
+}
+
+.mnc-process-quality-inner {
+  min-height: 175px;
+  grid-template-columns: 225px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.mnc-process-quality-heading h2 {
+  font-size: 25px;
+}
+
+.mnc-process-quality-heading > p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mnc-process-quality-list {
+  gap: 0;
+}
+
+.mnc-process-quality-item {
+  min-height: 105px;
+  padding: 8px 9px;
+}
+
+.mnc-process-quality-item svg {
+  margin-bottom: 9px;
+}
+
+.mnc-process-quality-item h3 {
+  font-size: 12px;
+}
+
+.mnc-process-quality-item p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* SUPPORT SECTION */
+
+.mnc-process-support {
+  padding: 0 0 25px;
+}
+
+.mnc-process-support-layout {
+  grid-template-columns: 190px minmax(0, 1.1fr) minmax(0, 1.6fr);
+  gap: 20px;
+}
+
+.mnc-process-support-image {
+  height: 145px;
+  border-radius: 8px;
+}
+
+.mnc-process-support-copy h2 {
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.mnc-process-support-copy > p {
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.mnc-process-support-services {
+  border-left: 1px solid #e8e8e8;
+}
+
+.mnc-process-support-item {
+  min-height: 110px;
+  padding: 10px 7px;
+  transition: background 0.25s ease;
+}
+
+.mnc-process-support-item:hover {
+  background: #fff8f0;
+}
+
+.mnc-process-support-item svg {
+  margin-bottom: 9px;
+}
+
+.mnc-process-support-item h3 {
+  max-width: 120px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mnc-process-support-item p {
+  margin: 5px 0 0;
+  color: #6b6b6b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* CTA SECTION */
+
+.mnc-process-cta {
+  min-height: 185px;
+  border-radius: 12px;
+}
+
+.mnc-process-cta-inner {
+  min-height: 185px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.mnc-process-cta-copy {
+  max-width: 590px;
+}
+
+.mnc-process-cta-copy h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+}
+
+.mnc-process-cta-copy > p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.mnc-process-cta-actions {
+  gap: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .mnc-process-installation-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .mnc-process-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-process-quality-inner {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .mnc-process-quality-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .mnc-process-quality-item {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .mnc-process-support-layout {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .mnc-process-support-services {
+    grid-column: 1 / -1;
+  }
+
+  .mnc-process-support-item {
+    min-height: 100px;
+  }
+
+  .mnc-process-cta-inner {
+    align-items: flex-start;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .mnc-process-hero,
+  .mnc-process-hero-inner {
+    min-height: 400px;
+  }
+
+  .mnc-process-hero-copy h1 {
+    font-size: clamp(38px, 9vw, 50px);
+    letter-spacing: -1.5px;
+  }
+
+  .mnc-process-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-process-overview {
+    padding: 28px 0;
+  }
+
+  .mnc-process-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 13px;
+  }
+
+  .mnc-process-timeline-item h3 {
+    max-width: 175px;
+    font-size: 12px;
+  }
+
+  .mnc-process-timeline-item > p {
+    max-width: 175px;
+    font-size: 12px;
+  }
+
+  .mnc-process-installation {
+    padding: 16px 0;
+  }
+
+  .mnc-process-installation-layout {
+    padding: 14px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mnc-process-installation-intro h2 {
+    max-width: 370px;
+    font-size: 32px;
+  }
+
+  .mnc-process-intro-image {
+    height: 170px;
+    min-height: 170px;
+  }
+
+  .mnc-process-intro-image img {
+    min-height: 170px;
+  }
+
+  .mnc-process-stage-heading h3 {
+    font-size: 18px;
+  }
+
+  .mnc-process-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .mnc-process-stage-image {
+    height: 105px;
+  }
+
+  .mnc-process-stage-content {
+    padding: 10px 9px 7px;
+  }
+
+  .mnc-process-stage-content h3 {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-content p {
+    min-height: 65px;
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-indicator {
+    min-height: 28px;
+  }
+
+  .mnc-process-stage-detail {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .mnc-process-detail-number {
+    width: 35px;
+    height: 35px;
+    font-size: 13px;
+  }
+
+  .mnc-process-detail-content h3 {
+    font-size: 15px;
+  }
+
+  .mnc-process-detail-checks {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mnc-process-detail-navigation {
+    flex-wrap: wrap;
+  }
+
+  .mnc-process-detail-navigation button {
+    min-height: 38px;
+  }
+
+  .mnc-process-quality {
+    width: calc(100% - 28px);
+    min-height: auto;
+    margin: 5px auto 20px;
+  }
+
+  .mnc-process-quality-inner {
+    min-height: auto;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mnc-process-quality-heading h2 {
+    font-size: 25px;
+  }
+
+  .mnc-process-quality-heading > p {
+    font-size: 12px;
+  }
+
+  .mnc-process-quality-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mnc-process-quality-item {
+    min-height: 105px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 7px;
+  }
+
+  .mnc-process-quality-item h3,
+  .mnc-process-quality-item p {
+    font-size: 12px;
+  }
+
+  .mnc-process-support-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .mnc-process-support-image {
+    height: 190px;
+  }
+
+  .mnc-process-support-copy h2 {
+    font-size: 24px;
+  }
+
+  .mnc-process-support-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-process-support-item {
+    min-height: 115px;
+    padding: 11px 8px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .mnc-process-support-item h3 {
+    font-size: 12px;
+  }
+
+  .mnc-process-support-item p {
+    font-size: 12px;
+  }
+
+  .mnc-process-cta {
+    width: calc(100% - 28px);
+    min-height: 245px;
+    margin-bottom: 20px;
+  }
+
+  .mnc-process-cta-inner {
+    min-height: 245px;
+    padding-top: 23px;
+    padding-bottom: 23px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mnc-process-cta-copy h2 {
+    font-size: 30px;
+  }
+
+  .mnc-process-cta-copy > p {
+    font-size: 12px;
+  }
+
+  .mnc-process-cta-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .mnc-process-cta-actions a {
+    flex: 1 1 145px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .mnc-process-container {
+    width: calc(100% - 28px);
+  }
+
+  .mnc-process-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mnc-process-hero-actions a {
+    width: 100%;
+  }
+
+  .mnc-process-stage-grid {
+    gap: 8px;
+  }
+
+  .mnc-process-stage-image {
+    height: 88px;
+  }
+
+  .mnc-process-stage-content {
+    padding: 8px;
+  }
+
+  .mnc-process-stage-content h3 {
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-content p {
+    font-size: 12px;
+  }
+
+  .mnc-process-stage-total {
+    font-size: 12px;
+  }
+
+  .mnc-process-detail-navigation {
+    gap: 7px;
+  }
+
+  .mnc-process-detail-navigation button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+
+  .mnc-process-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mnc-process-cta-actions a {
+    width: 100%;
+    flex: auto;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-process-page *,
+  .mnc-process-page *::before,
+  .mnc-process-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

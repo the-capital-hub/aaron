@@ -1,0 +1,1259 @@
+
+/* ==========================================
+   MNC ELEVATOR | APPOINTMENT
+   Premium Industrial Modern
+========================================== */
+
+.mnc-appointment-page {
+  --ma-orange: #ff9417;
+  --ma-orange-dark: #df7900;
+  --ma-black: #111111;
+  --ma-white: #ffffff;
+  --ma-text: #242424;
+  --ma-muted: #747474;
+  --ma-border: #e8e8e8;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--ma-text);
+  background: var(--ma-white);
+  font-family: "Manrope", sans-serif;
+}
+
+.mnc-appointment-page *,
+.mnc-appointment-page *::before,
+.mnc-appointment-page *::after {
+  box-sizing: border-box;
+}
+
+.mnc-appointment-page a {
+  text-decoration: none;
+}
+
+.mnc-appointment-page h1,
+.mnc-appointment-page h2,
+.mnc-appointment-page h3,
+.mnc-appointment-page h4,
+.mnc-appointment-page p {
+  margin-top: 0;
+}
+
+.mnc-appointment-page h1,
+.mnc-appointment-page h2,
+.mnc-appointment-page h3,
+.mnc-appointment-page h4 {
+  color: var(--ma-black);
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.mnc-appointment-page p {
+  color: var(--ma-muted);
+  line-height: 1.7;
+}
+
+.mnc-appointment-container {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SCROLL REVEAL
+========================================== */
+
+.mnc-appointment-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition-delay: var(--appointment-delay, 0ms);
+}
+
+.mnc-appointment-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.mnc-appointment-hero {
+  min-height: 405px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ma-black);
+}
+
+.mnc-appointment-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url("/assets/images/emi-installation/emi-cta.webp")
+    center 48% / cover no-repeat;
+  animation: maHeroZoom 18s ease-in-out infinite alternate;
+}
+
+.mnc-appointment-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 7, 7, 0.98) 0%,
+      rgba(7, 7, 7, 0.93) 36%,
+      rgba(7, 7, 7, 0.58) 68%,
+      rgba(7, 7, 7, 0.2) 100%
+    );
+}
+
+.mnc-appointment-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    transparent,
+    var(--ma-orange),
+    transparent
+  );
+  opacity: 0.45;
+  transform: skewX(-17deg);
+}
+
+.mnc-appointment-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.mnc-appointment-hero-copy {
+  max-width: 690px;
+  animation: maFadeUp 0.85s ease both;
+}
+
+.mnc-appointment-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(42px, 5.6vw, 68px);
+  line-height: 1.07;
+  letter-spacing: -2.3px;
+  margin: 15px 0;
+}
+
+.mnc-appointment-hero-copy h1 span {
+  display: block;
+  color: var(--ma-orange);
+}
+
+.mnc-appointment-hero-copy > p {
+  max-width: 550px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  margin-bottom: 23px;
+}
+
+.mnc-appointment-hero-points {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.mnc-appointment-hero-points div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mnc-appointment-hero-points svg {
+  color: var(--ma-orange);
+}
+
+.mnc-appointment-hero-points i {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.mnc-appointment-primary-btn,
+.mnc-appointment-final-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 19px;
+  border: 1px solid var(--ma-orange);
+  border-radius: 7px;
+  color: #111111;
+  background: var(--ma-orange);
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-appointment-primary-btn:hover,
+.mnc-appointment-final-btn:hover {
+  color: #111111;
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.2);
+}
+
+.mnc-appointment-hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  margin-bottom: 10px;
+}
+
+.mnc-appointment-hero-caption span {
+  width: 36px;
+  height: 2px;
+  background: var(--ma-orange);
+}
+
+.mnc-appointment-hero-caption p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   BOOKING SECTION
+========================================== */
+
+.mnc-appointment-booking-section {
+  padding: 30px 0;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 148, 23, 0.055),
+      transparent 34%
+    ),
+    #ffffff;
+}
+
+.mnc-appointment-booking-grid {
+  display: grid;
+  grid-template-columns: 0.68fr 1.32fr;
+  align-items: start;
+  gap: 35px;
+}
+
+/* LEFT CONTENT */
+
+.mnc-appointment-side-content {
+  padding-top: 14px;
+}
+
+.mnc-appointment-side-content h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.mnc-appointment-side-content h2 span {
+  display: block;
+  color: var(--ma-orange-dark);
+}
+
+.mnc-appointment-side-description {
+  max-width: 365px;
+  font-size: 13px;
+  margin-bottom: 23px;
+}
+
+.mnc-appointment-benefits {
+  display: grid;
+  gap: 16px;
+}
+
+.mnc-appointment-benefit {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  transition: transform 0.3s ease;
+}
+
+.mnc-appointment-benefit:hover {
+  transform: translateX(5px);
+}
+
+.mnc-appointment-benefit-icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffe1c0;
+  border-radius: 11px;
+  color: var(--ma-orange-dark);
+  background: #fff4e8;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.mnc-appointment-benefit:hover .mnc-appointment-benefit-icon {
+  color: #111111;
+  background: var(--ma-orange);
+  transform: rotate(-5deg);
+}
+
+.mnc-appointment-benefit h3 {
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.mnc-appointment-benefit p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.mnc-appointment-image-card {
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 23px;
+  border-radius: 12px;
+  background: #eeeeee;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+.mnc-appointment-image-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.55)
+  );
+  pointer-events: none;
+}
+
+.mnc-appointment-image-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.mnc-appointment-image-card:hover img {
+  transform: scale(1.06);
+}
+
+.mnc-appointment-image-caption {
+  position: absolute;
+  z-index: 1;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgba(15, 15, 15, 0.73);
+  backdrop-filter: blur(8px);
+}
+
+.mnc-appointment-image-caption-icon {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: #111111;
+  background: var(--ma-orange);
+}
+
+.mnc-appointment-image-caption strong,
+.mnc-appointment-image-caption small {
+  display: block;
+}
+
+.mnc-appointment-image-caption strong {
+  font-size: 12px;
+}
+
+.mnc-appointment-image-caption small {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.mnc-appointment-trust-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #555555;
+  font-size: 12px;
+}
+
+.mnc-appointment-trust-note svg {
+  flex-shrink: 0;
+  color: var(--ma-orange-dark);
+}
+
+/* ==========================================
+   FORM CARD
+========================================== */
+
+.mnc-appointment-form-card {
+  padding: 25px;
+  border: 1px solid #f2d8bd;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffaf5, #ffffff 72%);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.055);
+  scroll-margin-top: 100px;
+  transition: box-shadow 0.35s ease;
+}
+
+.mnc-appointment-form-card:hover {
+  box-shadow: 0 16px 40px rgba(255, 148, 23, 0.1);
+}
+
+.mnc-appointment-form-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 19px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.mnc-appointment-form-top h2 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  margin: 9px 0 6px;
+}
+
+.mnc-appointment-form-top h2 span {
+  color: var(--ma-orange-dark);
+}
+
+.mnc-appointment-form-top p {
+  max-width: 490px;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.mnc-appointment-form-icon {
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--ma-orange-dark);
+  background: #fff0df;
+}
+
+.mnc-appointment-form-section {
+  padding-bottom: 18px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.mnc-appointment-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.mnc-appointment-section-heading > span {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #111111;
+  background: var(--ma-orange);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.mnc-appointment-section-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* APPOINTMENT TYPE */
+
+.mnc-appointment-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mnc-appointment-type-card {
+  min-height: 137px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #e4e4e4;
+  border-radius: 9px;
+  color: #222222;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-appointment-type-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ma-orange);
+  box-shadow: 0 8px 20px rgba(255, 148, 23, 0.09);
+}
+
+.mnc-appointment-type-card.active {
+  border-color: var(--ma-orange);
+  background: #fff5e9;
+  box-shadow: inset 0 0 0 1px rgba(255, 148, 23, 0.15);
+}
+
+.mnc-appointment-type-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--ma-orange-dark);
+  background: #fff0df;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.mnc-appointment-type-card.active .mnc-appointment-type-icon {
+  color: #111111;
+  background: var(--ma-orange);
+}
+
+.mnc-appointment-type-card strong {
+  padding-right: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mnc-appointment-type-card small {
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.mnc-appointment-type-radio {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c8c8c8;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.mnc-appointment-type-card.active .mnc-appointment-type-radio {
+  border-color: var(--ma-orange-dark);
+}
+
+.mnc-appointment-type-radio > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ma-orange-dark);
+}
+
+/* INPUTS */
+
+.mnc-appointment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 15px;
+}
+
+.mnc-appointment-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mnc-appointment-field > label {
+  color: #242424;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-appointment-field > label span {
+  color: #df5d32;
+}
+
+.mnc-appointment-input-wrap,
+.mnc-appointment-textarea-wrap {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #ffffff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.mnc-appointment-input-wrap:focus-within,
+.mnc-appointment-textarea-wrap:focus-within {
+  border-color: var(--ma-orange);
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.11);
+  transform: translateY(-2px);
+}
+
+.mnc-appointment-input-wrap > svg,
+.mnc-appointment-textarea-wrap > svg {
+  flex-shrink: 0;
+  color: #858585;
+  transition: color 0.25s ease;
+}
+
+.mnc-appointment-input-wrap:focus-within > svg,
+.mnc-appointment-textarea-wrap:focus-within > svg {
+  color: var(--ma-orange-dark);
+}
+
+.mnc-appointment-input-wrap input,
+.mnc-appointment-input-wrap select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: #222222;
+  background: transparent;
+  font-size: 12px;
+}
+
+.mnc-appointment-input-wrap input::placeholder,
+.mnc-appointment-textarea-wrap textarea::placeholder {
+  color: #929292;
+}
+
+.mnc-appointment-input-wrap select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.mnc-appointment-form-section .mnc-appointment-field > .mnc-appointment-input-wrap {
+  width: 100%;
+}
+
+.mnc-appointment-textarea-wrap {
+  align-items: flex-start;
+  padding-top: 12px;
+}
+
+.mnc-appointment-textarea-wrap textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  color: #222222;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mnc-appointment-schedule-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.mnc-appointment-error {
+  padding: 11px;
+  margin: 0 0 12px;
+  border: 1px solid #f0c3ba;
+  border-radius: 7px;
+  color: #a32b1a !important;
+  background: #fff1ee;
+  font-size: 12px;
+}
+
+.mnc-appointment-submit {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid var(--ma-orange);
+  border-radius: 7px;
+  color: #111111;
+  background: var(--ma-orange);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.mnc-appointment-submit:hover {
+  color: #ffffff;
+  background: #111111;
+  border-color: #111111;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.15);
+}
+
+.mnc-appointment-submit:active {
+  transform: scale(0.99);
+}
+
+.mnc-appointment-privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.mnc-appointment-privacy-note svg {
+  flex-shrink: 0;
+  color: #777777;
+}
+
+.mnc-appointment-privacy-note span {
+  color: #777777;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================
+   SUPPORT
+========================================== */
+
+.mnc-appointment-support-section {
+  padding: 22px 0;
+  background: #fafafa;
+}
+
+.mnc-appointment-support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 15px;
+}
+
+.mnc-appointment-support-heading h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 9px 0 5px;
+}
+
+.mnc-appointment-support-heading h2 span {
+  color: var(--ma-orange-dark);
+}
+
+.mnc-appointment-support-heading p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.mnc-appointment-support-card {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-appointment-support-card.whatsapp {
+  border-color: #d9f1df;
+  background: #edfaf0;
+}
+
+.mnc-appointment-support-card.call {
+  border-color: #ffe3ca;
+  background: #fff3e8;
+}
+
+.mnc-appointment-support-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.07);
+}
+
+.mnc-appointment-support-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #19ad55;
+}
+
+.mnc-appointment-support-card.call .mnc-appointment-support-icon {
+  color: #111111;
+  background: var(--ma-orange);
+}
+
+.mnc-appointment-support-copy {
+  min-width: 0;
+}
+
+.mnc-appointment-support-copy strong,
+.mnc-appointment-support-copy small {
+  display: block;
+}
+
+.mnc-appointment-support-copy strong {
+  color: #222222;
+  font-size: 13px;
+}
+
+.mnc-appointment-support-copy small {
+  margin-top: 4px;
+  color: #777777;
+  font-size: 12px;
+}
+
+.mnc-appointment-support-card > svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--ma-orange-dark);
+  transition: transform 0.3s ease;
+}
+
+.mnc-appointment-support-card:hover > svg {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.mnc-appointment-final-section {
+  min-height: 215px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  background: var(--ma-black);
+}
+
+.mnc-appointment-final-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url("/assets/images/emi-installation/emi-cta.webp")
+    center 48% / cover no-repeat;
+  transition: transform 0.8s ease;
+}
+
+.mnc-appointment-final-section:hover .mnc-appointment-final-image {
+  transform: scale(1.035);
+}
+
+.mnc-appointment-final-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 8, 0.98) 0%,
+    rgba(8, 8, 8, 0.94) 48%,
+    rgba(8, 8, 8, 0.65) 78%,
+    rgba(8, 8, 8, 0.42) 100%
+  );
+}
+
+.mnc-appointment-final-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.mnc-appointment-final-content > div {
+  max-width: 650px;
+}
+
+.mnc-appointment-final-content h2 {
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.mnc-appointment-final-content h2 span {
+  display: block;
+  color: var(--ma-orange);
+}
+
+.mnc-appointment-final-content p {
+  max-width: 530px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes maFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maHeroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .mnc-appointment-container {
+    width: calc(100% - 48px);
+  }
+
+  .mnc-appointment-booking-grid {
+    grid-template-columns: 0.62fr 1.38fr;
+    gap: 22px;
+  }
+
+  .mnc-appointment-form-card {
+    padding: 19px;
+  }
+
+  .mnc-appointment-type-grid {
+    gap: 7px;
+  }
+
+  .mnc-appointment-type-card {
+    padding: 10px;
+  }
+
+  .mnc-appointment-hero-caption {
+    display: none;
+  }
+
+  .mnc-appointment-support-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mnc-appointment-support-heading {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .mnc-appointment-container {
+    width: calc(100% - 36px);
+  }
+
+  .mnc-appointment-hero {
+    min-height: 440px;
+  }
+
+  .mnc-appointment-hero-image {
+    background-position: 58% center;
+  }
+
+  .mnc-appointment-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 7, 7, 0.97),
+      rgba(7, 7, 7, 0.76)
+    );
+  }
+
+  .mnc-appointment-hero-content {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .mnc-appointment-hero-copy h1 {
+    font-size: clamp(38px, 9vw, 49px);
+    letter-spacing: -1.5px;
+  }
+
+  .mnc-appointment-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-appointment-hero-points {
+    gap: 12px;
+  }
+
+  .mnc-appointment-hero-points div {
+    font-size: 12px;
+  }
+
+  .mnc-appointment-hero-points i {
+    height: 18px;
+  }
+
+  .mnc-appointment-booking-section {
+    padding: 24px 0;
+  }
+
+  .mnc-appointment-booking-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mnc-appointment-side-content {
+    padding-top: 0;
+  }
+
+  .mnc-appointment-side-content h2 {
+    font-size: 29px;
+  }
+
+  .mnc-appointment-side-description {
+    font-size: 13px;
+  }
+
+  .mnc-appointment-benefits {
+    gap: 13px;
+  }
+
+  .mnc-appointment-benefit-icon {
+    width: 49px;
+    height: 49px;
+    flex-basis: 49px;
+  }
+
+  .mnc-appointment-image-card {
+    height: 205px;
+    max-width: 450px;
+    margin: 18px auto 0;
+  }
+
+  .mnc-appointment-form-card {
+    padding: 17px;
+  }
+
+  .mnc-appointment-form-top h2 {
+    font-size: 23px;
+  }
+
+  .mnc-appointment-form-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .mnc-appointment-type-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .mnc-appointment-type-card {
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: 38px 1fr 20px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 3px 10px;
+    padding: 10px;
+  }
+
+  .mnc-appointment-type-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .mnc-appointment-type-card strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .mnc-appointment-type-card small {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .mnc-appointment-type-radio {
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+  }
+
+  .mnc-appointment-support-section {
+    padding: 18px 0;
+  }
+
+  .mnc-appointment-support-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mnc-appointment-support-heading {
+    grid-column: auto;
+  }
+
+  .mnc-appointment-final-section {
+    width: calc(100% - 24px);
+    min-height: auto;
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+
+  .mnc-appointment-final-content {
+    width: calc(100% - 30px);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .mnc-appointment-final-content h2 {
+    font-size: 27px;
+  }
+
+  .mnc-appointment-final-content p {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .mnc-appointment-container {
+    width: calc(100% - 28px);
+  }
+
+  .mnc-appointment-hero-copy h1 {
+    font-size: 36px;
+  }
+
+  .mnc-appointment-hero-points {
+    gap: 10px;
+  }
+
+  .mnc-appointment-hero-points i {
+    display: none;
+  }
+
+  .mnc-appointment-form-card {
+    padding: 13px;
+  }
+
+  .mnc-appointment-form-top h2 {
+    font-size: 21px;
+  }
+
+  .mnc-appointment-image-card {
+    height: 180px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-appointment-page *,
+  .mnc-appointment-page *::before,
+  .mnc-appointment-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mnc-appointment-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

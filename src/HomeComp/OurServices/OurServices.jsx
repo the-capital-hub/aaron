@@ -53,20 +53,32 @@ const services = [
 const OurServices = () => {
   const sectionRef = useRef(null);
 
-  // Scroll reveal animation
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
+    const showSection = () => {
+      section.classList.add("os-visible");
+    };
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      showSection();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          section.classList.add("os-visible");
+          showSection();
           observer.unobserve(section);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
 
     observer.observe(section);
@@ -79,16 +91,15 @@ const OurServices = () => {
       className="os-section"
       id="services"
       ref={sectionRef}
+      aria-labelledby="os-main-title"
     >
       <div className="os-container">
 
         {/* Section Heading */}
         <div className="os-heading">
-          <Eyebrow>
-            MNC ELEVATOR SERVICES
-          </Eyebrow>
+          <Eyebrow>MNC ELEVATOR SERVICES</Eyebrow>
 
-          <h2 className="os-title">
+          <h2 className="os-title" id="os-main-title">
             Complete Elevator <span>Solutions</span>
           </h2>
 
@@ -109,6 +120,7 @@ const OurServices = () => {
                 className="os-card"
                 key={service.id}
                 style={{ "--os-index": index }}
+                aria-labelledby={`os-service-${service.id}`}
               >
                 <div className="os-card-inner">
 
@@ -119,26 +131,25 @@ const OurServices = () => {
                       alt={`${service.title} by MNC ELEVATOR`}
                       className="os-image"
                       loading="lazy"
+                      decoding="async"
                     />
 
                     <div className="os-image-overlay" />
 
-                    <span className="os-number">
+                    <span className="os-number" aria-hidden="true">
                       {service.number}
                     </span>
 
-                    <div className="os-icon">
-                      <Icon
-                        size={25}
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
+                    <div className="os-icon" aria-hidden="true">
+                      <Icon size={25} strokeWidth={1.7} />
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="os-content">
-                    <h3>{service.title}</h3>
+                    <h3 id={`os-service-${service.id}`}>
+                      {service.title}
+                    </h3>
 
                     <span className="os-title-underline" />
 
@@ -147,12 +158,10 @@ const OurServices = () => {
                     <a
                       href="#contact"
                       className="os-button"
+                      aria-label={`Explore ${service.title}`}
                     >
                       <span>Explore Service</span>
-                      <ArrowUpRight
-                        size={17}
-                        aria-hidden="true"
-                      />
+                      <ArrowUpRight size={17} aria-hidden="true" />
                     </a>
                   </div>
 
@@ -162,7 +171,7 @@ const OurServices = () => {
           })}
         </div>
 
-        {/* Bottom Decoration */}
+        {/* Bottom Text */}
         <div className="os-bottom">
           <span aria-hidden="true" />
 

@@ -1,6 +1,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* =====================================
+   MNC ELEVATOR
+   OUR CLIENTS
+   PREMIUM INDUSTRIAL MODERN
+===================================== */
+
 .aoc-section {
   --aoc-black: #111111;
   --aoc-dark: #080808;
@@ -13,27 +19,20 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+
+  width: 100%;
   padding: 22px 0 25px;
+
   background: var(--aoc-white);
   font-family: "Manrope", sans-serif;
+  color: var(--aoc-black);
+  box-sizing: border-box;
 }
 
-/* Background */
-
-.aoc-background-glow {
-  position: absolute;
-  z-index: -1;
-  top: -180px;
-  left: 50%;
-  width: 700px;
-  height: 350px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    ellipse,
-    rgba(255, 148, 23, 0.13),
-    transparent 70%
-  );
-  pointer-events: none;
+.aoc-section *,
+.aoc-section *::before,
+.aoc-section *::after {
+  box-sizing: border-box;
 }
 
 .aoc-container {
@@ -41,7 +40,70 @@
   margin: 0 auto;
 }
 
-/* Heading */
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.aoc-background-glow {
+  position: absolute;
+  z-index: -1;
+  top: -180px;
+  left: 50%;
+
+  width: 700px;
+  height: 350px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 148, 23, 0.13),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.aoc-floating-orb {
+  position: absolute;
+  z-index: -1;
+
+  width: 170px;
+  height: 170px;
+
+  border: 1px solid rgba(255, 148, 23, 0.17);
+  border-radius: 50%;
+
+  pointer-events: none;
+  animation: aoc-float 8s ease-in-out infinite;
+}
+
+.aoc-floating-orb span {
+  position: absolute;
+  inset: 18px;
+
+  border: 1px solid rgba(255, 148, 23, 0.13);
+  border-radius: 50%;
+}
+
+.aoc-orb-one {
+  top: 12%;
+  left: -90px;
+}
+
+.aoc-orb-two {
+  right: -90px;
+  bottom: 12%;
+
+  width: 210px;
+  height: 210px;
+
+  animation-delay: -4s;
+}
+
+/* =====================================
+   HEADING
+===================================== */
 
 .aoc-heading {
   max-width: 790px;
@@ -54,11 +116,15 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
+
   padding: 7px 15px;
+
   border: 1px solid rgba(255, 148, 23, 0.5);
   border-radius: 50px;
+
   background: rgba(255, 148, 23, 0.09);
   color: #C66A00;
+
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -69,16 +135,21 @@
   width: 7px;
   height: 7px;
   flex-shrink: 0;
+
   border-radius: 50%;
   background: var(--aoc-orange);
+
   box-shadow: 0 0 10px rgba(255, 148, 23, 0.6);
+
   animation: aoc-pulse 2s infinite;
 }
 
 .aoc-heading h2 {
   margin: 13px 0 8px;
+
   color: var(--aoc-black);
   font-family: "Manrope", sans-serif;
+
   font-size: clamp(27px, 4vw, 43px);
   font-weight: 800;
   line-height: 1.2;
@@ -87,6 +158,7 @@
 
 .aoc-heading h2 span {
   display: inline;
+
   background: linear-gradient(
     100deg,
     #E77C00,
@@ -94,22 +166,27 @@
     #FF9417,
     #E77C00
   );
+
   background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
   animation: aoc-orange-shimmer 5s linear infinite;
 }
 
 .aoc-heading p {
   max-width: 650px;
   margin: 0 auto;
+
   color: #666666;
   font-size: 14px;
   line-height: 1.7;
 }
 
-/* Client marquee */
+/* =====================================
+   CLIENT MARQUEE
+===================================== */
 
 .aoc-rows {
   display: flex;
@@ -122,7 +199,16 @@
   width: 100%;
   overflow: hidden;
   padding: 5px 0;
+
   mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
     to right,
     transparent,
     #000 5%,
@@ -134,6 +220,7 @@
 .aoc-marquee-track {
   display: flex;
   width: max-content;
+
   animation: aoc-marquee-left 38s linear infinite;
   will-change: transform;
 }
@@ -143,7 +230,8 @@
   animation-duration: 42s;
 }
 
-.aoc-marquee:hover .aoc-marquee-track {
+.aoc-marquee:hover .aoc-marquee-track,
+.aoc-marquee:focus-within .aoc-marquee-track {
   animation-play-state: paused;
 }
 
@@ -155,23 +243,31 @@
   padding-right: 15px;
 }
 
-/* Client cards */
+/* =====================================
+   CLIENT CARDS
+===================================== */
 
 .aoc-client-card {
   position: relative;
   isolation: isolate;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: 205px;
   height: 82px;
   flex-shrink: 0;
+
   padding: 14px 19px;
   overflow: hidden;
+
   border: 1px solid rgba(17, 17, 17, 0.09);
   border-radius: 10px;
+
   background: rgba(255, 255, 255, 0.98);
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.045);
+
   transition:
     transform 0.35s ease,
     border-color 0.35s ease,
@@ -180,21 +276,29 @@
 
 .aoc-client-card:hover {
   transform: translateY(-6px) scale(1.025);
+
   border-color: rgba(255, 148, 23, 0.85);
+
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
 }
 
 .aoc-client-card img {
   position: relative;
   z-index: 1;
+
   display: block;
+
   max-width: 100%;
   max-height: 100%;
+
   width: auto;
   height: auto;
+
   object-fit: contain;
+
   filter: grayscale(100%);
   opacity: 0.78;
+
   transition:
     filter 0.35s ease,
     opacity 0.35s ease,
@@ -210,27 +314,34 @@
 .aoc-client-fallback {
   position: relative;
   z-index: 1;
+
   color: var(--aoc-black);
+
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.2px;
   text-align: center;
 }
 
-/* Shine effect */
+/* =====================================
+   SHINE EFFECT
+===================================== */
 
 .aoc-card-shine {
   position: absolute;
   inset: 0;
   z-index: 2;
+
   background: linear-gradient(
     115deg,
     transparent 25%,
     rgba(255, 148, 23, 0.2) 45%,
     transparent 65%
   );
+
   transform: translateX(-120%);
   transition: transform 0.8s ease;
+
   pointer-events: none;
 }
 
@@ -238,22 +349,28 @@
   transform: translateX(120%);
 }
 
-/* Industries */
+/* =====================================
+   INDUSTRIES
+===================================== */
 
 .aoc-industry-strip {
   display: flex;
   align-items: center;
   gap: 20px;
+
   margin-top: 19px;
   padding: 15px 19px;
+
   border: 1px solid rgba(255, 148, 23, 0.35);
   border-radius: 10px;
+
   background: linear-gradient(
     105deg,
     #FFFFFF 0%,
     #FFFDF9 50%,
     #FFF5E8 100%
   );
+
   box-shadow: 0 7px 22px rgba(0, 0, 0, 0.035);
 }
 
@@ -262,6 +379,7 @@
   align-items: center;
   gap: 9px;
   flex-shrink: 0;
+
   color: var(--aoc-black);
   font-size: 13px;
   font-weight: 800;
@@ -269,21 +387,28 @@
 
 .aoc-industry-icon {
   display: grid;
+
   width: 29px;
   height: 29px;
+
   place-items: center;
+
   border-radius: 50%;
+
   background: var(--aoc-black);
   color: var(--aoc-orange);
+
   font-size: 14px;
 }
 
 .aoc-industries {
   display: flex;
   flex: 1;
+
   align-items: center;
   justify-content: space-around;
   flex-wrap: wrap;
+
   gap: 12px 18px;
 }
 
@@ -291,17 +416,21 @@
   display: flex;
   align-items: center;
   gap: 7px;
+
   color: #5D5D5D;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
+
   transition: color 0.25s ease;
 }
 
 .aoc-industry-symbol {
   display: inline-block;
+
   color: var(--aoc-orange-dark);
   font-size: 16px;
+
   transition:
     transform 0.35s ease,
     color 0.35s ease;
@@ -316,13 +445,16 @@
   color: var(--aoc-orange);
 }
 
-/* Bottom line */
+/* =====================================
+   BOTTOM LINE
+===================================== */
 
 .aoc-bottom-line {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   width: 100%;
   margin-top: 17px;
 }
@@ -330,11 +462,13 @@
 .aoc-bottom-line > span:not(.aoc-bottom-diamond) {
   width: 65px;
   height: 1px;
+
   background: linear-gradient(
     to right,
     transparent,
     rgba(255, 148, 23, 0.8)
   );
+
   animation: aoc-line-glow 3s ease-in-out infinite alternate;
 }
 
@@ -345,14 +479,18 @@
 .aoc-bottom-diamond {
   color: var(--aoc-orange);
   font-size: 9px;
+
   animation: aoc-diamond 3s ease-in-out infinite;
 }
 
-/* Scroll reveal */
+/* =====================================
+   SCROLL REVEAL
+===================================== */
 
 .aoc-reveal {
   opacity: 0;
   transform: translateY(35px);
+
   transition:
     opacity 0.9s ease,
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -375,40 +513,7 @@
   transition-delay: 0.5s;
 }
 
-/* Floating orange rings */
-
-.aoc-floating-orb {
-  position: absolute;
-  z-index: -1;
-  width: 170px;
-  height: 170px;
-  border: 1px solid rgba(255, 148, 23, 0.17);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: aoc-float 8s ease-in-out infinite;
-}
-
-.aoc-floating-orb span {
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(255, 148, 23, 0.13);
-  border-radius: 50%;
-}
-
-.aoc-orb-one {
-  top: 12%;
-  left: -90px;
-}
-
-.aoc-orb-two {
-  right: -90px;
-  bottom: 12%;
-  width: 210px;
-  height: 210px;
-  animation-delay: -4s;
-}
-
-/* Industry stagger animation */
+/* Industry stagger */
 
 .aoc-industry {
   opacity: 0;
@@ -422,7 +527,9 @@
   );
 }
 
-/* Keyframes */
+/* =====================================
+   KEYFRAMES
+===================================== */
 
 @keyframes aoc-marquee-left {
   from {
@@ -445,7 +552,8 @@
 }
 
 @keyframes aoc-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -457,7 +565,8 @@
 }
 
 @keyframes aoc-float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
 
@@ -492,7 +601,8 @@
 }
 
 @keyframes aoc-diamond {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg) scale(1);
   }
 
@@ -501,7 +611,9 @@
   }
 }
 
-/* Tablet */
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 900px) {
   .aoc-industry-strip {
@@ -515,7 +627,9 @@
   }
 }
 
-/* Mobile */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 600px) {
   .aoc-section {
@@ -532,6 +646,7 @@
 
   .aoc-heading h2 {
     font-size: 28px;
+    letter-spacing: -0.7px;
   }
 
   .aoc-heading p {
@@ -561,6 +676,7 @@
   .aoc-industries {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 12px 8px;
     width: 100%;
   }
@@ -580,7 +696,9 @@
   }
 }
 
-/* Reduced motion accessibility */
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .aoc-reveal,
@@ -595,7 +713,8 @@
   .aoc-floating-orb,
   .aoc-heading h2 span,
   .aoc-eyebrow-dot,
-  .aoc-bottom-diamond {
+  .aoc-bottom-diamond,
+  .aoc-bottom-line > span {
     animation: none;
   }
 
@@ -603,5 +722,9 @@
   .aoc-client-card img,
   .aoc-industry {
     transition: none;
+  }
+
+  .aoc-marquee-track {
+    transform: none;
   }
 }

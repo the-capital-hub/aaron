@@ -21,6 +21,18 @@ const BeforeAfter = () => {
 
     if (!section) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
+      section.classList.add("ba-visible");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -42,22 +54,26 @@ const BeforeAfter = () => {
     {
       icon: ShieldCheck,
       title: "Enhanced Safety",
-      description: "Thoughtful upgrades for a safer elevator experience.",
+      description:
+        "Thoughtful upgrades for a safer elevator experience.",
     },
     {
       icon: Gauge,
       title: "Improved Performance",
-      description: "Updated systems for smooth and reliable operation.",
+      description:
+        "Updated systems for smooth and reliable operation.",
     },
     {
       icon: Gem,
       title: "Premium Appearance",
-      description: "Contemporary interiors with refined detailing.",
+      description:
+        "Contemporary interiors with refined detailing.",
     },
     {
       icon: RefreshCw,
       title: "Modern Design",
-      description: "Give existing elevator spaces a fresh identity.",
+      description:
+        "Give existing elevator spaces a fresh identity.",
     },
   ];
 
@@ -66,18 +82,14 @@ const BeforeAfter = () => {
       className="ba-section"
       id="before-after"
       ref={sectionRef}
+      aria-labelledby="ba-title"
     >
       <div className="ba-container">
 
-        {/* Heading */}
-
         <div className="ba-heading">
+          <Eyebrow>ELEVATOR TRANSFORMATION</Eyebrow>
 
-          <Eyebrow>
-            ELEVATOR TRANSFORMATION
-          </Eyebrow>
-
-          <h2 className="ba-title">
+          <h2 className="ba-title" id="ba-title">
             Experience the Difference{" "}
             <span>with MNC ELEVATOR</span>
           </h2>
@@ -87,39 +99,33 @@ const BeforeAfter = () => {
             existing spaces with contemporary interiors,
             improved functionality and updated features.
           </p>
-
         </div>
 
-        {/* Interactive Comparison */}
-
-        <div className="ba-comparison">
-
-          {/* Before Image */}
-
+        <div
+          className="ba-comparison"
+          style={{ "--ba-position": `${position}%` }}
+          role="group"
+          aria-label="Before and after elevator comparison"
+        >
           <img
             src="/assets/images/before-after/elevator-before.webp"
             alt="Elevator interior before modernization"
             className="ba-image ba-before"
             draggable="false"
+            loading="lazy"
+            decoding="async"
           />
 
-          {/* After Image */}
-
-          <div
-            className="ba-after-layer"
-            style={{
-              clipPath: `inset(0 0 0 ${position}%)`,
-            }}
-          >
+          <div className="ba-after-layer">
             <img
               src="/assets/images/before-after/elevator-after.webp"
               alt="Elevator interior after modernization"
               className="ba-image ba-after"
               draggable="false"
+              loading="lazy"
+              decoding="async"
             />
           </div>
-
-          {/* Labels */}
 
           <span className="ba-label ba-label-before">
             BEFORE
@@ -131,47 +137,33 @@ const BeforeAfter = () => {
             <small>Modernized Elevator Interior</small>
           </span>
 
-          {/* Divider */}
-
-          <div
-            className="ba-divider"
-            style={{
-              left: `${position}%`,
-            }}
-          >
+          <div className="ba-divider" aria-hidden="true">
             <div className="ba-handle">
-              <MoveHorizontal size={25} />
+              <MoveHorizontal size={24} />
             </div>
           </div>
-
-          {/* Range Input */}
 
           <input
             type="range"
             min="0"
             max="100"
+            step="1"
             value={position}
             onChange={(event) =>
               setPosition(Number(event.target.value))
             }
             className="ba-range"
             aria-label="Compare before and after elevator images"
-            style={{
-              "--ba-position": `${position}%`,
-            }}
+            aria-valuetext={`${position}% comparison`}
           />
 
-          <div className="ba-instruction">
+          <div className="ba-instruction" aria-hidden="true">
             <MoveHorizontal size={15} />
-            Drag to compare
+            <span>Drag to compare</span>
           </div>
-
         </div>
 
-        {/* Benefits */}
-
         <div className="ba-benefits">
-
           {benefits.map((item, index) => {
             const Icon = item.icon;
 
@@ -179,30 +171,19 @@ const BeforeAfter = () => {
               <div
                 className="ba-benefit"
                 key={item.title}
-                style={{
-                  "--ba-index": index,
-                }}
+                style={{ "--ba-index": index }}
               >
-
                 <div className="ba-benefit-icon">
-                  <Icon
-                    size={25}
-                    strokeWidth={1.7}
-                  />
+                  <Icon size={25} strokeWidth={1.7} />
                 </div>
 
                 <div className="ba-benefit-content">
-
                   <h3>{item.title}</h3>
-
                   <p>{item.description}</p>
-
                 </div>
-
               </div>
             );
           })}
-
         </div>
 
       </div>

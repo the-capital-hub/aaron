@@ -1,4 +1,12 @@
 
+/* =========================================
+   MNC ELEVATOR HERO SECTION
+   Premium Industrial Modern
+   Orange: #FF9417
+   Black: #111111
+   White: #FFFFFF
+========================================= */
+
 .aaron-hero {
   --hero-black: #111111;
   --hero-dark: #080808;
@@ -7,14 +15,14 @@
   --hero-orange-dark: #E77C00;
 
   position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: 690px;
   padding: 25px 0;
-  display: flex;
-  align-items: center;
   overflow: hidden;
-  isolation: isolate;
-  background: rgba(0, 0, 0, 0.155);
+  background: var(--hero-dark);
   color: #FFFFFF;
 }
 
@@ -23,24 +31,36 @@
   box-sizing: border-box;
 }
 
-/* FULL WIDTH VIDEO */
+/* =========================================
+   BACKGROUND VIDEO
+========================================= */
 
 .aaron-hero-media {
   position: absolute;
   inset: 0;
   z-index: -3;
   overflow: hidden;
+  background: #080808;
 }
 
 .aaron-hero-video {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
   object-position: center center;
 }
 
-/* BLACK INDUSTRIAL OVERLAY */
+.aaron-video-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #080808;
+}
+
+/* =========================================
+   BLACK INDUSTRIAL OVERLAY
+========================================= */
 
 .aaron-hero-overlay {
   position: absolute;
@@ -83,17 +103,19 @@
     );
 }
 
-/* BACKGROUND DECORATION */
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
 
 .aaron-hero-glow {
   position: absolute;
+  top: 5%;
+  left: -220px;
+  z-index: -1;
   width: 450px;
   height: 450px;
-  left: -220px;
-  top: 5%;
-  z-index: -1;
-  pointer-events: none;
   border-radius: 50%;
+  pointer-events: none;
   background: rgba(255, 148, 23, 0.13);
   filter: blur(110px);
 }
@@ -102,23 +124,32 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
   opacity: 0.07;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    linear-gradient(
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 1px
+    );
   background-size: 65px 65px;
   mask-image: linear-gradient(90deg, black, transparent 65%);
 }
 
-/* CONTENT CONTAINER */
+/* =========================================
+   CONTENT CONTAINER
+========================================= */
 
 .aaron-hero-inner {
+  position: relative;
+  z-index: 2;
   width: 90%;
   max-width: 1440px;
   margin: 0 auto;
-  position: relative;
-  z-index: 2;
 }
 
 .aaron-hero-content {
@@ -127,7 +158,9 @@
   animation: aaronContentReveal 1s ease both;
 }
 
-/* EYEBROW */
+/* =========================================
+   EYEBROW
+========================================= */
 
 .aaron-eyebrow {
   display: flex;
@@ -148,7 +181,9 @@
   box-shadow: 0 0 12px rgba(255, 148, 23, 0.65);
 }
 
-/* HEADLINE */
+/* =========================================
+   MAIN HEADING
+========================================= */
 
 .aaron-hero-heading {
   margin: 0 0 25px;
@@ -160,13 +195,23 @@
   letter-spacing: -1.8px;
 }
 
+/* FIXED: HEADING TEXT VISIBILITY */
+
 .heading-line {
   display: block;
+  position: relative;
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+  color: #FFFFFF;
   white-space: nowrap;
+  transform: none;
+  animation: none;
 }
 
 .heading-second-line {
   display: block;
+  color: #FFFFFF;
   white-space: nowrap;
 }
 
@@ -177,7 +222,9 @@
   animation: aaronWordReveal 0.7s ease both;
 }
 
-/* DESCRIPTION */
+/* =========================================
+   DESCRIPTION
+========================================= */
 
 .aaron-hero-description {
   max-width: 590px;
@@ -189,7 +236,9 @@
   font-weight: 400;
 }
 
-/* CTA BUTTONS */
+/* =========================================
+   CTA BUTTONS
+========================================= */
 
 .aaron-hero-actions {
   display: flex;
@@ -200,12 +249,12 @@
 }
 
 .aaron-btn-primary {
-  min-height: 56px;
-  padding: 0 25px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
+  min-height: 56px;
+  padding: 0 25px;
   border: 1px solid var(--hero-orange);
   border-radius: 8px;
   background: var(--hero-orange);
@@ -236,12 +285,12 @@
 }
 
 .aaron-btn-outline {
-  min-height: 56px;
-  padding: 0 23px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 13px;
+  min-height: 56px;
+  padding: 0 23px;
   border: 1px solid rgba(255, 148, 23, 0.75);
   border-radius: 8px;
   color: #FFFFFF;
@@ -263,35 +312,37 @@
 }
 
 .aaron-play-icon {
-  width: 28px;
-  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--hero-orange);
   border-radius: 50%;
   color: var(--hero-orange);
   font-size: 12px;
 }
 
-/* FEATURE COLUMNS */
+/* =========================================
+   FEATURE COLUMNS
+========================================= */
 
 .aaron-hero-features {
-  width: fit-content;
   display: flex;
   align-items: stretch;
+  width: fit-content;
   padding-top: 5px;
 }
 
 .aaron-feature {
-  min-width: 145px;
-  min-height: 90px;
-  padding: 0 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: 9px;
+  min-width: 145px;
+  min-height: 90px;
+  padding: 0 24px;
   color: #FFFFFF;
   text-align: center;
   font-family: "Manrope", sans-serif;
@@ -314,15 +365,17 @@
   filter: drop-shadow(0 0 8px rgba(255, 148, 23, 0.2));
 }
 
-/* ORANGE WAVE */
+/* =========================================
+   ORANGE WAVE
+========================================= */
 
 .aaron-hero-wave {
   position: absolute;
   bottom: -2px;
   left: 0;
+  z-index: 1;
   width: 100%;
   height: 180px;
-  z-index: 1;
   pointer-events: none;
 }
 
@@ -353,7 +406,9 @@
   opacity: 0.18;
 }
 
-/* SCROLL INDICATOR */
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
 
 .aaron-scroll-indicator {
   position: absolute;
@@ -369,10 +424,10 @@
 }
 
 .aaron-scroll-mouse {
-  width: 17px;
-  height: 31px;
   display: flex;
   justify-content: center;
+  width: 17px;
+  height: 31px;
   padding-top: 6px;
   border: 1px solid #FFFFFF;
   border-radius: 12px;
@@ -399,7 +454,9 @@
   line-height: 0.7;
 }
 
-/* ANIMATIONS */
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes aaronContentReveal {
   from {
@@ -443,7 +500,9 @@
   }
 }
 
-/* TABLET */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1100px) {
   .aaron-hero {
@@ -480,7 +539,9 @@
   }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 768px) {
   .aaron-hero {
@@ -563,8 +624,8 @@
   }
 
   .aaron-feature {
-    min-width: 0;
     flex: 1;
+    min-width: 0;
     padding: 0 10px;
     font-size: 12px;
   }
@@ -586,7 +647,9 @@
   }
 }
 
-/* SMALL MOBILE */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 430px) {
   .aaron-hero {
@@ -616,7 +679,9 @@
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .aaron-hero-content,

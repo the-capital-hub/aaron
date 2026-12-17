@@ -8,7 +8,7 @@ const values = [
     title: "Design",
     subtitle: "Excellence",
     icon: (
-      <svg viewBox="0 0 48 48" fill="none">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
           d="M4 15L14 5H34L44 15L24 43L4 15Z"
           stroke="currentColor"
@@ -16,7 +16,7 @@ const values = [
           strokeLinejoin="round"
         />
         <path
-          d="M4 15H44M14 5L24 43L34 5M14 5L4 15M34 5L44 15"
+          d="M4 15H44M14 5L24 43L34 5"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinejoin="round"
@@ -29,7 +29,7 @@ const values = [
     title: "Engineering",
     subtitle: "Precision",
     icon: (
-      <svg viewBox="0 0 48 48" fill="none">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
           d="M19 4H29L31 10L37 12L42 9L47 18L42 23V29L47 34L42 43L36 40L31 42L29 48H19L17 42L12 40L6 43L1 34L6 29V23L1 18L6 9L12 12L17 10L19 4Z"
           stroke="currentColor"
@@ -51,7 +51,7 @@ const values = [
     title: "Trusted",
     subtitle: "Performance",
     icon: (
-      <svg viewBox="0 0 48 48" fill="none">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
           d="M24 3L43 10V23C43 34 35 41 24 46C13 41 5 34 5 23V10L24 3Z"
           stroke="currentColor"
@@ -79,6 +79,12 @@ const BrandIntro = () => {
 
     if (!section) return;
 
+    // Fallback for browsers without IntersectionObserver
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -87,7 +93,7 @@ const BrandIntro = () => {
         }
       },
       {
-        threshold: 0.18,
+        threshold: 0.15,
       }
     );
 
@@ -100,32 +106,36 @@ const BrandIntro = () => {
     <section
       ref={sectionRef}
       className={`brand-intro ${visible ? "is-visible" : ""}`}
+      aria-labelledby="brand-intro-heading"
     >
       <div className="brand-intro-container">
 
-        {/* LEFT CONTENT */}
+        {/* CONTENT */}
 
         <div className="brand-intro-content">
 
           <div className="brand-eyebrow reveal-item">
-            <span className="brand-eyebrow-dot"></span>
+            <span className="brand-eyebrow-dot" />
             <span>THE MNC ELEVATOR EXPERIENCE</span>
           </div>
 
-          <h2 className="brand-intro-title reveal-item">
+          <h2
+            id="brand-intro-heading"
+            className="brand-intro-title reveal-item"
+          >
             More Than Elevators,
             <span>A Better Way to Rise.</span>
           </h2>
 
           <div className="brand-title-line reveal-item">
-            <span></span>
+            <span />
           </div>
 
           <p className="brand-intro-description reveal-item">
             MNC ELEVATOR brings together thoughtful design,
-            engineering precision and modern technology
-            to deliver dependable vertical mobility
-            solutions for residential and commercial spaces.
+            engineering precision and modern technology to
+            deliver dependable vertical mobility solutions
+            for residential and commercial spaces.
           </p>
 
           {/* BRAND VALUES */}
@@ -135,10 +145,12 @@ const BrandIntro = () => {
               <div
                 className="brand-value reveal-item"
                 key={item.number}
-                style={{
-                  "--item-index": index,
-                }}
+                style={{ "--item-index": index }}
               >
+                <span className="brand-value-number">
+                  {item.number}
+                </span>
+
                 <div className="brand-value-icon">
                   {item.icon}
                 </div>
@@ -147,10 +159,6 @@ const BrandIntro = () => {
                   {item.title}
                   <span>{item.subtitle}</span>
                 </h3>
-
-                <span className="brand-value-number">
-                  {item.number}
-                </span>
               </div>
             ))}
           </div>
@@ -164,7 +172,7 @@ const BrandIntro = () => {
             <span>Discover Our Story</span>
 
             <span className="brand-button-arrow">
-              <svg viewBox="0 0 24 24" fill="none">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M4 12H20M13 5L20 12L13 19"
                   stroke="currentColor"
@@ -178,23 +186,37 @@ const BrandIntro = () => {
 
         </div>
 
-        {/* RIGHT VISUAL */}
+        {/* VISUAL */}
 
         <div className="brand-intro-visual reveal-visual">
+
+          <div className="brand-visual-top-label">
+            <span className="brand-label-dot" />
+            <span>ENGINEERED TO ELEVATE</span>
+          </div>
 
           <div className="brand-image-frame">
 
             <img
               src="/images/mega-elevator.png"
-              alt="Elevator interior by MNC ELEVATOR"
+              alt="Modern elevator interior by MNC ELEVATOR"
               loading="lazy"
+              decoding="async"
             />
 
-            <div className="brand-image-shade"></div>
+            <div className="brand-image-shade" />
+
+            <div className="brand-image-caption">
+              <span className="brand-caption-line" />
+
+              
+            </div>
 
           </div>
 
-          <div className="brand-image-outline"></div>
+          <div className="brand-image-outline" />
+
+          
 
         </div>
 

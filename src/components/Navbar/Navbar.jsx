@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+
 import {
   FaChevronDown,
   FaArrowRight,
@@ -20,8 +21,16 @@ import {
   FaWrench,
   FaSyncAlt,
   FaHeadset,
+  FaProjectDiagram,
+  FaQuestionCircle,
+  FaCreditCard,
 } from "react-icons/fa";
+
 import "./Navbar.css";
+
+/* ==============================
+   PRODUCTS
+============================== */
 
 const products = [
   { name: "Home Elevators", path: "/products/home-elevators", icon: FaHome },
@@ -34,6 +43,10 @@ const products = [
   { name: "MRL Elevators", path: "/products/mrl-elevators", icon: FaBuilding },
 ];
 
+/* ==============================
+   SERVICES
+============================== */
+
 const services = [
   { name: "Elevator Installation", path: "/services/installation", icon: FaTools },
   { name: "Elevator Maintenance", path: "/services/maintenance", icon: FaWrench },
@@ -43,14 +56,49 @@ const services = [
   { name: "Technical Support", path: "/services/technical-support", icon: FaHeadset },
 ];
 
+/* ==============================
+   RESOURCES
+============================== */
+
+const resources = [
+  {
+    name: "EMI & Installation",
+    description: "Explore EMI arrangements and understand the elevator installation process.",
+    path: "/emi-installation",
+    icon: FaCreditCard,
+    tag: "FINANCING & INSTALLATION",
+    action: "Explore Details",
+  },
+  {
+    name: "Our Working Process",
+    description: "Understand the stages involved in planning, installation and handover.",
+    path: "/working-process",
+    icon: FaProjectDiagram,
+    tag: "OUR APPROACH",
+    action: "View Our Process",
+  },
+  {
+    name: "Frequently Asked Questions",
+    description: "Find answers to common questions about elevators and our services.",
+    path: "/faqs",
+    icon: FaQuestionCircle,
+    tag: "HELP & INFORMATION",
+    action: "Find Answers",
+  },
+];
+
+/* ==============================
+   MAIN NAVIGATION
+============================== */
+
 const navigation = [
-  { name: "Home", path: "/" },
-  { name: "About Us", path: "/about" },
-  { name: "Products", path: "/products", dropdown: "products" },
-  { name: "Services", path: "/services", dropdown: "services" },
-  { name: "Projects", path: "/projects" },
-  { name: "FAQs", path: "/faqs" },
-  { name: "Contact Us", path: "/contact" },
+  { name: "Home", path: "/", type: "link" },
+  { name: "About Us", path: "/about", type: "link" },
+  { name: "Products", type: "dropdown", dropdown: "products" },
+  { name: "Services", type: "dropdown", dropdown: "services" },
+  { name: "Projects", path: "/projects", type: "link" },
+  { name: "Resources", type: "dropdown", dropdown: "resources" },
+  { name: "Contact", path: "/contact", type: "link" },
 ];
 
 const Navbar = () => {
@@ -63,6 +111,10 @@ const Navbar = () => {
 
   const navigate = useNavigate();
 
+  /* ==============================
+     SCROLL EFFECT
+  ============================== */
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 35);
@@ -71,8 +123,14 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  /* ==============================
+     ESCAPE KEY
+  ============================== */
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -83,8 +141,14 @@ const Navbar = () => {
 
     document.addEventListener("keydown", handleEscape);
 
-    return () => document.removeEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
+
+  /* ==============================
+     BODY SCROLL LOCK
+  ============================== */
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -94,12 +158,36 @@ const Navbar = () => {
     };
   }, [mobileOpen]);
 
+  /* ==============================
+     CLOSE MENUS
+  ============================== */
+
   const closeMenus = () => {
     setActiveDropdown(null);
     setMobileOpen(false);
     setMobileDropdown(null);
     setSearchOpen(false);
   };
+
+  /* ==============================
+     DROPDOWN HANDLERS
+  ============================== */
+
+  const toggleDesktopDropdown = (name) => {
+    setActiveDropdown((current) => (
+      current === name ? null : name
+    ));
+  };
+
+  const toggleMobileDropdown = (name) => {
+    setMobileDropdown((current) => (
+      current === name ? null : name
+    ));
+  };
+
+  /* ==============================
+     SEARCH
+  ============================== */
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -109,99 +197,281 @@ const Navbar = () => {
     if (!query) return;
 
     navigate(`/search?q=${encodeURIComponent(query)}`);
+
     setSearchValue("");
     closeMenus();
   };
 
-  const renderDropdown = (type) => {
-    const isProducts = type === "products";
-    const items = isProducts ? products : services;
+  /* ==============================
+     PRODUCTS MEGA MENU
+  ============================== */
 
-    return (
-      <div
-        className={`mega-menu ${
-          activeDropdown === type ? "mega-menu-open" : ""
-        }`}
-        onMouseEnter={() => setActiveDropdown(type)}
-      >
-        {isProducts ? (
-          <div className="mega-inner">
-            <div className="mega-feature">
-              <div className="mega-feature-image">
-                <img
-                  src="/images/mega-elevator.png"
-                  alt="Premium elevator installation"
-                />
-              </div>
+  const renderProductsMenu = () => (
+    <div
+      className={`mega-menu mnc-products-menu ${
+        activeDropdown === "products" ? "mega-menu-open" : ""
+      }`}
+      onMouseEnter={() => setActiveDropdown("products")}
+    >
+      <div className="mnc-mega-container">
 
-              <div className="mega-feature-content">
-                <span className="mega-eyebrow">OUR PRODUCTS</span>
-
-                <h3>Complete Elevator Solutions</h3>
-
-                <p>
-                  Explore elevator solutions for residential,
-                  commercial and industrial spaces.
-                </p>
-
-                <Link to="/products" onClick={closeMenus}>
-                  View All Products <FaArrowRight />
-                </Link>
-              </div>
-            </div>
-
-            <div className="mega-product-grid">
-              {items.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    to={item.path}
-                    key={item.name}
-                    className="mega-product-card"
-                    onClick={closeMenus}
-                  >
-                    <Icon className="mega-product-icon" />
-                    <span>{item.name}</span>
-                    <FaArrowRight className="mega-product-arrow" />
-                  </Link>
-                );
-              })}
-            </div>
+        <div className="mnc-mega-heading">
+          <div>
+            <span className="mega-eyebrow">OUR PRODUCTS</span>
+            <h3>Explore Our Elevator Range</h3>
+            <p>
+              Discover elevator solutions for residential,
+              commercial and specialized building requirements.
+            </p>
           </div>
-        ) : (
-          <div className="services-mega-inner">
-            <div className="services-mega-heading">
-              <span className="mega-eyebrow">OUR SERVICES</span>
-              <h3>Complete Elevator Care</h3>
-              <p>
-                Professional elevator support from installation
-                to maintenance and modernization.
-              </p>
-            </div>
 
-            <div className="services-mega-grid">
-              {items.map((item) => {
-                const Icon = item.icon;
+          <Link
+            to="/products"
+            className="mnc-mega-view-all"
+            onClick={closeMenus}
+          >
+            View All Products <FaArrowRight />
+          </Link>
+        </div>
 
-                return (
-                  <Link
-                    to={item.path}
-                    key={item.name}
-                    className="service-menu-link"
-                    onClick={closeMenus}
-                  >
-                    <Icon />
-                    <span>{item.name}</span>
-                    <FaArrowRight className="service-arrow" />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <div className="mnc-product-menu-grid">
+          {products.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                to={item.path}
+                key={item.name}
+                className="mnc-product-menu-card"
+                onClick={closeMenus}
+              >
+                <span className="mnc-menu-icon">
+                  <Icon />
+                </span>
+
+                <span className="mnc-menu-card-title">
+                  {item.name}
+                </span>
+
+                <FaArrowRight className="mnc-menu-card-arrow" />
+              </Link>
+            );
+          })}
+        </div>
       </div>
-    );
+    </div>
+  );
+
+  /* ==============================
+     SERVICES MEGA MENU
+  ============================== */
+
+  const renderServicesMenu = () => (
+    <div
+      className={`mega-menu mnc-services-menu ${
+        activeDropdown === "services" ? "mega-menu-open" : ""
+      }`}
+      onMouseEnter={() => setActiveDropdown("services")}
+    >
+      <div className="mnc-mega-container">
+
+        <div className="mnc-mega-heading">
+          <div>
+            <span className="mega-eyebrow">OUR SERVICES</span>
+            <h3>Complete Elevator Care</h3>
+            <p>
+              Professional support for elevator installation,
+              maintenance, modernization and repair.
+            </p>
+          </div>
+
+          <Link
+            to="/services"
+            className="mnc-mega-view-all"
+            onClick={closeMenus}
+          >
+            View All Services <FaArrowRight />
+          </Link>
+        </div>
+
+        <div className="mnc-service-menu-grid">
+          {services.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                to={item.path}
+                key={item.name}
+                className="mnc-service-menu-card"
+                onClick={closeMenus}
+              >
+                <span className="mnc-menu-icon">
+                  <Icon />
+                </span>
+
+                <span className="mnc-menu-card-title">
+                  {item.name}
+                </span>
+
+                <FaArrowRight className="mnc-menu-card-arrow" />
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ==============================
+     RESOURCES MEGA MENU
+  ============================== */
+
+  const renderResourcesMenu = () => (
+    <div
+      className={`mega-menu mnc-resources-menu ${
+        activeDropdown === "resources" ? "mega-menu-open" : ""
+      }`}
+      onMouseEnter={() => setActiveDropdown("resources")}
+    >
+      <div className="mnc-resources-container">
+
+        <div className="mnc-resources-header">
+          <div>
+            <span className="mega-eyebrow">MNC ELEVATOR RESOURCES</span>
+            <h3>Everything You Need To Know</h3>
+            <p>
+              Helpful information to understand, plan and manage
+              your elevator project.
+            </p>
+          </div>
+
+          <div className="mnc-resources-header-mark">
+            <FaBuilding />
+          </div>
+        </div>
+
+        <div className="mnc-resource-cards">
+          {resources.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                to={item.path}
+                key={item.name}
+                className="mnc-resource-card"
+                onClick={closeMenus}
+              >
+                <div className="mnc-resource-card-top">
+                  <span className="mnc-resource-card-icon">
+                    <Icon />
+                  </span>
+
+                  <FaArrowRight className="mnc-resource-top-arrow" />
+                </div>
+
+                <span className="mnc-resource-tag">
+                  {item.tag}
+                </span>
+
+                <h4>{item.name}</h4>
+
+                <p>{item.description}</p>
+
+                <span className="mnc-resource-card-action">
+                  {item.action}
+                  <FaArrowRight />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="mnc-resources-footer">
+          <div className="mnc-resources-footer-content">
+            <span className="mnc-resources-footer-icon">
+              <FaHeadset />
+            </span>
+
+            <div>
+              <h4>Need More Information?</h4>
+              <p>Connect with our team for assistance with your enquiry.</p>
+            </div>
+          </div>
+
+          <Link
+            to="/contact"
+            className="mnc-resources-contact"
+            onClick={closeMenus}
+          >
+            Contact Our Team <FaArrowRight />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ==============================
+     MOBILE SUBMENU
+  ============================== */
+
+  const renderMobileSubmenu = (type) => {
+    if (type === "products") {
+      return (
+        <>
+          <Link
+            to="/products"
+            className="mnc-mobile-overview"
+            onClick={closeMenus}
+          >
+            All Products <FaArrowRight />
+          </Link>
+
+          {products.map((item) => (
+            <Link
+              to={item.path}
+              key={item.name}
+              onClick={closeMenus}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </>
+      );
+    }
+
+    if (type === "services") {
+      return (
+        <>
+          <Link
+            to="/services"
+            className="mnc-mobile-overview"
+            onClick={closeMenus}
+          >
+            All Services <FaArrowRight />
+          </Link>
+
+          {services.map((item) => (
+            <Link
+              to={item.path}
+              key={item.name}
+              onClick={closeMenus}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </>
+      );
+    }
+
+    return resources.map((item) => (
+      <Link
+        to={item.path}
+        key={item.name}
+        onClick={closeMenus}
+      >
+        {item.name}
+      </Link>
+    ));
   };
 
   return (
@@ -210,18 +480,22 @@ const Navbar = () => {
       onMouseLeave={() => setActiveDropdown(null)}
     >
       <div className="aaron-nav-wrap">
+
         <div className="aaron-container">
           <nav className="aaron-navbar">
 
-            {/* ORIGINAL BRAND LOGO */}
+            {/* BRAND LOGO */}
 
             <Link
               to="/"
               className="aaron-logo"
               onClick={closeMenus}
-              aria-label="Aaron Elevators home"
+              aria-label="MNC ELEVATOR home"
             >
-              <img src="/images/logo1.png" alt="Aaron Elevators" />
+              <img
+                src="/images/logo1.png"
+                alt="MNC ELEVATOR"
+              />
             </Link>
 
             {/* DESKTOP NAVIGATION */}
@@ -233,26 +507,26 @@ const Navbar = () => {
                     activeDropdown === item.dropdown ? "active" : ""
                   }`}
                   key={item.name}
-                  onMouseEnter={() =>
-                    setActiveDropdown(item.dropdown || null)
-                  }
+                  onMouseEnter={() => {
+                    setActiveDropdown(item.dropdown || null);
+                  }}
                 >
-                  {item.dropdown ? (
+                  {item.type === "dropdown" ? (
                     <button
+                      type="button"
                       className={`nav-link nav-dropdown-trigger ${
                         activeDropdown === item.dropdown ? "selected" : ""
                       }`}
-                      onClick={() =>
-                        setActiveDropdown(
-                          activeDropdown === item.dropdown
-                            ? null
-                            : item.dropdown
-                        )
-                      }
+                      onClick={() => toggleDesktopDropdown(item.dropdown)}
                       aria-expanded={activeDropdown === item.dropdown}
                     >
                       {item.name}
-                      <FaChevronDown className="nav-chevron" />
+
+                      <FaChevronDown
+                        className={`nav-chevron ${
+                          activeDropdown === item.dropdown ? "rotate" : ""
+                        }`}
+                      />
                     </button>
                   ) : (
                     <NavLink
@@ -270,10 +544,11 @@ const Navbar = () => {
               ))}
             </div>
 
-            {/* NAVIGATION ACTIONS */}
+            {/* DESKTOP ACTIONS */}
 
             <div className="nav-actions">
               <button
+                type="button"
                 className="nav-search-btn"
                 onClick={() => {
                   setSearchOpen((prev) => !prev);
@@ -286,7 +561,7 @@ const Navbar = () => {
               </button>
 
               <Link
-                to="/contact?type=site-visit"
+                to="/appointment"
                 className="nav-visit-btn"
                 onClick={closeMenus}
               >
@@ -295,7 +570,7 @@ const Navbar = () => {
               </Link>
 
               <Link
-                to="/contact?type=quote"
+                to="/get-quote"
                 className="nav-quote-btn"
                 onClick={closeMenus}
               >
@@ -307,19 +582,22 @@ const Navbar = () => {
             {/* MOBILE MENU BUTTON */}
 
             <button
+              type="button"
               className="mobile-menu-btn"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
               <FaBars />
             </button>
           </nav>
         </div>
 
-        {/* MEGA MENUS */}
+        {/* DESKTOP MEGA MENUS */}
 
-        {renderDropdown("products")}
-        {renderDropdown("services")}
+        {renderProductsMenu()}
+        {renderServicesMenu()}
+        {renderResourcesMenu()}
 
         {/* SEARCH PANEL */}
 
@@ -355,37 +633,39 @@ const Navbar = () => {
       >
         <div className="mobile-drawer-header">
           <Link to="/" onClick={closeMenus}>
-            <img src="/images/logo1.png" alt="Aaron Elevators" />
+            <img src="/images/logo1.png" alt="MNC ELEVATOR" />
           </Link>
 
-          <button onClick={closeMenus} aria-label="Close menu">
+          <button
+            type="button"
+            onClick={closeMenus}
+            aria-label="Close menu"
+          >
             <FaTimes />
           </button>
         </div>
 
         <div className="mobile-drawer-body">
           {navigation.map((item) => {
-            const hasDropdown = Boolean(item.dropdown);
-            const children =
-              item.dropdown === "products" ? products : services;
+            const isDropdown = item.type === "dropdown";
 
             return (
               <div className="mobile-nav-item" key={item.name}>
-                {hasDropdown ? (
+                {isDropdown ? (
                   <>
                     <button
+                      type="button"
                       className="mobile-nav-link"
-                      onClick={() =>
-                        setMobileDropdown(
-                          mobileDropdown === item.dropdown
-                            ? null
-                            : item.dropdown
-                        )
-                      }
+                      onClick={() => toggleMobileDropdown(item.dropdown)}
                       aria-expanded={mobileDropdown === item.dropdown}
                     >
                       {item.name}
-                      <FaChevronDown />
+
+                      <FaChevronDown
+                        className={
+                          mobileDropdown === item.dropdown ? "rotate" : ""
+                        }
+                      />
                     </button>
 
                     <div
@@ -393,15 +673,7 @@ const Navbar = () => {
                         mobileDropdown === item.dropdown ? "submenu-open" : ""
                       }`}
                     >
-                      {children.map((child) => (
-                        <Link
-                          to={child.path}
-                          key={child.name}
-                          onClick={closeMenus}
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
+                      {renderMobileSubmenu(item.dropdown)}
                     </div>
                   </>
                 ) : (
@@ -419,22 +691,25 @@ const Navbar = () => {
           })}
         </div>
 
+        {/* MOBILE ACTIONS */}
+
         <div className="mobile-drawer-actions">
           <Link
-            to="/contact?type=site-visit"
+            to="/appointment"
             className="nav-visit-btn"
             onClick={closeMenus}
           >
             <FaCalendarAlt />
-            Book a Site Visit
+            <span>Book a Site Visit</span>
           </Link>
 
           <Link
-            to="/contact?type=quote"
+            to="/get-quote"
             className="nav-quote-btn"
             onClick={closeMenus}
           >
-            Get a Quote <FaArrowRight />
+            <span>Get a Quote</span>
+            <FaArrowRight />
           </Link>
         </div>
       </aside>

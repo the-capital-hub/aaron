@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./OurClients.css";
 
 const clientRows = [
@@ -95,8 +95,10 @@ const ClientCard = ({ client }) => {
       {!imageFailed ? (
         <img
           src={client.logo}
-          alt={`${client.name} logo`}
+          alt={client.name}
+          title={client.name}
           loading="lazy"
+          decoding="async"
           onError={() => setImageFailed(true)}
         />
       ) : (
@@ -111,7 +113,11 @@ const ClientCard = ({ client }) => {
 // Infinite marquee
 const ClientMarquee = ({ clients, reverse = false }) => {
   return (
-    <div className="aoc-marquee">
+    <div
+      className="aoc-marquee"
+      role="group"
+      aria-label="Client logos"
+    >
       <div
         className={`aoc-marquee-track ${
           reverse ? "aoc-reverse" : ""
@@ -121,7 +127,7 @@ const ClientMarquee = ({ clients, reverse = false }) => {
           <div
             className="aoc-marquee-group"
             key={copy}
-            aria-hidden={copy === 1}
+            aria-hidden={copy === 1 ? "true" : undefined}
           >
             {clients.map((client) => (
               <ClientCard
@@ -137,20 +143,31 @@ const ClientMarquee = ({ clients, reverse = false }) => {
 };
 
 const OurClients = () => {
-  const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
 
-  // Scroll reveal
+  // Scroll reveal with fallback
   useEffect(() => {
-    const element = sectionRef.current;
+    const section = document.getElementById("our-clients");
 
-    if (!element) return;
+    if (!section) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.unobserve(element);
+          observer.unobserve(section);
         }
       },
       {
@@ -158,18 +175,18 @@ const OurClients = () => {
       }
     );
 
-    observer.observe(element);
+    observer.observe(section);
 
     return () => observer.disconnect();
   }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="our-clients"
       className={`aoc-section ${
         visible ? "aoc-visible" : ""
       }`}
+      aria-labelledby="aoc-title"
     >
       {/* Background decorations */}
       <div
@@ -195,7 +212,6 @@ const OurClients = () => {
 
         {/* Section heading */}
         <div className="aoc-heading aoc-reveal">
-
           <span className="aoc-eyebrow">
             <span
               className="aoc-eyebrow-dot"
@@ -204,7 +220,7 @@ const OurClients = () => {
             TRUSTED PARTNERS
           </span>
 
-          <h2>
+          <h2 id="aoc-title">
             Building Relationships.
             <span> Elevating Possibilities.</span>
           </h2>
@@ -219,21 +235,21 @@ const OurClients = () => {
 
         {/* Client logo rows */}
         <div className="aoc-rows aoc-reveal aoc-delay-one">
-
           <ClientMarquee clients={clientRows[0]} />
 
           <ClientMarquee
             clients={clientRows[1]}
-            reverse={true}
+            reverse
           />
-
         </div>
 
         {/* Industries strip */}
         <div className="aoc-industry-strip aoc-reveal aoc-delay-two">
-
           <div className="aoc-industry-heading">
-            <span className="aoc-industry-icon">
+            <span
+              className="aoc-industry-icon"
+              aria-hidden="true"
+            >
               ✦
             </span>
 
@@ -249,7 +265,10 @@ const OurClients = () => {
                   "--industry-index": index,
                 }}
               >
-                <span className="aoc-industry-symbol">
+                <span
+                  className="aoc-industry-symbol"
+                  aria-hidden="true"
+                >
                   {industry.icon}
                 </span>
 
@@ -257,11 +276,13 @@ const OurClients = () => {
               </div>
             ))}
           </div>
-
         </div>
 
         {/* Decorative bottom line */}
-        <div className="aoc-bottom-line aoc-reveal aoc-delay-three">
+        <div
+          className="aoc-bottom-line aoc-reveal aoc-delay-three"
+          aria-hidden="true"
+        >
           <span />
           <span className="aoc-bottom-diamond">◆</span>
           <span />

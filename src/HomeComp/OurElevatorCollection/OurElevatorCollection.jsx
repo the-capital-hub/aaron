@@ -19,7 +19,7 @@ const products = [
     features: [
       "Gold Embossed Mandala Ceiling",
       "Etched Gold Mirror Cabins",
-      "Zero Shaft MNChine Room",
+      "Zero Shaft Machine Room",
     ],
   },
   {
@@ -219,31 +219,24 @@ function Check() {
 
 function ProductCard({ product, index }) {
   const message = `Hello MNC ELEVATOR, I would like to get a price quote for the ${product.name} model.`;
-
-  const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(
-    message
-  )}`;
+  const whatsappUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
 
   return (
-    <article
-      className="aec-card"
-      style={{ "--card-index": index }}
-    >
+    <article className="aec-card" style={{ "--card-index": index }}>
       <div className="aec-card-image">
         <img
           src={product.image}
           alt={`${product.name} by MNC ELEVATOR`}
           loading="lazy"
+          decoding="async"
           onError={(event) => {
-            event.currentTarget.style.opacity = "0";
+            event.currentTarget.style.display = "none";
           }}
         />
 
         <div className="aec-image-shade" />
 
-        <span className="aec-category">
-          {product.category}
-        </span>
+        <span className="aec-category">{product.category}</span>
 
         <span className="aec-model-number">
           MODEL {String(product.id).padStart(2, "0")}
@@ -281,16 +274,14 @@ function ProductCard({ product, index }) {
         </div>
 
         <div className="aec-features">
-          <span className="aec-feature-title">
-            KEY FEATURES
-          </span>
+          <span className="aec-feature-title">KEY FEATURES</span>
 
           {product.features.map((feature) => (
             <div className="aec-feature" key={feature}>
               <span className="aec-check">
                 <Check />
               </span>
-              {feature}
+              <span>{feature}</span>
             </div>
           ))}
         </div>
@@ -302,10 +293,11 @@ function ProductCard({ product, index }) {
           </div>
 
           <a
-            href={whatsapp}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="aec-quote-button"
+            aria-label={`Request a quote for ${product.name} on WhatsApp`}
           >
             <span>Get Quote</span>
             <Arrow />
@@ -330,11 +322,18 @@ export default function OurElevatorCollection() {
           (product) => product.category === activeFilter
         );
 
-  // Scroll reveal
   useEffect(() => {
-    const element = sectionRef.current;
+    const section = sectionRef.current;
 
-    if (!element) return;
+    if (!section) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      setRevealed(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -346,12 +345,11 @@ export default function OurElevatorCollection() {
       { threshold: 0.12 }
     );
 
-    observer.observe(element);
+    observer.observe(section);
 
     return () => observer.disconnect();
   }, []);
 
-  // Reset product slider when filter changes
   useEffect(() => {
     if (!trackRef.current) return;
 
@@ -362,17 +360,24 @@ export default function OurElevatorCollection() {
   }, [activeFilter]);
 
   const scrollProducts = (direction) => {
-    if (!trackRef.current) return;
+    const track = trackRef.current;
 
-    const card = trackRef.current.querySelector(".aec-card");
+    if (!track) return;
+
+    const card = track.querySelector(".aec-card");
 
     if (!card) return;
 
-    const distance = card.getBoundingClientRect().width + 22;
+    const gap =
+      Number.parseFloat(getComputedStyle(track).columnGap) || 20;
 
-    trackRef.current.scrollBy({
-      left: direction * distance,
-      behavior: "smooth",
+    track.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -381,20 +386,21 @@ export default function OurElevatorCollection() {
       ref={sectionRef}
       id="our-elevator-collection"
       className={`aec-section ${revealed ? "aec-revealed" : ""}`}
+      aria-labelledby="aec-title"
     >
       <div className="aec-container">
-
-        {/* Heading */}
         <div className="aec-heading">
           <div className="aec-eyebrow">
-            <span className="aec-eyebrow-orb" />
+            <span className="aec-eyebrow-orb" aria-hidden="true" />
             <span>THE MNC ELEVATOR COLLECTION</span>
-            <span className="aec-eyebrow-year">ENGINEERED TO ELEVATE</span>
+            <span className="aec-eyebrow-year">
+              ENGINEERED TO ELEVATE
+            </span>
           </div>
 
           <div className="aec-heading-row">
             <div className="aec-heading-copy">
-              <h2>
+              <h2 id="aec-title">
                 Elevate Your World.
                 <span> Explore Our Elevators.</span>
               </h2>
@@ -406,10 +412,13 @@ export default function OurElevatorCollection() {
               </p>
             </div>
 
-            <div className="aec-navigation">
+            <div
+              className="aec-navigation"
+              aria-label="Product carousel controls"
+            >
               <button
                 type="button"
-                aria-label="Previous products"
+                aria-label="Scroll to previous products"
                 onClick={() => scrollProducts(-1)}
               >
                 <Arrow left />
@@ -417,7 +426,7 @@ export default function OurElevatorCollection() {
 
               <button
                 type="button"
-                aria-label="Next products"
+                aria-label="Scroll to next products"
                 onClick={() => scrollProducts(1)}
               >
                 <Arrow />
@@ -430,9 +439,12 @@ export default function OurElevatorCollection() {
           </div>
         </div>
 
-        {/* Filters */}
         <div className="aec-filter-row">
-          <div className="aec-filters">
+          <div
+            className="aec-filters"
+            role="group"
+            aria-label="Filter elevators by category"
+          >
             {filters.map((filter) => (
               <button
                 key={filter}
@@ -446,23 +458,24 @@ export default function OurElevatorCollection() {
                 {filter}
 
                 {filter === "All Elevators" && (
-                  <span>{products.length}</span>
+                  <span aria-label={`${products.length} models`}>
+                    {products.length}
+                  </span>
                 )}
               </button>
             ))}
           </div>
 
-          <span className="aec-result-count">
+          <span className="aec-result-count" aria-live="polite">
             SHOWING {filteredProducts.length} MODELS
           </span>
         </div>
 
-        {/* Product cards */}
         <div className="aec-track-outer">
           <div
             className="aec-track"
             ref={trackRef}
-            key={activeFilter}
+            aria-label="Elevator models"
           >
             {filteredProducts.map((product, index) => (
               <ProductCard
@@ -474,10 +487,11 @@ export default function OurElevatorCollection() {
           </div>
         </div>
 
-        {/* Bottom signature strip */}
         <div className="aec-signature">
           <div className="aec-signature-heading">
-            <span className="aec-signature-icon">✧</span>
+            <span className="aec-signature-icon" aria-hidden="true">
+              ✧
+            </span>
 
             <div>
               <strong>Designed Around You</strong>
@@ -485,7 +499,10 @@ export default function OurElevatorCollection() {
             </div>
           </div>
 
-          <div className="aec-signature-points">
+          <div
+            className="aec-signature-points"
+            aria-label="Our focus"
+          >
             <span>Modern Design</span>
             <i />
             <span>Precision Engineering</span>
@@ -498,7 +515,6 @@ export default function OurElevatorCollection() {
             <Arrow />
           </a>
         </div>
-
       </div>
     </section>
   );

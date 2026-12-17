@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 
 import {
   ArrowRight,
@@ -15,7 +15,6 @@ import {
   Building2,
   Layers,
   Wrench,
-  ShieldCheck,
 } from "lucide-react";
 
 import "./FAQ.css";
@@ -28,7 +27,6 @@ const categories = [
   { name: "Commercial & Hospital", icon: Building2 },
   { name: "Technology & Types", icon: Layers },
   { name: "Installation & Service", icon: Wrench },
-  { name: "Compliance & Safety", icon: ShieldCheck },
 ];
 
 const faqData = [
@@ -82,23 +80,123 @@ const faqData = [
   },
 ];
 
+const ClientFAQItem = ({
+  faq,
+  index,
+  isOpen,
+  onToggle,
+  feedback,
+  onFeedback,
+  panelId,
+}) => {
+  return (
+    <article
+      className={`aaron-faq-item faq-card-reveal ${
+        isOpen ? "open" : ""
+      }`}
+    >
+      <button
+        type="button"
+        className="aaron-faq-question"
+        id={`${panelId}-trigger`}
+        aria-expanded={isOpen}
+        aria-controls={`${panelId}-panel`}
+        onClick={onToggle}
+      >
+        <span className="aaron-faq-number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        <span className="aaron-faq-question-text">
+          {faq.question}
+        </span>
+
+        <span className="aaron-faq-toggle" aria-hidden="true">
+          {isOpen ? <Minus size={19} /> : <Plus size={19} />}
+        </span>
+      </button>
+
+      <div
+        id={`${panelId}-panel`}
+        className={`aaron-faq-answer ${isOpen ? "show" : ""}`}
+        role="region"
+        aria-labelledby={`${panelId}-trigger`}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <div className="aaron-faq-answer-inner">
+          <p>{faq.answer}</p>
+
+          {isOpen && (
+            <div className="aaron-faq-feedback">
+              <strong>Was this answer helpful?</strong>
+
+              <div className="aaron-faq-feedback-actions">
+                <button
+                  type="button"
+                  className={feedback === "yes" ? "selected" : ""}
+                  aria-pressed={feedback === "yes"}
+                  onClick={() => onFeedback("yes")}
+                >
+                  <ThumbsUp size={16} />
+                  Yes
+                </button>
+
+                <button
+                  type="button"
+                  className={feedback === "no" ? "selected" : ""}
+                  aria-pressed={feedback === "no"}
+                  onClick={() => onFeedback("no")}
+                >
+                  <ThumbsDown size={16} />
+                  No
+                </button>
+              </div>
+
+              {feedback && (
+                <span className="aaron-faq-thanks" role="status">
+                  Thanks for sharing your selection.
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const FAQ = () => {
   const sectionRef = useRef(null);
+  const idPrefix = useId();
 
+  const [isVisible, setIsVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All Questions");
   const [activeQuestion, setActiveQuestion] = useState(0);
   const [feedback, setFeedback] = useState({});
 
-  // Scroll reveal animation
+  // Scroll reveal with browser fallback
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          section.classList.add("is-visible");
+          setIsVisible(true);
           observer.unobserve(section);
         }
       },
@@ -112,7 +210,7 @@ const FAQ = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Category filtering
+  // Filter questions
   const filteredFAQs =
     activeCategory === "All Questions"
       ? faqData
@@ -120,6 +218,7 @@ const FAQ = () => {
           (faq) => faq.category === activeCategory
         );
 
+  // Category selection
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
     setActiveQuestion(0);
@@ -132,7 +231,7 @@ const FAQ = () => {
     );
   };
 
-  // Helpful feedback
+  // Local feedback selection
   const handleFeedback = (question, value) => {
     setFeedback((previous) => ({
       ...previous,
@@ -142,21 +241,30 @@ const FAQ = () => {
 
   return (
     <section
-      className="aaron-faq-section"
+      className={`aaron-faq-section ${
+        isVisible ? "is-visible" : ""
+      }`}
       id="faq"
       ref={sectionRef}
+      aria-labelledby="faq-main-title"
     >
       {/* Decorative background */}
-      <div className="aaron-faq-decoration aaron-faq-decoration-one" />
-      <div className="aaron-faq-decoration aaron-faq-decoration-two" />
+      <div
+        className="aaron-faq-decoration aaron-faq-decoration-one"
+        aria-hidden="true"
+      />
+
+      <div
+        className="aaron-faq-decoration aaron-faq-decoration-two"
+        aria-hidden="true"
+      />
 
       <div className="aaron-faq-container">
-
         {/* Heading */}
         <div className="aaron-faq-heading faq-reveal">
           <Eyebrow>HAVE QUESTIONS?</Eyebrow>
 
-          <h2>
+          <h2 id="faq-main-title">
             Frequently Asked Questions <span>(FAQ)</span>
           </h2>
 
@@ -167,23 +275,27 @@ const FAQ = () => {
         </div>
 
         {/* Categories */}
-        <div className="aaron-faq-categories faq-reveal">
+        <div
+          className="aaron-faq-categories faq-reveal"
+          aria-label="Filter frequently asked questions"
+        >
           {categories.map((category) => {
             const Icon = category.icon;
+            const isActive = activeCategory === category.name;
 
             return (
               <button
                 key={category.name}
                 type="button"
                 className={`aaron-faq-category ${
-                  activeCategory === category.name ? "active" : ""
+                  isActive ? "active" : ""
                 }`}
                 onClick={() =>
                   handleCategoryChange(category.name)
                 }
-                aria-pressed={activeCategory === category.name}
+                aria-pressed={isActive}
               >
-                <Icon size={18} strokeWidth={2} />
+                <Icon size={18} strokeWidth={2} aria-hidden="true" />
                 <span>{category.name}</span>
               </button>
             );
@@ -192,133 +304,36 @@ const FAQ = () => {
 
         {/* Main content */}
         <div className="aaron-faq-layout faq-reveal">
-
           {/* FAQ list */}
           <div className="aaron-faq-list">
-            {filteredFAQs.length > 0 ? (
-              filteredFAQs.map((faq, index) => {
-                const isOpen = activeQuestion === index;
+            {filteredFAQs.map((faq, index) => {
+              const isOpen = activeQuestion === index;
+              const panelId = `${idPrefix}-faq-${index}`;
 
-                return (
-                  <article
-                    className={`aaron-faq-item faq-card-reveal ${
-                      isOpen ? "open" : ""
-                    }`}
-                    key={faq.question}
-                  >
-                    <button
-                      type="button"
-                      className="aaron-faq-question"
-                      aria-expanded={isOpen}
-                      onClick={() => handleAccordion(index)}
-                    >
-                      <span className="aaron-faq-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <span className="aaron-faq-question-text">
-                        {faq.question}
-                      </span>
-
-                      <span className="aaron-faq-toggle">
-                        {isOpen ? (
-                          <Minus size={19} />
-                        ) : (
-                          <Plus size={19} />
-                        )}
-                      </span>
-                    </button>
-
-                    <div
-                      className={`aaron-faq-answer ${
-                        isOpen ? "show" : ""
-                      }`}
-                      aria-hidden={!isOpen}
-                    >
-                      <div className="aaron-faq-answer-inner">
-                        <p>{faq.answer}</p>
-
-                        {isOpen && (
-                          <div className="aaron-faq-feedback">
-                            <strong>
-                              Was this answer helpful?
-                            </strong>
-
-                            <div className="aaron-faq-feedback-actions">
-                              <button
-                                type="button"
-                                className={
-                                  feedback[faq.question] === "yes"
-                                    ? "selected"
-                                    : ""
-                                }
-                                aria-pressed={
-                                  feedback[faq.question] === "yes"
-                                }
-                                onClick={() =>
-                                  handleFeedback(faq.question, "yes")
-                                }
-                              >
-                                <ThumbsUp size={16} />
-                                Yes
-                              </button>
-
-                              <button
-                                type="button"
-                                className={
-                                  feedback[faq.question] === "no"
-                                    ? "selected"
-                                    : ""
-                                }
-                                aria-pressed={
-                                  feedback[faq.question] === "no"
-                                }
-                                onClick={() =>
-                                  handleFeedback(faq.question, "no")
-                                }
-                              >
-                                <ThumbsDown size={16} />
-                                No
-                              </button>
-                            </div>
-
-                            {feedback[faq.question] && (
-                              <span className="aaron-faq-thanks">
-                                Thank you for your feedback.
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })
-            ) : (
-              <div className="aaron-faq-empty">
-                <ShieldCheck size={32} />
-                <h3>More answers coming soon</h3>
-
-                <p>
-                  Please contact our team for assistance with
-                  compliance and safety related questions.
-                </p>
-
-                <a href="#contact">
-                  Contact Our Team <ArrowRight size={16} />
-                </a>
-              </div>
-            )}
+              return (
+                <ClientFAQItem
+                  key={faq.question}
+                  faq={faq}
+                  index={index}
+                  isOpen={isOpen}
+                  onToggle={() => handleAccordion(index)}
+                  feedback={feedback[faq.question]}
+                  onFeedback={(value) =>
+                    handleFeedback(faq.question, value)
+                  }
+                  panelId={panelId}
+                />
+              );
+            })}
           </div>
 
           {/* Right sidebar */}
           <aside className="aaron-faq-sidebar">
-
             {/* Engineer support card */}
             <div className="aaron-faq-support-card">
               <div className="aaron-faq-support-content">
                 <div className="aaron-faq-support-icon">
-                  <Headset size={29} />
+                  <Headset size={29} aria-hidden="true" />
                 </div>
 
                 <h3>Still have a technical query?</h3>
@@ -333,16 +348,22 @@ const FAQ = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="aaron-faq-whatsapp"
+                  aria-label="Chat with MNC ELEVATOR on WhatsApp"
                 >
                   <span>Chat on WhatsApp</span>
-                  <ArrowRight size={19} />
+                  <ArrowRight size={19} aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="aaron-faq-support-visual">
+              <div
+                className="aaron-faq-support-visual"
+                aria-hidden="true"
+              >
                 <img
                   src="/assets/images/faq/engineer-support.webp"
-                  alt="Elevator technical support"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
@@ -353,7 +374,7 @@ const FAQ = () => {
             {/* Custom solution card */}
             <div className="aaron-faq-custom-card">
               <div className="aaron-faq-custom-icon">
-                <BadgeCheck size={36} />
+                <BadgeCheck size={36} aria-hidden="true" />
               </div>
 
               <div className="aaron-faq-custom-content">
@@ -369,11 +390,10 @@ const FAQ = () => {
                   className="aaron-faq-contact-link"
                 >
                   Contact Our Team
-                  <ArrowRight size={18} />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </a>
               </div>
             </div>
-
           </aside>
         </div>
       </div>

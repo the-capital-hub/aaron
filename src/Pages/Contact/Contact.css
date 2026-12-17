@@ -1,0 +1,1414 @@
+
+/* ==========================================
+   MNC ELEVATOR | CONTACT PAGE
+   Premium Industrial Design
+========================================== */
+
+.mnc-contact-page {
+  --mc-orange: #ff9417;
+  --mc-orange-dark: #e77e00;
+  --mc-black: #111111;
+  --mc-white: #ffffff;
+  --mc-text: #252525;
+  --mc-muted: #707070;
+  --mc-border: #e8e8e8;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--mc-text);
+  background: var(--mc-white);
+  font-family: "Manrope", sans-serif;
+}
+
+.mnc-contact-page *,
+.mnc-contact-page *::before,
+.mnc-contact-page *::after {
+  box-sizing: border-box;
+}
+
+.mnc-contact-page a {
+  text-decoration: none;
+}
+
+.mnc-contact-page h1,
+.mnc-contact-page h2,
+.mnc-contact-page h3,
+.mnc-contact-page h4,
+.mnc-contact-page p {
+  margin-top: 0;
+}
+
+.mnc-contact-page h1,
+.mnc-contact-page h2,
+.mnc-contact-page h3,
+.mnc-contact-page h4 {
+  font-family: "Manrope", sans-serif;
+  color: var(--mc-black);
+  font-weight: 800;
+}
+
+.mnc-contact-page p {
+  color: var(--mc-muted);
+  line-height: 1.7;
+}
+
+.mnc-contact-container {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   REVEAL ANIMATION
+========================================== */
+
+.mnc-contact-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.mnc-contact-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.mnc-contact-hero {
+  min-height: 410px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mc-black);
+}
+
+.mnc-contact-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url("/assets/images/emi-installation/emi-cta.webp")
+    center 48% / cover no-repeat;
+  animation: mcHeroZoom 16s ease-in-out infinite alternate;
+}
+
+.mnc-contact-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.98) 0%,
+      rgba(8, 8, 8, 0.92) 36%,
+      rgba(8, 8, 8, 0.58) 65%,
+      rgba(8, 8, 8, 0.22) 100%
+    );
+}
+
+.mnc-contact-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 8%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    transparent,
+    var(--mc-orange),
+    transparent
+  );
+  opacity: 0.45;
+  transform: skewX(-16deg);
+}
+
+.mnc-contact-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.mnc-contact-hero-copy {
+  max-width: 650px;
+  animation: mcFadeUp 0.9s ease both;
+}
+
+.mnc-contact-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(46px, 6vw, 70px);
+  line-height: 1.04;
+  letter-spacing: -2.5px;
+  margin: 15px 0 12px;
+}
+
+.mnc-contact-hero-copy h1 span {
+  color: var(--mc-orange);
+}
+
+.mnc-contact-hero-copy h2 {
+  color: #ffffff;
+  font-size: clamp(18px, 2vw, 25px);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.mnc-contact-hero-copy > p {
+  max-width: 500px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.mnc-contact-hero-points {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-bottom: 24px;
+}
+
+.mnc-contact-hero-points div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mnc-contact-hero-points svg {
+  color: var(--mc-orange);
+}
+
+.mnc-contact-hero-points i {
+  width: 1px;
+  height: 21px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.mnc-contact-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mnc-contact-btn,
+.mnc-contact-outline-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 19px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-contact-btn {
+  color: #111111;
+  border: 1px solid var(--mc-orange);
+  background: var(--mc-orange);
+  box-shadow: 0 7px 22px rgba(255, 148, 23, 0.2);
+}
+
+.mnc-contact-btn:hover {
+  color: #111111;
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.mnc-contact-outline-btn {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mnc-contact-outline-btn:hover {
+  color: #111111;
+  background: #ffffff;
+  transform: translateY(-4px);
+}
+
+.mnc-contact-hero-side-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+}
+
+.mnc-contact-hero-side-line {
+  width: 1px;
+  height: 50px;
+  background: var(--mc-orange);
+}
+
+/* ==========================================
+   EYEBROW
+========================================== */
+
+.mnc-contact-page .mnc-eyebrow {
+  color: var(--mc-black);
+}
+
+/* ==========================================
+   MAIN SECTION
+========================================== */
+
+.mnc-contact-main-section {
+  padding: 30px 0;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 148, 23, 0.055),
+      transparent 33%
+    ),
+    #ffffff;
+}
+
+.mnc-contact-main-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  align-items: start;
+  gap: 34px;
+}
+
+.mnc-contact-details {
+  padding-top: 8px;
+  scroll-margin-top: 100px;
+}
+
+.mnc-contact-details h2,
+.mnc-contact-form-card h2,
+.mnc-contact-location-copy h2,
+.mnc-contact-faq-heading h2 {
+  font-size: clamp(27px, 3vw, 35px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+
+.mnc-contact-details h2 span,
+.mnc-contact-form-card h2 span,
+.mnc-contact-location-copy h2 span,
+.mnc-contact-faq-heading h2 span {
+  color: var(--mc-orange-dark);
+}
+
+.mnc-contact-section-description {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.mnc-contact-info-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mnc-contact-info-card {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #ededed;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.035);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: mcFadeUp 0.6s ease both;
+  animation-delay: calc(var(--card-index, 0) * 100ms);
+}
+
+.mnc-contact-info-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(255, 148, 23, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+.mnc-contact-info-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  color: #e77e00;
+  border-radius: 11px;
+  background: #fff0df;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-contact-info-card:hover .mnc-contact-info-icon {
+  color: #111111;
+  background: var(--mc-orange);
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.mnc-contact-info-text {
+  min-width: 0;
+}
+
+.mnc-contact-info-text h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.mnc-contact-info-text p {
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+
+.mnc-contact-info-text small {
+  color: #777777;
+  font-size: 12px;
+}
+
+.mnc-contact-info-arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--mc-orange);
+  transition: transform 0.3s ease;
+}
+
+.mnc-contact-info-card:hover .mnc-contact-info-arrow {
+  transform: translate(3px, -3px);
+}
+
+.mnc-contact-working-hours {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #ffe6cb;
+  border-radius: 9px;
+  background: #fff8f0;
+  transition: transform 0.3s ease;
+}
+
+.mnc-contact-working-hours:hover {
+  transform: translateY(-3px);
+}
+
+.mnc-contact-working-hours > svg:first-child {
+  flex-shrink: 0;
+  color: var(--mc-orange-dark);
+}
+
+.mnc-contact-working-hours h4 {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.mnc-contact-working-hours p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.mnc-contact-working-hours > svg:last-child {
+  margin-left: auto;
+  color: var(--mc-orange);
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.mnc-contact-form-card {
+  padding: 25px;
+  border: 1px solid #ffe0c1;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fffaf5, #ffffff 65%);
+  box-shadow: 0 10px 35px rgba(255, 148, 23, 0.08);
+  scroll-margin-top: 100px;
+  transition: box-shadow 0.35s ease;
+}
+
+.mnc-contact-form-card:hover {
+  box-shadow: 0 15px 40px rgba(255, 148, 23, 0.12);
+}
+
+.mnc-contact-form-heading {
+  margin-bottom: 20px;
+}
+
+.mnc-contact-form-card h2 {
+  margin-top: 10px;
+}
+
+.mnc-contact-form-card .mnc-contact-section-description {
+  margin-bottom: 0;
+}
+
+.mnc-contact-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 17px;
+}
+
+.mnc-contact-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mnc-contact-field label {
+  color: #222222;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-contact-field label span {
+  color: #e35e24;
+}
+
+.mnc-contact-input-wrap {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #ffffff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.mnc-contact-input-wrap:focus-within {
+  border-color: var(--mc-orange);
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.12);
+  transform: translateY(-2px);
+}
+
+.mnc-contact-input-wrap > svg {
+  flex-shrink: 0;
+  color: #888888;
+  transition: color 0.25s ease;
+}
+
+.mnc-contact-input-wrap:focus-within > svg {
+  color: var(--mc-orange-dark);
+}
+
+.mnc-contact-input-wrap input,
+.mnc-contact-input-wrap select {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #222222;
+  background: transparent;
+  font-size: 12px;
+}
+
+.mnc-contact-input-wrap input::placeholder,
+.mnc-contact-field textarea::placeholder {
+  color: #929292;
+}
+
+.mnc-contact-input-wrap select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.mnc-contact-input-wrap select + svg {
+  flex-shrink: 0;
+  color: #555555;
+  pointer-events: none;
+}
+
+.mnc-contact-message-field {
+  margin-top: 16px;
+}
+
+.mnc-contact-field textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  outline: none;
+  color: #222222;
+  background: #ffffff;
+  font-size: 12px;
+  line-height: 1.6;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mnc-contact-field textarea:focus {
+  border-color: var(--mc-orange);
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.12);
+}
+
+.mnc-contact-submit {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--mc-orange);
+  border-radius: 7px;
+  color: #111111;
+  background: var(--mc-orange);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-contact-submit:hover {
+  color: #ffffff;
+  background: #111111;
+  border-color: #111111;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mnc-contact-submit:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.mnc-contact-form-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 11px;
+  border: 1px solid #f3d1a9;
+  border-radius: 7px;
+  color: #75410b;
+  background: #fff4e7;
+}
+
+.mnc-contact-form-status svg {
+  flex-shrink: 0;
+  color: #b66a0c;
+}
+
+.mnc-contact-form-status p {
+  margin: 0;
+  color: #75410b;
+  font-size: 12px;
+}
+
+.mnc-contact-form-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ==========================================
+   LOCATION
+========================================== */
+
+.mnc-contact-location-section {
+  padding: 30px 0;
+  background: #fafafa;
+}
+
+.mnc-contact-location-grid {
+  display: grid;
+  grid-template-columns: 0.68fr 1.32fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.mnc-contact-location-copy h2 {
+  margin-top: 10px;
+}
+
+.mnc-contact-location-copy > p {
+  max-width: 340px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.mnc-contact-map-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid var(--mc-orange);
+  border-radius: 7px;
+  color: #d97800;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-contact-map-btn:hover {
+  color: #111111;
+  background: var(--mc-orange);
+  transform: translateY(-3px);
+}
+
+.mnc-contact-map-frame {
+  height: 275px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #eeeeee;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.mnc-contact-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  transition: transform 0.5s ease;
+}
+
+.mnc-contact-map-frame:hover iframe {
+  transform: scale(1.025);
+}
+
+.mnc-contact-map-label {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #eeeeee;
+  border-radius: 7px;
+  color: #171717;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.mnc-contact-map-label svg {
+  color: var(--mc-orange);
+}
+
+/* ==========================================
+   QUICK CONTACT
+========================================== */
+
+.mnc-contact-quick-section {
+  padding: 19px 0;
+  background: #ffffff;
+}
+
+.mnc-contact-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mnc-contact-quick-card {
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.mnc-contact-whatsapp-card {
+  border-color: #d8f2de;
+  background: #effbf2;
+}
+
+.mnc-contact-call-card {
+  border-color: #ffe4cc;
+  background: #fff5eb;
+}
+
+.mnc-contact-quick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.07);
+}
+
+.mnc-contact-quick-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  border-radius: 50%;
+  background: #19ad55;
+  transition: transform 0.3s ease;
+}
+
+.mnc-contact-quick-card:hover .mnc-contact-quick-icon {
+  transform: rotate(-9deg) scale(1.08);
+}
+
+.mnc-contact-call-card .mnc-contact-quick-icon {
+  background: var(--mc-orange);
+}
+
+.mnc-contact-quick-copy {
+  min-width: 0;
+}
+
+.mnc-contact-quick-copy h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.mnc-contact-quick-copy p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.mnc-contact-quick-card > a {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #20a955;
+  border-radius: 7px;
+  color: #14843e;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-contact-call-card > a {
+  color: #222222;
+  border-color: var(--mc-orange);
+}
+
+.mnc-contact-quick-card > a:hover {
+  color: #ffffff;
+  background: #19a650;
+  transform: translateX(3px);
+}
+
+.mnc-contact-call-card > a:hover {
+  color: #111111;
+  background: var(--mc-orange);
+}
+
+/* ==========================================
+   FAQ
+========================================== */
+
+.mnc-contact-faq-section {
+  padding: 32px 0;
+  background: #ffffff;
+}
+
+.mnc-contact-faq-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.mnc-contact-faq-heading h2 {
+  max-width: 400px;
+}
+
+.mnc-contact-faq-heading > p {
+  max-width: 340px;
+  font-size: 13px;
+}
+
+.mnc-contact-faq-image {
+  min-height: 170px;
+  max-width: 370px;
+  margin-top: 20px;
+  border-radius: 10px;
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.12), transparent),
+    url("/assets/images/emi-installation/emi-hero.webp")
+    center / cover no-repeat;
+  transition: background-size 0.5s ease, transform 0.4s ease;
+}
+
+.mnc-contact-faq-image:hover {
+  transform: translateY(-4px);
+}
+
+.mnc-contact-faq-list {
+  display: grid;
+  gap: 9px;
+}
+
+.mnc-contact-faq-item {
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #ffffff;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mnc-contact-faq-item.active {
+  border-color: rgba(255, 148, 23, 0.7);
+  background: #fffaf5;
+  box-shadow: 0 5px 18px rgba(255, 148, 23, 0.07);
+}
+
+.mnc-contact-faq-item > button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 0;
+  color: #1a1a1a;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mnc-contact-faq-item > button > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mnc-contact-faq-item > button > span svg {
+  flex-shrink: 0;
+  color: var(--mc-orange-dark);
+}
+
+.mnc-contact-faq-chevron {
+  flex-shrink: 0;
+  color: var(--mc-orange-dark);
+  transition: transform 0.3s ease;
+}
+
+.mnc-contact-faq-item.active .mnc-contact-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.mnc-contact-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.mnc-contact-faq-item.active .mnc-contact-faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.mnc-contact-faq-answer p {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 15px 0 40px;
+  margin: 0;
+  color: #626262;
+  font-size: 12px;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    padding 0.35s ease;
+}
+
+.mnc-contact-faq-item.active .mnc-contact-faq-answer p {
+  padding-bottom: 14px;
+  opacity: 1;
+}
+
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.mnc-contact-final-section {
+  min-height: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto 20px;
+  border-radius: 15px;
+  background: var(--mc-black);
+}
+
+.mnc-contact-final-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    url("/assets/images/emi-installation/emi-cta.webp")
+    center 48% / cover no-repeat;
+  transition: transform 0.8s ease;
+}
+
+.mnc-contact-final-section:hover .mnc-contact-final-image {
+  transform: scale(1.035);
+}
+
+.mnc-contact-final-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 8, 0.98) 0%,
+    rgba(8, 8, 8, 0.94) 42%,
+    rgba(8, 8, 8, 0.65) 75%,
+    rgba(8, 8, 8, 0.45) 100%
+  );
+}
+
+.mnc-contact-final-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.mnc-contact-final-content > div:first-child {
+  max-width: 610px;
+}
+
+.mnc-contact-final-content h2 {
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 37px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.mnc-contact-final-content h2 span {
+  color: var(--mc-orange);
+}
+
+.mnc-contact-final-content p {
+  max-width: 500px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.mnc-contact-final-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mnc-contact-final-call {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid #ffffff;
+  border-radius: 7px;
+  color: #ffffff;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-contact-final-call:hover {
+  color: #111111;
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   GLOBAL ANIMATION
+========================================== */
+
+@keyframes mcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mcHeroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .mnc-contact-container {
+    width: calc(100% - 48px);
+  }
+
+  .mnc-contact-main-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 22px;
+  }
+
+  .mnc-contact-form-card {
+    padding: 20px;
+  }
+
+  .mnc-contact-location-grid {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 22px;
+  }
+
+  .mnc-contact-quick-card {
+    flex-wrap: wrap;
+  }
+
+  .mnc-contact-final-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mnc-contact-hero-side-note {
+    display: none;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .mnc-contact-container {
+    width: calc(100% - 36px);
+  }
+
+  .mnc-contact-hero {
+    min-height: 450px;
+  }
+
+  .mnc-contact-hero-image {
+    background-position: 58% center;
+  }
+
+  .mnc-contact-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.96),
+      rgba(8, 8, 8, 0.76)
+    );
+  }
+
+  .mnc-contact-hero-content {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .mnc-contact-hero-copy h1 {
+    font-size: clamp(40px, 10vw, 52px);
+    letter-spacing: -1.5px;
+  }
+
+  .mnc-contact-hero-copy h2 {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .mnc-contact-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-contact-hero-points {
+    gap: 12px;
+  }
+
+  .mnc-contact-hero-points div {
+    font-size: 12px;
+  }
+
+  .mnc-contact-hero-actions {
+    align-items: stretch;
+  }
+
+  .mnc-contact-btn,
+  .mnc-contact-outline-btn {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .mnc-contact-main-section,
+  .mnc-contact-location-section,
+  .mnc-contact-faq-section {
+    padding: 25px 0;
+  }
+
+  .mnc-contact-main-grid,
+  .mnc-contact-location-grid,
+  .mnc-contact-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .mnc-contact-details h2,
+  .mnc-contact-form-card h2,
+  .mnc-contact-location-copy h2,
+  .mnc-contact-faq-heading h2 {
+    font-size: 28px;
+  }
+
+  .mnc-contact-form-card {
+    padding: 17px;
+  }
+
+  .mnc-contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .mnc-contact-message-field {
+    margin-top: 13px;
+  }
+
+  .mnc-contact-location-grid {
+    gap: 18px;
+  }
+
+  .mnc-contact-location-copy > p {
+    max-width: 100%;
+  }
+
+  .mnc-contact-map-frame {
+    height: 235px;
+  }
+
+  .mnc-contact-quick-section {
+    padding: 12px 0;
+  }
+
+  .mnc-contact-quick-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .mnc-contact-quick-card {
+    min-height: 85px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mnc-contact-quick-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .mnc-contact-quick-copy h3 {
+    font-size: 13px;
+  }
+
+  .mnc-contact-quick-copy p {
+    font-size: 12px;
+  }
+
+  .mnc-contact-quick-card > a {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .mnc-contact-faq-image {
+    min-height: 150px;
+    max-width: 100%;
+  }
+
+  .mnc-contact-faq-item > button {
+    padding: 11px;
+    font-size: 12px;
+  }
+
+  .mnc-contact-faq-answer p {
+    padding-left: 36px;
+  }
+
+  .mnc-contact-faq-item.active .mnc-contact-faq-answer p {
+    padding-bottom: 12px;
+  }
+
+  .mnc-contact-final-section {
+    width: calc(100% - 24px);
+    min-height: auto;
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+
+  .mnc-contact-final-content {
+    width: calc(100% - 30px);
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .mnc-contact-final-content h2 {
+    font-size: 26px;
+  }
+
+  .mnc-contact-final-content p {
+    font-size: 12px;
+  }
+
+  .mnc-contact-final-actions {
+    width: 100%;
+  }
+
+  .mnc-contact-final-actions .mnc-contact-btn,
+  .mnc-contact-final-call {
+    flex: 1;
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .mnc-contact-container {
+    width: calc(100% - 28px);
+  }
+
+  .mnc-contact-hero-copy h1 {
+    font-size: 37px;
+  }
+
+  .mnc-contact-hero-actions {
+    flex-direction: column;
+  }
+
+  .mnc-contact-hero-actions a {
+    width: 100%;
+  }
+
+  .mnc-contact-info-card {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .mnc-contact-info-icon {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .mnc-contact-quick-card {
+    flex-wrap: wrap;
+  }
+
+  .mnc-contact-quick-card > a {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-contact-page *,
+  .mnc-contact-page *::before,
+  .mnc-contact-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mnc-contact-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -297,7 +297,7 @@ const Footer = () => {
         <div className="af-container af-bottom-inner">
 
           <p>
-            © {year} MNC ELEVATOR. All Rights Reserved.
+            © {year} The Capital Hub. All Rights Reserved.
           </p>
 
           <div className="af-legal">
