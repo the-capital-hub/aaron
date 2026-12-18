@@ -2127,3 +2127,35 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* MNC ELEVATOR NAVBAR ACCESSIBILITY */
+
+.aaron-header button:focus-visible,
+.aaron-header a:focus-visible {
+  outline: 2px solid #FF9417;
+  outline-offset: 4px;
+}
+
+.mnc-search-error {
+  color: #c62828;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 15px;
+}
+
+.mega-menu[aria-hidden="true"],
+.nav-search-panel[aria-hidden="true"],
+.mobile-drawer[aria-hidden="true"],
+.mobile-submenu[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aaron-header *,
+  .aaron-header *::before,
+  .aaron-header *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

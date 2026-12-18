@@ -22,12 +22,13 @@ const Home = () => {
       <ElevatorShowcase />
 
       <BrandIntro />
-      <AboutUs />
 
       <OurElevatorCollection />
       <SpecializedElevators />
 
+      <AboutUs />
       <WhyChooseUs />
+
       <BeforeAfter />
 
       <OurServices />

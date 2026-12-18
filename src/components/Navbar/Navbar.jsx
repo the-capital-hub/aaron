@@ -1,6 +1,17 @@
 
-import React, { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 
 import {
   FaChevronDown,
@@ -101,6 +112,9 @@ const navigation = [
   { name: "Contact", path: "/contact", type: "link" },
 ];
 
+const focusableSelector =
+  'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -108,8 +122,27 @@ const Navbar = () => {
   const [mobileDropdown, setMobileDropdown] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+  const [searchError, setSearchError] = useState("");
+
+  const headerRef = useRef(null);
+  const drawerRef = useRef(null);
+  const mobileButtonRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  /* ==============================
+     CLOSE MENUS
+  ============================== */
+
+  const closeMenus = useCallback(() => {
+    setActiveDropdown(null);
+    setMobileOpen(false);
+    setMobileDropdown(null);
+    setSearchOpen(false);
+    setSearchError("");
+  }, []);
 
   /* ==============================
      SCROLL EFFECT
@@ -120,7 +153,10 @@ const Navbar = () => {
       setScrolled(window.scrollY > 35);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
     handleScroll();
 
     return () => {
@@ -129,29 +165,54 @@ const Navbar = () => {
   }, []);
 
   /* ==============================
-     ESCAPE KEY
+     ROUTE CHANGE
   ============================== */
 
   useEffect(() => {
+    closeMenus();
+    setSearchValue("");
+  }, [location.pathname, location.search, closeMenus]);
+
+  /* ==============================
+     ESCAPE KEY AND OUTSIDE CLICK
+  ============================== */
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setActiveDropdown(null);
+        setSearchOpen(false);
+      }
+    };
+
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         closeMenus();
       }
     };
 
+    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleEscape);
 
     return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [closeMenus]);
 
   /* ==============================
      BODY SCROLL LOCK
   ============================== */
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
 
     return () => {
       document.body.style.overflow = "";
@@ -159,14 +220,46 @@ const Navbar = () => {
   }, [mobileOpen]);
 
   /* ==============================
-     CLOSE MENUS
+     MOBILE DRAWER FOCUS
   ============================== */
 
-  const closeMenus = () => {
-    setActiveDropdown(null);
-    setMobileOpen(false);
-    setMobileDropdown(null);
-    setSearchOpen(false);
+  useEffect(() => {
+    if (mobileOpen) {
+      const firstFocusable =
+        drawerRef.current?.querySelector(focusableSelector);
+
+      firstFocusable?.focus();
+    } else {
+      mobileButtonRef.current?.focus();
+    }
+  }, [mobileOpen]);
+
+  /* ==============================
+     MOBILE DRAWER KEYBOARD
+  ============================== */
+
+  const handleDrawerKeyDown = (event) => {
+    if (event.key !== "Tab") return;
+
+    const focusableElements = drawerRef.current?.querySelectorAll(
+      focusableSelector
+    );
+
+    if (!focusableElements?.length) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === lastElement
+    ) {
+      event.preventDefault();
+      firstElement.focus();
+    }
   };
 
   /* ==============================
@@ -174,32 +267,49 @@ const Navbar = () => {
   ============================== */
 
   const toggleDesktopDropdown = (name) => {
-    setActiveDropdown((current) => (
+    setActiveDropdown((current) =>
       current === name ? null : name
-    ));
+    );
+
+    setSearchOpen(false);
   };
 
   const toggleMobileDropdown = (name) => {
-    setMobileDropdown((current) => (
+    setMobileDropdown((current) =>
       current === name ? null : name
-    ));
+    );
   };
 
   /* ==============================
      SEARCH
   ============================== */
 
+  const toggleSearch = () => {
+    setSearchOpen((previous) => !previous);
+    setActiveDropdown(null);
+    setSearchError("");
+  };
+
+  useEffect(() => {
+    if (searchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [searchOpen]);
+
   const handleSearch = (event) => {
     event.preventDefault();
 
     const query = searchValue.trim();
 
-    if (!query) return;
+    if (!query) {
+      setSearchError("Please enter a search keyword.");
+      searchInputRef.current?.focus();
+      return;
+    }
 
-    navigate(`/search?q=${encodeURIComponent(query)}`);
-
-    setSearchValue("");
     closeMenus();
+    navigate(`/search?q=${encodeURIComponent(query)}`);
+    setSearchValue("");
   };
 
   /* ==============================
@@ -208,10 +318,13 @@ const Navbar = () => {
 
   const renderProductsMenu = () => (
     <div
+      id="products-mega-menu"
       className={`mega-menu mnc-products-menu ${
         activeDropdown === "products" ? "mega-menu-open" : ""
       }`}
       onMouseEnter={() => setActiveDropdown("products")}
+      aria-hidden={activeDropdown !== "products"}
+      inert={activeDropdown !== "products"}
     >
       <div className="mnc-mega-container">
 
@@ -229,6 +342,7 @@ const Navbar = () => {
             to="/products"
             className="mnc-mega-view-all"
             onClick={closeMenus}
+            tabIndex={activeDropdown === "products" ? 0 : -1}
           >
             View All Products <FaArrowRight />
           </Link>
@@ -244,6 +358,7 @@ const Navbar = () => {
                 key={item.name}
                 className="mnc-product-menu-card"
                 onClick={closeMenus}
+                tabIndex={activeDropdown === "products" ? 0 : -1}
               >
                 <span className="mnc-menu-icon">
                   <Icon />
@@ -268,10 +383,13 @@ const Navbar = () => {
 
   const renderServicesMenu = () => (
     <div
+      id="services-mega-menu"
       className={`mega-menu mnc-services-menu ${
         activeDropdown === "services" ? "mega-menu-open" : ""
       }`}
       onMouseEnter={() => setActiveDropdown("services")}
+      aria-hidden={activeDropdown !== "services"}
+      inert={activeDropdown !== "services"}
     >
       <div className="mnc-mega-container">
 
@@ -289,6 +407,7 @@ const Navbar = () => {
             to="/services"
             className="mnc-mega-view-all"
             onClick={closeMenus}
+            tabIndex={activeDropdown === "services" ? 0 : -1}
           >
             View All Services <FaArrowRight />
           </Link>
@@ -304,6 +423,7 @@ const Navbar = () => {
                 key={item.name}
                 className="mnc-service-menu-card"
                 onClick={closeMenus}
+                tabIndex={activeDropdown === "services" ? 0 : -1}
               >
                 <span className="mnc-menu-icon">
                   <Icon />
@@ -328,10 +448,13 @@ const Navbar = () => {
 
   const renderResourcesMenu = () => (
     <div
+      id="resources-mega-menu"
       className={`mega-menu mnc-resources-menu ${
         activeDropdown === "resources" ? "mega-menu-open" : ""
       }`}
       onMouseEnter={() => setActiveDropdown("resources")}
+      aria-hidden={activeDropdown !== "resources"}
+      inert={activeDropdown !== "resources"}
     >
       <div className="mnc-resources-container">
 
@@ -360,6 +483,7 @@ const Navbar = () => {
                 key={item.name}
                 className="mnc-resource-card"
                 onClick={closeMenus}
+                tabIndex={activeDropdown === "resources" ? 0 : -1}
               >
                 <div className="mnc-resource-card-top">
                   <span className="mnc-resource-card-icon">
@@ -394,7 +518,9 @@ const Navbar = () => {
 
             <div>
               <h4>Need More Information?</h4>
-              <p>Connect with our team for assistance with your enquiry.</p>
+              <p>
+                Connect with our team for assistance with your enquiry.
+              </p>
             </div>
           </div>
 
@@ -402,6 +528,7 @@ const Navbar = () => {
             to="/contact"
             className="mnc-resources-contact"
             onClick={closeMenus}
+            tabIndex={activeDropdown === "resources" ? 0 : -1}
           >
             Contact Our Team <FaArrowRight />
           </Link>
@@ -474,15 +601,20 @@ const Navbar = () => {
     ));
   };
 
+  /* ==============================
+     RENDER
+  ============================== */
+
   return (
     <header
+      ref={headerRef}
       className={`aaron-header ${scrolled ? "is-scrolled" : ""}`}
       onMouseLeave={() => setActiveDropdown(null)}
     >
       <div className="aaron-nav-wrap">
 
         <div className="aaron-container">
-          <nav className="aaron-navbar">
+          <nav className="aaron-navbar" aria-label="Main navigation">
 
             {/* BRAND LOGO */}
 
@@ -509,6 +641,7 @@ const Navbar = () => {
                   key={item.name}
                   onMouseEnter={() => {
                     setActiveDropdown(item.dropdown || null);
+                    setSearchOpen(false);
                   }}
                 >
                   {item.type === "dropdown" ? (
@@ -517,8 +650,14 @@ const Navbar = () => {
                       className={`nav-link nav-dropdown-trigger ${
                         activeDropdown === item.dropdown ? "selected" : ""
                       }`}
-                      onClick={() => toggleDesktopDropdown(item.dropdown)}
+                      onClick={() =>
+                        toggleDesktopDropdown(item.dropdown)
+                      }
+                      onFocus={() =>
+                        setActiveDropdown(item.dropdown)
+                      }
                       aria-expanded={activeDropdown === item.dropdown}
+                      aria-controls={`${item.dropdown}-mega-menu`}
                     >
                       {item.name}
 
@@ -547,17 +686,16 @@ const Navbar = () => {
             {/* DESKTOP ACTIONS */}
 
             <div className="nav-actions">
+
               <button
                 type="button"
                 className="nav-search-btn"
-                onClick={() => {
-                  setSearchOpen((prev) => !prev);
-                  setActiveDropdown(null);
-                }}
+                onClick={toggleSearch}
                 aria-label="Search website"
                 aria-expanded={searchOpen}
+                aria-controls="navbar-search-panel"
               >
-                <FaSearch />
+                {searchOpen ? <FaTimes /> : <FaSearch />}
               </button>
 
               <Link
@@ -582,14 +720,20 @@ const Navbar = () => {
             {/* MOBILE MENU BUTTON */}
 
             <button
+              ref={mobileButtonRef}
               type="button"
               className="mobile-menu-btn"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              onClick={() => {
+                setMobileOpen((previous) => !previous);
+                setActiveDropdown(null);
+              }}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mnc-mobile-drawer"
             >
-              <FaBars />
+              {mobileOpen ? <FaTimes /> : <FaBars />}
             </button>
+
           </nav>
         </div>
 
@@ -601,39 +745,72 @@ const Navbar = () => {
 
         {/* SEARCH PANEL */}
 
-        <div className={`nav-search-panel ${searchOpen ? "show-search" : ""}`}>
+        <div
+          id="navbar-search-panel"
+          className={`nav-search-panel ${
+            searchOpen ? "show-search" : ""
+          }`}
+          aria-hidden={!searchOpen}
+          inert={!searchOpen}
+        >
           <form onSubmit={handleSearch}>
             <FaSearch />
 
             <input
+              ref={searchInputRef}
               type="search"
               placeholder="Search products and services..."
               value={searchValue}
-              onChange={(event) => setSearchValue(event.target.value)}
+              onChange={(event) => {
+                setSearchValue(event.target.value);
+                setSearchError("");
+              }}
               aria-label="Search products and services"
+              tabIndex={searchOpen ? 0 : -1}
             />
 
-            <button type="submit">Search</button>
+            <button type="submit" tabIndex={searchOpen ? 0 : -1}>
+              Search
+            </button>
           </form>
+
+          {searchError && (
+            <p className="mnc-search-error" role="alert">
+              {searchError}
+            </p>
+          )}
         </div>
+
       </div>
 
       {/* MOBILE OVERLAY */}
 
       <div
-        className={`mobile-overlay ${mobileOpen ? "overlay-open" : ""}`}
+        className={`mobile-overlay ${
+          mobileOpen ? "overlay-open" : ""
+        }`}
         onClick={closeMenus}
+        aria-hidden="true"
       />
 
       {/* MOBILE DRAWER */}
 
       <aside
-        className={`mobile-drawer ${mobileOpen ? "drawer-open" : ""}`}
+        ref={drawerRef}
+        id="mnc-mobile-drawer"
+        className={`mobile-drawer ${
+          mobileOpen ? "drawer-open" : ""
+        }`}
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+        onKeyDown={handleDrawerKeyDown}
       >
         <div className="mobile-drawer-header">
           <Link to="/" onClick={closeMenus}>
-            <img src="/images/logo1.png" alt="MNC ELEVATOR" />
+            <img
+              src="/images/logo1.png"
+              alt="MNC ELEVATOR"
+            />
           </Link>
 
           <button
@@ -656,22 +833,36 @@ const Navbar = () => {
                     <button
                       type="button"
                       className="mobile-nav-link"
-                      onClick={() => toggleMobileDropdown(item.dropdown)}
-                      aria-expanded={mobileDropdown === item.dropdown}
+                      onClick={() =>
+                        toggleMobileDropdown(item.dropdown)
+                      }
+                      aria-expanded={
+                        mobileDropdown === item.dropdown
+                      }
                     >
                       {item.name}
 
                       <FaChevronDown
                         className={
-                          mobileDropdown === item.dropdown ? "rotate" : ""
+                          mobileDropdown === item.dropdown
+                            ? "rotate"
+                            : ""
                         }
                       />
                     </button>
 
                     <div
                       className={`mobile-submenu ${
-                        mobileDropdown === item.dropdown ? "submenu-open" : ""
+                        mobileDropdown === item.dropdown
+                          ? "submenu-open"
+                          : ""
                       }`}
+                      aria-hidden={
+                        mobileDropdown !== item.dropdown
+                      }
+                      inert={
+                        mobileDropdown !== item.dropdown
+                      }
                     >
                       {renderMobileSubmenu(item.dropdown)}
                     </div>
@@ -712,6 +903,7 @@ const Navbar = () => {
             <FaArrowRight />
           </Link>
         </div>
+
       </aside>
     </header>
   );

@@ -1,0 +1,240 @@
+
+.mnc-search-page {
+  background: #f6f6f6;
+  min-height: 65vh;
+  padding: 70px 0;
+  font-family: "Manrope", sans-serif;
+}
+
+.mnc-search-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: auto;
+}
+
+.mnc-search-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.mnc-search-eyebrow {
+  color: #ff9417;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mnc-search-heading h1 {
+  color: #111;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.mnc-search-heading p,
+.mnc-search-empty p {
+  color: #686868;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.mnc-search-box {
+  max-width: 760px;
+  height: 62px;
+  margin: 0 auto 48px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.mnc-search-box svg {
+  color: #ff9417;
+  flex-shrink: 0;
+}
+
+.mnc-search-box input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #111;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.mnc-search-results-heading {
+  margin-bottom: 20px;
+}
+
+.mnc-search-results-heading h2 {
+  color: #111;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.mnc-search-results-heading span {
+  color: #686868;
+  font-size: 13px;
+}
+
+.mnc-search-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mnc-search-result-card {
+  min-height: 90px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.mnc-search-result-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff9417;
+}
+
+.mnc-search-result-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fff2e3;
+  color: #ff9417;
+  border-radius: 8px;
+}
+
+.mnc-search-result-content {
+  flex: 1;
+}
+
+.mnc-search-result-content span {
+  color: #ff9417;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mnc-search-result-content h3 {
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.mnc-search-result-arrow {
+  color: #686868;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.mnc-search-result-card:hover .mnc-search-result-arrow {
+  color: #ff9417;
+  transform: translateX(4px);
+}
+
+.mnc-search-empty {
+  padding: 55px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+}
+
+.mnc-search-empty > svg {
+  color: #ff9417;
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.mnc-search-empty h3 {
+  color: #111;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.mnc-search-help {
+  margin-top: 45px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #111;
+  border-radius: 8px;
+}
+
+.mnc-search-help h3 {
+  color: #fff;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.mnc-search-help p {
+  color: #c5c5c5;
+  font-size: 13px;
+}
+
+.mnc-search-help a {
+  min-height: 46px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ff9417;
+  color: #111;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mnc-search-help a:hover {
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .mnc-search-page {
+    padding: 45px 0;
+  }
+
+  .mnc-search-container {
+    width: calc(100% - 32px);
+  }
+
+  .mnc-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-search-help {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mnc-search-help a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-search-result-card,
+  .mnc-search-result-arrow {
+    transition: none;
+  }
+}

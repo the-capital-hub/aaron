@@ -1,6 +1,6 @@
 
 /* =====================================
-   MAC ELEVATOR EMERGENCY WIDGET
+   MNC ELEVATOR EMERGENCY WIDGET
 ===================================== */
 
 .mac-emergency-widget {
@@ -27,13 +27,14 @@
   font-size: 23px;
   cursor: pointer;
   box-shadow: 0 5px 22px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease,
+    transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mac-emergency-toggle:hover {
   background: #FF9417;
   color: #111111;
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .mac-emergency-toggle.active {
@@ -73,26 +74,41 @@
   right: 0;
   bottom: 75px;
   width: 360px;
+  max-width: calc(100vw - 32px);
   max-height: min(650px, calc(100dvh - 130px));
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #FFFFFF;
   border: 1px solid #EAEAEA;
-  border-radius: 16px;
+  border-radius: 8px;
   box-shadow: 0 15px 55px rgba(0, 0, 0, 0.2);
   animation: macEmergencyOpen 0.3s ease;
   scrollbar-width: thin;
   scrollbar-color: #FF9417 #F5F5F5;
 }
 
+.mac-emergency-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mac-emergency-panel::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+.mac-emergency-panel::-webkit-scrollbar-thumb {
+  background: #FF9417;
+  border-radius: 5px;
+}
+
 @keyframes macEmergencyOpen {
   from {
     opacity: 0;
-    transform: translateY(15px) scale(0.97);
+    transform: translateY(12px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -101,7 +117,7 @@
 .mac-emergency-header {
   background: #111111;
   color: #FFFFFF;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -112,6 +128,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .mac-emergency-icon {
@@ -123,7 +140,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 20px;
 }
 
@@ -132,13 +149,14 @@
   color: #FF9417;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   margin-bottom: 5px;
 }
 
 .mac-emergency-header h3 {
   margin: 0;
   font-size: 17px;
+  line-height: 1.35;
   font-weight: 800;
 }
 
@@ -146,21 +164,23 @@
   margin: 5px 0 0;
   color: #CCCCCC;
   font-size: 12px;
+  line-height: 1.5;
 }
 
 .mac-emergency-close {
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
   border: none;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: 5px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  transition: 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .mac-emergency-close:hover {
@@ -174,11 +194,11 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 15px;
+  padding: 14px;
   margin: 15px 15px 5px;
   background: #FFF4E7;
   border: 1px solid #FFE0B9;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #E77C00;
 }
 
@@ -192,6 +212,7 @@
   margin: 0 0 5px;
   color: #111111;
   font-size: 14px;
+  line-height: 1.4;
   font-weight: 800;
 }
 
@@ -220,6 +241,7 @@
 
 .mac-emergency-section-title svg {
   color: #FF9417;
+  flex-shrink: 0;
 }
 
 /* Safety Steps */
@@ -242,7 +264,7 @@
   min-width: 25px;
   border-radius: 50%;
   background: #FFF0DC;
-  color: #E77C00;
+  color: #B85E00;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -261,10 +283,10 @@
 
 .mac-emergency-contact {
   margin-top: 20px;
-  padding: 16px;
+  padding: 15px;
   background: #F8F8F8;
   border: 1px solid #EEEEEE;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .mac-emergency-contact h4 {
@@ -281,13 +303,13 @@
   line-height: 1.6;
 }
 
-/* Call Button */
+/* Call and WhatsApp Buttons */
 
 .mac-emergency-call,
 .mac-emergency-whatsapp {
   min-height: 45px;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 11px 12px;
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -295,7 +317,8 @@
   text-decoration: none;
   font-size: 13px;
   font-weight: 800;
-  transition: 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .mac-emergency-call {
@@ -311,8 +334,6 @@
 .mac-action-arrow {
   margin-left: auto;
 }
-
-/* WhatsApp Button */
 
 .mac-emergency-whatsapp {
   margin-top: 9px;
@@ -339,7 +360,7 @@
 }
 
 .mac-emergency-note svg {
-  color: #E77C00;
+  color: #B85E00;
   margin-top: 3px;
   flex-shrink: 0;
 }
@@ -361,15 +382,21 @@
   margin-top: 12px;
   padding: 12px;
   border: 1px solid #EAEAEA;
-  border-radius: 8px;
+  border-radius: 5px;
   color: #111111;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.mac-emergency-helpline:hover {
+  border-color: #FF9417;
+  background: #FFF8ED;
 }
 
 .mac-emergency-helpline svg {
-  color: #E77C00;
+  color: #B85E00;
 }
 
 /* Footer */
@@ -388,6 +415,16 @@
 
 .mac-emergency-footer svg {
   color: #FF9417;
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+.mac-emergency-widget button:focus-visible,
+.mac-emergency-widget a:focus-visible {
+  outline: 2px solid #FF9417;
+  outline-offset: 3px;
 }
 
 /* =====================================
@@ -421,21 +458,31 @@
   }
 }
 
+/* Short Screens */
+
+@media (max-height: 550px) {
+  .mac-emergency-panel {
+    max-height: calc(100dvh - 100px);
+  }
+
+  .mac-emergency-widget {
+    bottom: 100px;
+  }
+}
+
 /* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .mac-emergency-pulse {
-    animation: none;
-  }
-
+  .mac-emergency-pulse,
   .mac-emergency-panel {
-    animation: none;
+    animation: none !important;
   }
 
   .mac-emergency-toggle,
   .mac-emergency-close,
   .mac-emergency-call,
-  .mac-emergency-whatsapp {
-    transition: none;
+  .mac-emergency-whatsapp,
+  .mac-emergency-helpline {
+    transition: none !important;
   }
 }

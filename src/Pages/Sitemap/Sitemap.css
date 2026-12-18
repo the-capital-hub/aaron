@@ -1,0 +1,843 @@
+
+/* =========================================
+   MNC ELEVATOR SITEMAP
+   PREMIUM INDUSTRIAL EXPERIENCE
+========================================= */
+
+.mnc-sitemap-page {
+  --sitemap-orange: #ff9417;
+  --sitemap-black: #111111;
+  --sitemap-white: #ffffff;
+  --sitemap-gray: #686868;
+
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--sitemap-black);
+}
+
+.mnc-sitemap-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.mnc-sitemap-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #111111;
+}
+
+.mnc-sitemap-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    url("/assets/images/sitemap/sitemap-hero.webp")
+    center 55% / cover no-repeat;
+  opacity: 0.72;
+  transform: scale(1.12);
+  animation: sitemapHeroZoom 14s ease-out forwards;
+}
+
+.mnc-sitemap-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10,10,10,0.98) 0%,
+      rgba(10,10,10,0.92) 40%,
+      rgba(10,10,10,0.62) 65%,
+      rgba(10,10,10,0.25) 100%
+    );
+}
+
+.mnc-sitemap-hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(90deg, #000, transparent 85%);
+}
+
+.mnc-sitemap-hero-glow {
+  position: absolute;
+  right: 8%;
+  top: 10%;
+  z-index: -1;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: rgba(255,148,23,0.16);
+  filter: blur(85px);
+  animation: sitemapGlow 7s ease-in-out infinite alternate;
+}
+
+.mnc-sitemap-hero-inner {
+  position: relative;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.mnc-sitemap-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 43px;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+.mnc-sitemap-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mnc-sitemap-breadcrumb a:hover {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-breadcrumb > svg {
+  color: var(--sitemap-orange);
+  font-size: 10px;
+}
+
+.mnc-sitemap-breadcrumb > span {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-hero-copy {
+  max-width: 720px;
+}
+
+.mnc-sitemap-hero-copy h1 {
+  max-width: 680px;
+  margin: 16px 0;
+  color: #ffffff;
+  font-size: clamp(43px, 5.8vw, 70px);
+  font-weight: 850;
+  line-height: 1.07;
+  letter-spacing: -2.5px;
+}
+
+.mnc-sitemap-hero-copy h1 span {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-hero-copy > p {
+  max-width: 540px;
+  margin: 0;
+  color: rgba(255,255,255,0.76);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.mnc-sitemap-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.mnc-sitemap-hero-actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 4px;
+  background: var(--sitemap-orange);
+  color: #111111;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 850;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.mnc-sitemap-hero-actions > a:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+}
+
+.mnc-sitemap-hero-actions > a svg {
+  transition: transform 0.3s ease;
+}
+
+.mnc-sitemap-hero-actions > a:hover svg {
+  transform: translateX(4px);
+}
+
+.mnc-sitemap-hero-actions > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+}
+
+.mnc-sitemap-hero-actions > span svg {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-hero-index {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  color: rgba(255,255,255,0.55);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mnc-sitemap-hero-index span:first-child {
+  color: var(--sitemap-orange);
+  font-size: 25px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.mnc-sitemap-content {
+  padding: 40px 0 43px;
+  background:
+    radial-gradient(
+      circle at 5% 5%,
+      rgba(255,148,23,0.045),
+      transparent 28%
+    ),
+    #ffffff;
+}
+
+.mnc-sitemap-heading {
+  max-width: 700px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.mnc-sitemap-heading h2 {
+  margin: 13px 0;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+}
+
+.mnc-sitemap-heading h2 span {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-heading > p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--sitemap-gray);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mnc-sitemap-heading-line {
+  width: 65px;
+  height: 3px;
+  margin: 19px auto 0;
+  overflow: hidden;
+  background: #eeeeee;
+}
+
+.mnc-sitemap-heading-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--sitemap-orange);
+  transform: translateX(-100%);
+  animation: sitemapLineReveal 1.2s 0.3s ease forwards;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.mnc-sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.mnc-sitemap-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 310px;
+  padding: 23px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.025);
+  transition:
+    transform 0.4s cubic-bezier(.2,.7,.2,1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.mnc-sitemap-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(255,148,23,0.07),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mnc-sitemap-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255,148,23,0.7);
+  box-shadow: 0 19px 42px rgba(0,0,0,0.075);
+}
+
+.mnc-sitemap-card:hover::before {
+  opacity: 1;
+}
+
+.mnc-sitemap-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.mnc-sitemap-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 7px;
+  background: var(--sitemap-orange);
+  color: #111111;
+  font-size: 21px;
+  transition:
+    transform 0.4s ease,
+    border-radius 0.4s ease;
+}
+
+.mnc-sitemap-card:hover .mnc-sitemap-card-icon {
+  transform: rotate(-7deg) scale(1.08);
+  border-radius: 13px;
+}
+
+.mnc-sitemap-card-number {
+  color: #e7e7e7;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  transition: color 0.3s ease;
+}
+
+.mnc-sitemap-card:hover .mnc-sitemap-card-number {
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-card-heading {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 18px;
+}
+
+.mnc-sitemap-card-subtitle {
+  color: #d87900;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.mnc-sitemap-card-heading h3 {
+  margin: 6px 0 8px;
+  color: #111111;
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.mnc-sitemap-card-heading p {
+  min-height: 42px;
+  margin: 0;
+  color: #707070;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.mnc-sitemap-links {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  border-top: 1px solid #eeeeee;
+}
+
+.mnc-sitemap-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 2px;
+  border-bottom: 1px solid #eeeeee;
+  color: #272727;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    padding 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.mnc-sitemap-link:last-child {
+  border-bottom: none;
+}
+
+.mnc-sitemap-link-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex-shrink: 0;
+  color: var(--sitemap-orange);
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+.mnc-sitemap-link-label {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.mnc-sitemap-link-arrow {
+  color: var(--sitemap-orange);
+  font-size: 11px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-sitemap-link:hover {
+  padding-left: 8px;
+  color: #c86d00;
+}
+
+.mnc-sitemap-link:hover .mnc-sitemap-link-marker {
+  transform: translateX(3px);
+}
+
+.mnc-sitemap-link:hover .mnc-sitemap-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mnc-sitemap-card-decoration {
+  position: absolute;
+  right: 16px;
+  bottom: 15px;
+  z-index: 1;
+  color: rgba(255,148,23,0.09);
+  font-size: 58px;
+  pointer-events: none;
+  transition:
+    transform 0.5s ease,
+    color 0.5s ease;
+}
+
+.mnc-sitemap-card:hover .mnc-sitemap-card-decoration {
+  transform: rotate(-10deg) scale(1.12);
+  color: rgba(255,148,23,0.17);
+}
+
+.mnc-sitemap-card-bottom-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: var(--sitemap-orange);
+  transition: width 0.5s ease;
+}
+
+.mnc-sitemap-card:hover .mnc-sitemap-card-bottom-line {
+  width: 100%;
+}
+
+/* =========================================
+   CONTACT CTA
+========================================= */
+
+.mnc-sitemap-help {
+  padding: 5px 0 40px;
+  background: #ffffff;
+}
+
+.mnc-sitemap-help-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 27px;
+  min-height: 175px;
+  padding: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #222222;
+  border-radius: 9px;
+  background: #111111;
+}
+
+.mnc-sitemap-help-card::before {
+  content: "";
+  position: absolute;
+  top: -130px;
+  right: -70px;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: rgba(255,148,23,0.11);
+  filter: blur(75px);
+}
+
+.mnc-sitemap-help-image {
+  height: 130px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.mnc-sitemap-help-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.mnc-sitemap-help-card:hover .mnc-sitemap-help-image img {
+  transform: scale(1.08);
+}
+
+.mnc-sitemap-help-content h2 {
+  margin: 12px 0 10px;
+  color: #ffffff;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.mnc-sitemap-help-content h2 span {
+  display: block;
+  color: var(--sitemap-orange);
+}
+
+.mnc-sitemap-help-content p {
+  max-width: 520px;
+  margin: 0;
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mnc-sitemap-help-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding-left: 22px;
+  border-left: 2px solid var(--sitemap-orange);
+}
+
+.mnc-sitemap-help-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: rgba(255,148,23,0.13);
+  color: var(--sitemap-orange);
+  font-size: 18px;
+  animation: sitemapHeadsetPulse 3s ease-in-out infinite;
+}
+
+.mnc-sitemap-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 4px;
+  background: var(--sitemap-orange);
+  color: #111111;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 850;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-sitemap-help-button:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+}
+
+.mnc-sitemap-help-button svg {
+  transition: transform 0.3s ease;
+}
+
+.mnc-sitemap-help-button:hover svg {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   REVEAL
+========================================= */
+
+.mnc-sitemap-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.75s cubic-bezier(.2,.7,.2,1),
+    transform 0.75s cubic-bezier(.2,.7,.2,1);
+}
+
+.mnc-sitemap-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mnc-sitemap-page [data-delay="100"] {
+  transition-delay: 0.1s;
+}
+
+.mnc-sitemap-page [data-delay="200"] {
+  transition-delay: 0.2s;
+}
+
+.mnc-sitemap-page [data-delay="300"] {
+  transition-delay: 0.3s;
+}
+
+.mnc-sitemap-page [data-delay="400"] {
+  transition-delay: 0.4s;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes sitemapHeroZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes sitemapGlow {
+  from {
+    opacity: 0.5;
+    transform: translateY(-10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(15px) scale(1.1);
+  }
+}
+
+@keyframes sitemapLineReveal {
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sitemapHeadsetPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255,148,23,0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255,148,23,0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .mnc-sitemap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mnc-sitemap-help-card {
+    grid-template-columns: 125px minmax(0, 1fr) 190px;
+    gap: 18px;
+  }
+
+  .mnc-sitemap-help-action {
+    padding-left: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mnc-sitemap-container {
+    width: calc(100% - 32px);
+  }
+
+  .mnc-sitemap-hero {
+    min-height: 410px;
+  }
+
+  .mnc-sitemap-hero-inner {
+    padding-top: 23px;
+    padding-bottom: 23px;
+  }
+
+  .mnc-sitemap-breadcrumb {
+    margin-bottom: 38px;
+    font-size: 12px;
+  }
+
+  .mnc-sitemap-hero-copy h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .mnc-sitemap-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .mnc-sitemap-hero-index {
+    display: none;
+  }
+
+  .mnc-sitemap-hero-actions {
+    gap: 14px;
+  }
+
+  .mnc-sitemap-content {
+    padding: 27px 0;
+  }
+
+  .mnc-sitemap-heading {
+    margin-bottom: 24px;
+  }
+
+  .mnc-sitemap-heading h2 {
+    font-size: 30px;
+  }
+
+  .mnc-sitemap-heading > p {
+    font-size: 13px;
+  }
+
+  .mnc-sitemap-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mnc-sitemap-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .mnc-sitemap-card-heading p {
+    min-height: auto;
+  }
+
+  .mnc-sitemap-link {
+    min-height: 40px;
+  }
+
+  .mnc-sitemap-help {
+    padding: 5px 0 27px;
+  }
+
+  .mnc-sitemap-help-card {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 18px;
+  }
+
+  .mnc-sitemap-help-image {
+    height: 160px;
+  }
+
+  .mnc-sitemap-help-content h2 {
+    font-size: 25px;
+  }
+
+  .mnc-sitemap-help-action {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--sitemap-orange);
+  }
+
+  .mnc-sitemap-help-icon {
+    flex-shrink: 0;
+  }
+
+  .mnc-sitemap-help-button {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-sitemap-page *,
+  .mnc-sitemap-page *::before,
+  .mnc-sitemap-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mnc-sitemap-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

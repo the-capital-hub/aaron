@@ -7,7 +7,7 @@ const WhatsAppButton = () => {
   const phoneNumber = "917592056788";
 
   const message = encodeURIComponent(
-    "Hello MAC ELEVATOR, I want to know more about your elevator solutions."
+    "Hello MNC ELEVATOR, I want to know more about your elevator solutions."
   );
 
   const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
@@ -18,11 +18,13 @@ const WhatsAppButton = () => {
       className="whatsapp-float"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with MAC ELEVATOR on WhatsApp"
-      title="Chat with us on WhatsApp"
+      aria-label="Chat with MNC ELEVATOR on WhatsApp"
+      title="Chat with MNC ELEVATOR"
     >
       <FaWhatsapp className="whatsapp-icon" />
-      <span className="whatsapp-tooltip">Chat with us</span>
+      <span className="whatsapp-tooltip">
+        Chat with us
+      </span>
     </a>
   );
 };

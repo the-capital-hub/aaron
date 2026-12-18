@@ -873,3 +873,45 @@
     transition: none !important;
   }
 }
+
+/* MNC ELEVATOR FOOTER CONSISTENCY */
+
+.af-container {
+  width: min(1200px, calc(100% - 48px));
+  max-width: 1200px;
+  padding-inline: 0;
+}
+
+.af-office-card,
+.af-map,
+.af-map-button,
+.af-back-top {
+  border-radius: 8px;
+}
+
+.af-map-button {
+  border-radius: 5px;
+}
+
+.af-socials a:focus-visible,
+.af-links a:focus-visible,
+.af-legal a:focus-visible,
+.af-map-button:focus-visible,
+.af-back-top:focus-visible {
+  outline: 2px solid #FF9417;
+  outline-offset: 4px;
+}
+
+.af-description,
+.af-contact-row p,
+.af-contact-row a,
+.af-links a,
+.af-city-list span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .af-container {
+    width: calc(100% - 32px);
+  }
+}
