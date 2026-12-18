@@ -1,401 +1,500 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   FaArrowRight,
   FaMapMarkerAlt,
-  FaHome,
   FaBuilding,
+  FaHome,
   FaIndustry,
-  FaGraduationCap,
-  FaPhoneAlt,
-  FaShieldAlt,
+  FaLandmark,
   FaUsers,
+  FaAward,
+  FaShieldAlt,
+  FaBolt,
+  FaLeaf,
+  FaSearch,
 } from "react-icons/fa";
-import { gsap } from "gsap";
 
-import Eyebrow from "../../components/Eyebrow/Eyebrow";
 import "./Projects.css";
 
 const categories = [
-  { label: "All Projects", value: "All", icon: null },
-  { label: "Residential", value: "Residential", icon: <FaHome /> },
-  { label: "Commercial", value: "Commercial", icon: <FaBuilding /> },
-  { label: "Industrial", value: "Industrial", icon: <FaIndustry /> },
-  {
-    label: "Institutional",
-    value: "Institutional",
-    icon: <FaGraduationCap />,
-  },
+  { name: "All Projects", icon: null },
+  { name: "Residential", icon: FaHome },
+  { name: "Commercial", icon: FaBuilding },
+  { name: "Industrial", icon: FaIndustry },
+  { name: "Institutional", icon: FaLandmark },
 ];
 
-// Replace demo content with verified MNC ELEVATOR project details.
 const projects = [
   {
     id: 1,
-    name: "Skyline Residences",
-    location: "Mumbai, Maharashtra",
+    name: "Skywood Residences",
     category: "Residential",
-    image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000&auto=format&fit=crop&q=85",
-    alt: "Modern residential apartment building",
+    location: "Pune, Maharashtra",
+    image: "/images/projects/skywood-residences.webp",
+    description: "Residential elevator installation.",
   },
   {
     id: 2,
     name: "Vertex Business Park",
-    location: "Pune, Maharashtra",
     category: "Commercial",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&auto=format&fit=crop&q=85",
-    alt: "Contemporary commercial office building",
+    location: "Bengaluru, Karnataka",
+    image: "/images/projects/vertex-business-park.webp",
+    description: "Commercial building elevator installation.",
   },
   {
     id: 3,
-    name: "Global Institute of Technology",
-    location: "Noida, Uttar Pradesh",
+    name: "City Care Hospital",
     category: "Institutional",
-    image:
-      "https://images.unsplash.com/photo-1562774053-701939374585?w=1000&auto=format&fit=crop&q=85",
-    alt: "Modern institutional campus building",
+    location: "Nagpur, Maharashtra",
+    image: "/images/projects/city-care-hospital.webp",
+    description: "Hospital elevator installation.",
   },
   {
     id: 4,
-    name: "Apex Manufacturing Unit",
-    location: "Bhiwadi, Rajasthan",
+    name: "Rivon Industrial Unit",
     category: "Industrial",
-    image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1000&auto=format&fit=crop&q=85",
-    alt: "Industrial manufacturing facility",
+    location: "Chakan, Maharashtra",
+    image: "/images/projects/rivon-industrial.webp",
+    description: "Industrial goods elevator installation.",
   },
   {
     id: 5,
-    name: "Green Valley Apartments",
-    location: "Bangalore, Karnataka",
+    name: "Maple Heights",
     category: "Residential",
-    image:
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?w=1000&auto=format&fit=crop&q=85",
-    alt: "Contemporary residential apartment complex",
+    location: "Thane, Maharashtra",
+    image: "/images/projects/maple-heights.webp",
+    description: "Residential elevator installation.",
   },
   {
     id: 6,
-    name: "City Mall",
-    location: "Indore, Madhya Pradesh",
+    name: "Central Avenue Mall",
     category: "Commercial",
-    image:
-      "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=1000&auto=format&fit=crop&q=85",
-    alt: "Modern commercial shopping destination",
+    location: "Indore, Madhya Pradesh",
+    image: "/images/projects/central-avenue-mall.webp",
+    description: "Commercial elevator installation.",
   },
 ];
 
-const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const pageRef = useRef(null);
+/* Animated number */
 
-  const filteredProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter(
-          (project) => project.category === activeCategory
-        );
+const AnimatedNumber = ({ value, suffix = "" }) => {
+  const [count, setCount] = useState(0);
+  const numberRef = useRef(null);
 
-  // Hero entrance animation
   useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
+    const element = numberRef.current;
+    if (!element) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    let interval;
+    let started = false;
 
-    if (reduceMotion) return;
+    const startCount = () => {
+      if (started) return;
+      started = true;
 
-    const ctx = gsap.context(() => {
-      const intro = gsap.timeline({
-        defaults: { ease: "power3.out" },
-      });
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-      intro
-        .from(".projects-hero-content > *", {
-          opacity: 0,
-          y: 24,
-          duration: 0.7,
-          stagger: 0.12,
-        })
-        .from(
-          ".projects-hero-image",
-          {
-            opacity: 0,
-            x: 35,
-            duration: 0.9,
-          },
-          "-=0.5"
-        )
-        .from(
-          ".projects-section-heading > *",
-          {
-            opacity: 0,
-            y: 18,
-            duration: 0.55,
-            stagger: 0.1,
-          },
-          "-=0.35"
-        );
-    }, page);
-
-    return () => ctx.revert();
-  }, []);
-
-  // Animate filtered project cards
-  useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
-
-    const cards = page.querySelectorAll(".project-card");
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reduceMotion) {
-      gsap.set(cards, { clearProps: "all" });
-      return;
-    }
-
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.07,
-        ease: "power2.out",
-        clearProps: "transform",
+      if (reducedMotion) {
+        setCount(value);
+        return;
       }
+
+      const duration = 1400;
+      const steps = 35;
+      const increment = value / steps;
+      let current = 0;
+
+      interval = setInterval(() => {
+        current += increment;
+
+        if (current >= value) {
+          setCount(value);
+          clearInterval(interval);
+        } else {
+          setCount(Math.floor(current));
+        }
+      }, duration / steps);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startCount();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      clearInterval(interval);
+    };
+  }, [value]);
+
+  return (
+    <strong ref={numberRef}>
+      {count}{suffix}
+    </strong>
+  );
+};
+
+const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState("All Projects");
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All Projects") return projects;
+
+    return projects.filter(
+      (project) => project.category === activeCategory
     );
   }, [activeCategory]);
 
+  /* Scroll reveal animation */
+
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      ".mnc-reveal:not(.is-visible)"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px",
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, [activeCategory]);
+
   return (
-    <main className="mnc-projects-page" ref={pageRef}>
+    <main className="mnc-projects-page">
+
       {/* HERO */}
-      <section className="projects-hero">
-        <div className="projects-hero-inner">
-          <div className="projects-hero-content">
-            <Eyebrow>OUR PROJECTS</Eyebrow>
 
-            <h1>
-              Projects That
-              <br />
-              Move You <span>Forward.</span>
-            </h1>
+      <section className="mnc-projects-hero">
 
-            <p>
-              Explore our project portfolio across residential,
-              commercial, industrial and institutional spaces.
-              Discover solutions designed around quality,
-              performance and dependable vertical mobility.
-            </p>
+        <div className="mnc-projects-hero-bg" />
+        <div className="mnc-projects-hero-overlay" />
+        <div className="mnc-hero-orange-glow" />
+        <div className="mnc-hero-grid" />
 
-            <div className="projects-breadcrumb">
-              <Link to="/">Home</Link>
-              <span>/</span>
-              <span>Projects</span>
+        <div className="mnc-projects-container mnc-projects-hero-content">
+
+          <div className="mnc-projects-eyebrow">
+            <span />
+            OUR PROJECTS
+          </div>
+
+          <h1>
+            Elevator Projects
+            <span>That Make a Difference</span>
+          </h1>
+
+          <p>
+            A showcase of our elevator solutions across residential,
+            commercial, industrial and institutional spaces.
+          </p>
+
+          <div className="mnc-projects-hero-actions">
+            <a href="#project-portfolio" className="mnc-project-btn">
+              Explore Projects
+              <FaArrowRight />
+            </a>
+
+            <Link to="/contact" className="mnc-project-outline-btn">
+              Request a Consultation
+            </Link>
+          </div>
+
+          <div className="mnc-hero-bottom-label">
+            <span className="mnc-hero-line" />
+            ENGINEERING ELEVATION. BUILDING CONFIDENCE.
+          </div>
+
+        </div>
+
+        <div className="mnc-projects-stats">
+
+          <div className="mnc-stat-item">
+            <FaBuilding />
+            <div>
+              <AnimatedNumber value={250} suffix="+" />
+              <span>Projects Completed</span>
             </div>
           </div>
 
-          <div className="projects-hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&auto=format&fit=crop&q=90"
-              alt="Premium modern architectural interior"
-              fetchPriority="high"
-            />
-            
+          <div className="mnc-stat-item">
+            <FaUsers />
+            <div>
+              <AnimatedNumber value={500} suffix="+" />
+              <span>Happy Clients</span>
+            </div>
           </div>
+
+          <div className="mnc-stat-item">
+            <FaAward />
+            <div>
+              <AnimatedNumber value={10} suffix="+" />
+              <span>Years of Expertise</span>
+            </div>
+          </div>
+
+          <div className="mnc-stat-item">
+            <FaShieldAlt />
+            <div>
+              <AnimatedNumber value={100} suffix="%" />
+              <span>Safety & Compliance</span>
+            </div>
+          </div>
+
         </div>
+
       </section>
 
-      {/* PROJECT PORTFOLIO */}
-      <section className="projects-main-section">
-        <div className="projects-container">
-          <div className="projects-section-heading">
-            <Eyebrow>OUR WORK</Eyebrow>
+      {/* PORTFOLIO */}
+
+      <section
+        className="mnc-projects-portfolio"
+        id="project-portfolio"
+      >
+
+        <div className="mnc-projects-container">
+
+          <div className="mnc-projects-section-heading mnc-reveal">
+
+            <div className="mnc-projects-eyebrow dark">
+              <span />
+              OUR PROJECT PORTFOLIO
+              <span />
+            </div>
+
             <h2>
-              Explore Our <span>Projects</span>
+              Delivered with <span>Precision & Trust</span>
             </h2>
+
             <p>
-              A closer look at the spaces and environments
-              where elevator solutions make a difference.
+              Every project reflects thoughtful planning, modern
+              engineering and attention to detail.
             </p>
+
           </div>
 
-          {/* CATEGORY FILTER */}
+          {/* FILTERS */}
+
           <div
-            className="projects-filters"
+            className="mnc-project-filters mnc-reveal"
             role="group"
             aria-label="Filter projects by category"
           >
-            {categories.map((category) => (
-              <button
-                key={category.value}
-                type="button"
-                className={`project-filter ${
-                  activeCategory === category.value ? "active" : ""
-                }`}
-                aria-pressed={activeCategory === category.value}
-                onClick={() => setActiveCategory(category.value)}
-              >
-                {category.icon && (
-                  <span className="project-filter-icon">
-                    {category.icon}
-                  </span>
-                )}
-                {category.label}
-              </button>
-            ))}
-          </div>
+            {categories.map((category) => {
+              const Icon = category.icon;
 
-          <div className="projects-results-heading">
-            <span>
-              Showing <strong>{filteredProjects.length}</strong> projects
-            </span>
-            <span className="projects-results-category">
-              {activeCategory === "All" ? "All Categories" : activeCategory}
-            </span>
+              return (
+                <button
+                  key={category.name}
+                  type="button"
+                  className={
+                    activeCategory === category.name ? "active" : ""
+                  }
+                  onClick={() => setActiveCategory(category.name)}
+                  aria-pressed={activeCategory === category.name}
+                >
+                  {Icon && <Icon aria-hidden="true" />}
+                  {category.name}
+                </button>
+              );
+            })}
           </div>
 
           {/* PROJECT GRID */}
-          <div className="projects-grid">
-            {filteredProjects.map((project) => (
-              <article className="project-card" key={project.id}>
-                <div className="project-card-image">
+
+          <div className="mnc-project-grid" aria-live="polite">
+
+            {filteredProjects.map((project, index) => (
+              <article
+                className="mnc-project-card mnc-reveal"
+                key={project.id}
+                style={{ "--card-index": index }}
+              >
+
+                <div className="mnc-project-image">
+
                   <img
                     src={project.image}
-                    alt={project.alt}
+                    alt={`${project.name} ${project.category} project`}
                     loading="lazy"
                   />
 
-                  <span className="project-category-tag">
+                  <span className="mnc-project-category">
                     {project.category}
                   </span>
 
-                  <div className="project-image-overlay">
-                    <span>PROJECT PORTFOLIO</span>
+                  <div className="mnc-project-image-overlay" />
+
+                  <span className="mnc-project-view-label">
+                    PROJECT
                     <FaArrowRight />
-                  </div>
+                  </span>
+
                 </div>
 
-                <div className="project-card-content">
-                  <div className="project-card-info">
+                <div className="mnc-project-card-content">
+
+                  <div>
                     <h3>{project.name}</h3>
+
                     <p>
                       <FaMapMarkerAlt />
                       {project.location}
                     </p>
                   </div>
 
-                  <Link
-                    to="/#contact"
-                    className="project-card-arrow"
-                    aria-label={`Enquire about ${project.name}`}
-                  >
+                  <span className="mnc-project-card-arrow">
                     <FaArrowRight />
-                  </Link>
+                  </span>
+
                 </div>
+
               </article>
             ))}
+
           </div>
+
+          {filteredProjects.length === 0 && (
+            <div className="mnc-project-empty">
+              <FaSearch />
+              <p>No projects found in this category.</p>
+            </div>
+          )}
+
         </div>
       </section>
 
       {/* FEATURED PROJECT */}
-      <section className="projects-featured">
-        <div className="projects-featured-inner">
-          <div className="projects-featured-content">
-            <Eyebrow>FEATURED PROJECT</Eyebrow>
 
-            <h2>
-              Designed for
-              <br />
-              Modern <span>Spaces.</span>
-            </h2>
+      <section className="mnc-featured-section">
+        <div className="mnc-projects-container">
 
-            <p>
-              Every building has unique mobility requirements.
-              Our approach focuses on understanding the space,
-              selecting suitable solutions and supporting
-              dependable elevator performance.
-            </p>
+          <div className="mnc-featured-project mnc-reveal">
 
-            <div className="featured-project-points">
-              <div>
-                <span className="featured-point-icon">
-                  <FaBuilding />
-                </span>
-                <span>
-                  <strong>Building Focused</strong>
-                  <small>Solutions for different spaces</small>
-                </span>
-              </div>
-
-              <div>
-                <span className="featured-point-icon">
-                  <FaUsers />
-                </span>
-                <span>
-                  <strong>User Experience</strong>
-                  <small>Comfort and accessibility</small>
-                </span>
-              </div>
-
-              <div>
-                <span className="featured-point-icon">
-                  <FaShieldAlt />
-                </span>
-                <span>
-                  <strong>Safety Focus</strong>
-                  <small>Quality driven approach</small>
-                </span>
-              </div>
+            <div className="mnc-featured-image">
+              <img
+                src="/images/projects/featured-elevator.webp"
+                alt="Featured elevator installation"
+                loading="lazy"
+              />
             </div>
 
-            <Link to="/services" className="featured-project-link">
-              Explore Our Services <FaArrowRight />
-            </Link>
+            <div className="mnc-featured-content">
+
+              <span className="mnc-featured-label">
+                FEATURED PROJECT
+              </span>
+
+              <h2>Orion Corporate Tower</h2>
+
+              <p className="mnc-featured-location">
+                <FaMapMarkerAlt />
+                Mumbai, Maharashtra
+              </p>
+
+              <p className="mnc-featured-description">
+                A commercial elevator project showcasing modern
+                vertical transportation solutions designed for
+                smooth and reliable movement.
+              </p>
+
+              <div className="mnc-featured-benefits">
+
+                <div>
+                  <span><FaBolt /></span>
+                  <small>High Speed</small>
+                </div>
+
+                <div>
+                  <span><FaLeaf /></span>
+                  <small>Energy Efficient</small>
+                </div>
+
+                <div>
+                  <span><FaShieldAlt /></span>
+                  <small>Enhanced Safety</small>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="mnc-featured-side-image">
+              <img
+                src="/images/projects/featured-building.webp"
+                alt="Modern commercial building"
+                loading="lazy"
+              />
+            </div>
+
           </div>
 
-          <div className="projects-featured-image">
-            <img
-              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400&auto=format&fit=crop&q=90"
-              alt="Modern premium building interior"
-              loading="lazy"
-            />
-          </div>
         </div>
       </section>
 
-      {/* CONTACT CTA */}
-      <section className="projects-cta">
-        <div className="projects-cta-inner">
-          <div className="projects-cta-copy">
-            <Eyebrow>LET'S BUILD TOGETHER</Eyebrow>
-            <h2>Have a Project in Mind?</h2>
-            <p>
-              Tell us about your space and elevator requirements.
-              Let's explore the right solution for your project.
-            </p>
-          </div>
+      {/* CTA */}
 
-          <div className="projects-cta-actions">
-            <Link to="/#contact" className="projects-contact-btn">
-              <FaPhoneAlt />
-              Contact Us
+      <section className="mnc-project-cta-section">
+        <div className="mnc-projects-container">
+
+          <div className="mnc-project-cta mnc-reveal">
+
+            <div className="mnc-cta-image">
+              <img
+                src="/images/projects/cta-elevator.webp"
+                alt="Modern elevator interior"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="mnc-cta-content">
+              <span className="mnc-cta-eyebrow">
+                LET'S BUILD SOMETHING BETTER
+              </span>
+
+              <h2>Planning an Elevator Project?</h2>
+
+              <p>
+                Let's discuss the right elevator solution for your space.
+              </p>
+            </div>
+
+            <Link to="/get-quote" className="mnc-project-btn">
+              Get in Touch
+              <FaArrowRight />
             </Link>
 
-            <Link to="/#contact" className="projects-enquire-btn">
-              Enquire Now <FaArrowRight />
-            </Link>
+            <div className="mnc-cta-decoration" />
+
           </div>
+
         </div>
       </section>
+
     </main>
   );
 };

@@ -99,37 +99,37 @@ const industries = [
     icon: FaHome,
     title: "Residential",
     subtitle: "Homes & Villas",
-    image: "/images/elevators/standard-ss-elevator.png",
+    image: "/images/projects/skywood-residences.webp",
   },
   {
     icon: FaBuilding,
     title: "Commercial",
     subtitle: "Business Spaces",
-    image: "/assets/images/clients/skyline-builders.webp",
+    image: "/images/projects/vertex-business-park.webp",
   },
   {
     icon: FaHospital,
     title: "Healthcare",
     subtitle: "Hospitals & Clinics",
-    image: "/images/elevators/standard-ss-elevator.png",
+    image: "/images/projects/city-care-hospital.webp",
   },
   {
     icon: FaGraduationCap,
     title: "Education",
     subtitle: "Schools & Institutions",
-    image: "/assets/images/clients/cmi-public-school.webp",
+    image: "/images/projects/maple-heights.webp",
   },
   {
     icon: FaCity,
     title: "Infrastructure",
     subtitle: "Residential Developments",
-    image: "/assets/images/clients/creo-homes.webp",
+    image: "/images/projects/central-avenue-mall.webp",
   },
   {
     icon: FaIndustry,
     title: "Industrial",
     subtitle: "Industrial Facilities",
-    image: "/assets/images/clients/san-builders.webp",
+    image: "/images/projects/rivon-industrial.webp",
   },
 ];
 
