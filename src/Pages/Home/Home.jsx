@@ -26,7 +26,7 @@ const Home = () => {
       <OurElevatorCollection />
       <SpecializedElevators />
 
-      <AboutUs />
+      {/* <AboutUs /> */}
       <WhyChooseUs />
 
       <BeforeAfter />
