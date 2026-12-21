@@ -123,11 +123,26 @@ const quality = [
 ];
 
 const partners = [
-  "ARKEL",
-  "MONTEFERRO",
-  "MONADRIVE",
-  "TORINDRIVE",
-  "MONTANARI GROUP",
+  {
+    name: "ARKEL",
+    image: "/images/partners/arkel.jpg",
+  },
+  {
+    name: "MONTEFERRO",
+    image: "/images/partners/monteferro.jpg",
+  },
+  {
+    name: "MONADRIVE",
+    image: "/images/partners/monadrive.jpg",
+  },
+  {
+    name: "TORINDRIVE",
+    image: "/images/partners/torindrive.jpg",
+  },
+  {
+    name: "MONTANARI GROUP",
+    image: "/images/partners/montanari.jpg",
+  },
 ];
 
 const AboutUs = () => {
@@ -392,21 +407,31 @@ const AboutUs = () => {
       </section>
 
       {/* GLOBAL PARTNERS */}
-      <section className="about-partners">
-        <div className="about-container about-partners-layout">
-          <div className="about-partners-heading">
-            <Eyebrow>GLOBAL</Eyebrow>
-            <h2>TECHNOLOGY PARTNERS</h2>
-          </div>
-          <div className="about-partners-list">
-            {partners.map((partner) => (
-              <div className="about-partner-item" key={partner}>
-                {partner}
-              </div>
-            ))}
-          </div>
+      
+<section className="about-partners">
+  <div className="about-container about-partners-layout">
+    <div className="about-partners-heading">
+      <Eyebrow>GLOBAL</Eyebrow>
+      <h2>TECHNOLOGY PARTNERS</h2>
+    </div>
+
+    <div className="about-partners-list">
+      {partners.map((partner) => (
+        <div
+          className="about-partner-item"
+          key={partner.name}
+        >
+          <img
+            src={partner.image}
+            alt={partner.name}
+            loading="lazy"
+          />
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* CTA */}
       <section className="about-final-cta">
