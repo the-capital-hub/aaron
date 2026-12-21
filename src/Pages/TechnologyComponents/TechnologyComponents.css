@@ -1,0 +1,1449 @@
+
+:root {
+  --mnc-tech-orange: #ff9417;
+  --mnc-tech-orange-dark: #df7808;
+  --mnc-tech-black: #111111;
+  --mnc-tech-dark: #171717;
+  --mnc-tech-white: #ffffff;
+  --mnc-tech-text: #292929;
+  --mnc-tech-muted: #737373;
+  --mnc-tech-border: #e9e9e9;
+  --mnc-tech-surface: #f6f6f6;
+}
+
+.mnc-technology-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--mnc-tech-white);
+  color: var(--mnc-tech-text);
+  font-family: inherit;
+}
+
+.mnc-tech-container {
+  width: 91%;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.mnc-tech-hero {
+  position: relative;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mnc-tech-black);
+}
+
+.mnc-tech-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: url("/images/home/elevator-poster.png");
+  background-size: cover;
+  background-position: center 48%;
+  opacity: 0.88;
+}
+
+.mnc-tech-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.98) 0%,
+      rgba(10, 10, 10, 0.94) 35%,
+      rgba(10, 10, 10, 0.65) 59%,
+      rgba(10, 10, 10, 0.12) 100%
+    );
+}
+
+.mnc-tech-hero-accent {
+  position: absolute;
+  z-index: -1;
+  top: -12%;
+  left: 53%;
+  width: 8px;
+  height: 125%;
+  background: var(--mnc-tech-orange);
+  transform: rotate(25deg);
+  transform-origin: center;
+  box-shadow: 0 0 30px rgba(255, 148, 23, 0.35);
+}
+
+.mnc-tech-hero-inner {
+  position: relative;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.mnc-tech-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 48px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mnc-tech-breadcrumb a {
+  color: var(--mnc-tech-white);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mnc-tech-breadcrumb a:hover {
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-hero-content {
+  max-width: 620px;
+}
+
+.mnc-tech-hero-content h1 {
+  margin: 20px 0 16px;
+  color: var(--mnc-tech-white);
+  font-size: clamp(42px, 5.3vw, 72px);
+  line-height: 0.99;
+  font-weight: 850;
+  letter-spacing: -2.8px;
+}
+
+.mnc-tech-hero-content h1 span {
+  display: block;
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-hero-content > p {
+  max-width: 510px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.mnc-tech-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 29px;
+}
+
+.mnc-tech-primary-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  min-height: 49px;
+  padding: 0 22px;
+  border: 1px solid var(--mnc-tech-orange);
+  border-radius: 5px;
+  background: var(--mnc-tech-orange);
+  color: var(--mnc-tech-black);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mnc-tech-primary-btn:hover {
+  background: transparent;
+  color: var(--mnc-tech-orange);
+  transform: translateY(-3px);
+}
+
+.mnc-tech-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mnc-tech-white);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.mnc-tech-text-btn:hover {
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-hero-side-label {
+  position: absolute;
+  right: 0;
+  bottom: 75px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: rotate(90deg) translateX(100%);
+  transform-origin: right bottom;
+}
+
+.mnc-tech-hero-side-label span {
+  width: 36px;
+  height: 2px;
+  background: var(--mnc-tech-orange);
+}
+
+.mnc-tech-hero-side-label p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* BENEFITS */
+
+.mnc-tech-benefits {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--mnc-tech-border);
+  background: var(--mnc-tech-white);
+}
+
+.mnc-tech-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.mnc-tech-benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 8px 22px;
+  border-right: 1px solid var(--mnc-tech-border);
+}
+
+.mnc-tech-benefit:first-child {
+  padding-left: 0;
+}
+
+.mnc-tech-benefit:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.mnc-tech-benefit-icon {
+  display: grid;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-benefit h3 {
+  margin: 0 0 5px;
+  color: var(--mnc-tech-black);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mnc-tech-benefit p {
+  margin: 0;
+  color: var(--mnc-tech-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* COMMON SECTION */
+
+.mnc-tech-section {
+  padding: 76px 0 82px;
+}
+
+.mnc-tech-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  margin-bottom: 33px;
+}
+
+.mnc-tech-heading-line {
+  flex: 0 0 48px;
+  height: 4px;
+  margin-top: 13px;
+  background: var(--mnc-tech-orange);
+}
+
+.mnc-tech-section-heading .mnc-tech-eyebrow {
+  margin-bottom: 8px;
+}
+
+.mnc-tech-section-heading h2 {
+  margin: 0;
+  color: var(--mnc-tech-black);
+  font-size: clamp(27px, 3.1vw, 39px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -1.2px;
+}
+
+.mnc-tech-section-heading h2 span {
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-section-heading > div:last-child > p {
+  max-width: 620px;
+  margin: 11px 0 0;
+  color: var(--mnc-tech-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* COMPONENT CARDS */
+
+.mnc-tech-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mnc-tech-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mnc-tech-border);
+  border-radius: 10px;
+  background: var(--mnc-tech-white);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.045);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.mnc-tech-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255, 148, 23, 0.6);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.11);
+}
+
+.mnc-tech-card-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 215px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #e9e9e9;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mnc-tech-card-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2),
+    transparent 40%,
+    rgba(0, 0, 0, 0.12)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.mnc-tech-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.mnc-tech-card:hover .mnc-tech-card-image img {
+  transform: scale(1.07);
+}
+
+.mnc-tech-card-number {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  background: rgba(17, 17, 17, 0.83);
+  color: var(--mnc-tech-orange);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mnc-tech-card-image-arrow {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--mnc-tech-orange);
+  color: var(--mnc-tech-black);
+  transition: transform 0.3s ease;
+}
+
+.mnc-tech-card:hover .mnc-tech-card-image-arrow {
+  transform: translate(3px, -3px);
+}
+
+.mnc-tech-card-content {
+  padding: 17px 17px 18px;
+}
+
+.mnc-tech-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mnc-tech-card-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--mnc-tech-black);
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-card-title h3 {
+  margin: 0 0 4px;
+  color: var(--mnc-tech-black);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mnc-tech-card-title span {
+  color: var(--mnc-tech-muted);
+  font-size: 12px;
+}
+
+.mnc-tech-card-content > p {
+  min-height: 58px;
+  margin: 15px 0 12px;
+  color: var(--mnc-tech-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.mnc-tech-card-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-height: 48px;
+  align-content: flex-start;
+}
+
+.mnc-tech-card-items span {
+  padding: 6px 8px;
+  border: 1px solid #ededed;
+  border-radius: 3px;
+  background: #f8f8f8;
+  color: #4e4e4e;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.mnc-tech-card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--mnc-tech-border);
+  background: transparent;
+  color: var(--mnc-tech-black);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mnc-tech-card-link svg {
+  color: var(--mnc-tech-orange);
+  transition: transform 0.3s ease;
+}
+
+.mnc-tech-card-link:hover {
+  color: var(--mnc-tech-orange-dark);
+}
+
+.mnc-tech-card-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* FEATURED MRL */
+
+.mnc-tech-feature {
+  padding: 75px 0;
+  background: var(--mnc-tech-surface);
+}
+
+.mnc-tech-feature-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.mnc-tech-feature-image {
+  position: relative;
+  min-height: 410px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dddddd;
+}
+
+.mnc-tech-feature-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.mnc-tech-feature-image:hover img {
+  transform: scale(1.04);
+}
+
+.mnc-tech-feature-image-label {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px 20px;
+  border-left: 4px solid var(--mnc-tech-orange);
+  background: rgba(17, 17, 17, 0.9);
+  color: var(--mnc-tech-white);
+}
+
+.mnc-tech-feature-image-label span {
+  color: var(--mnc-tech-orange);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.mnc-tech-feature-image-label strong {
+  font-size: 20px;
+}
+
+.mnc-tech-feature-content h2 {
+  margin: 17px 0;
+  color: var(--mnc-tech-black);
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.1;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+}
+
+.mnc-tech-feature-content h2 span {
+  color: var(--mnc-tech-orange-dark);
+}
+
+.mnc-tech-feature-content > p {
+  max-width: 490px;
+  margin: 0;
+  color: var(--mnc-tech-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.mnc-tech-feature-content ul {
+  display: grid;
+  gap: 14px;
+  margin: 25px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.mnc-tech-feature-content li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--mnc-tech-text);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.mnc-tech-feature-content li svg {
+  flex: 0 0 auto;
+  color: var(--mnc-tech-orange-dark);
+}
+
+/* ENQUIRY */
+
+.mnc-tech-enquiry {
+  padding: 78px 0;
+  background: var(--mnc-tech-white);
+}
+
+.mnc-tech-enquiry-box {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--mnc-tech-black);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.09);
+}
+
+.mnc-tech-enquiry-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px 45px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 17, 17, 0.98),
+      rgba(17, 17, 17, 0.92)
+    ),
+    url("/images/home/elevator-poster.png") center / cover;
+}
+
+.mnc-tech-enquiry-info::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--mnc-tech-orange);
+  content: "";
+}
+
+.mnc-tech-enquiry-info h2 {
+  margin: 19px 0 15px;
+  color: var(--mnc-tech-white);
+  font-size: clamp(30px, 3.5vw, 43px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.mnc-tech-enquiry-info h2 span {
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-enquiry-info > p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mnc-tech-enquiry-points {
+  display: grid;
+  gap: 14px;
+  margin-top: 27px;
+}
+
+.mnc-tech-enquiry-points div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mnc-tech-white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mnc-tech-enquiry-points svg {
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-enquiry-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 38px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.mnc-tech-enquiry-contact > span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.mnc-tech-enquiry-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mnc-tech-orange);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mnc-tech-enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 42px;
+  background: #ffffff;
+}
+
+.mnc-tech-form-heading {
+  margin-bottom: 4px;
+}
+
+.mnc-tech-form-heading > span {
+  color: var(--mnc-tech-orange-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.mnc-tech-form-heading h3 {
+  margin: 9px 0 5px;
+  color: var(--mnc-tech-black);
+  font-size: 25px;
+  font-weight: 850;
+}
+
+.mnc-tech-form-heading p {
+  margin: 0;
+  color: var(--mnc-tech-muted);
+  font-size: 13px;
+}
+
+.mnc-tech-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mnc-tech-form-group label {
+  color: var(--mnc-tech-text);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.mnc-tech-form-group label span {
+  color: var(--mnc-tech-orange-dark);
+}
+
+.mnc-tech-form-group input,
+.mnc-tech-form-group select,
+.mnc-tech-form-group textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #e3e3e3;
+  border-radius: 5px;
+  outline: none;
+  background: #fafafa;
+  color: var(--mnc-tech-text);
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.mnc-tech-form-group textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.mnc-tech-form-group input:focus,
+.mnc-tech-form-group select:focus,
+.mnc-tech-form-group textarea:focus {
+  border-color: var(--mnc-tech-orange);
+  background: var(--mnc-tech-white);
+  box-shadow: 0 0 0 3px rgba(255, 148, 23, 0.1);
+}
+
+.mnc-tech-form-group input::placeholder,
+.mnc-tech-form-group textarea::placeholder {
+  color: #999999;
+}
+
+.mnc-tech-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.mnc-tech-submit-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 49px;
+  margin-top: 2px;
+  padding: 0 18px;
+  border: 1px solid var(--mnc-tech-orange);
+  border-radius: 5px;
+  background: var(--mnc-tech-orange);
+  color: var(--mnc-tech-black);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.mnc-tech-submit-btn:hover {
+  background: var(--mnc-tech-black);
+  color: var(--mnc-tech-orange);
+}
+
+.mnc-tech-enquiry-form > small {
+  color: var(--mnc-tech-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* SCROLL REVEAL */
+
+.mnc-technology-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.mnc-technology-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .mnc-tech-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .mnc-tech-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+
+  .mnc-tech-benefit:nth-child(2) {
+    border-right: 0;
+  }
+
+  .mnc-tech-benefit:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .mnc-tech-feature-grid {
+    gap: 38px;
+  }
+
+  .mnc-tech-enquiry-info {
+    padding: 40px 30px;
+  }
+
+  .mnc-tech-enquiry-form {
+    padding: 35px 28px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .mnc-tech-container {
+    width: 90%;
+  }
+
+  .mnc-tech-hero {
+    min-height: 480px;
+  }
+
+  .mnc-tech-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.96),
+      rgba(10, 10, 10, 0.78)
+    );
+  }
+
+  .mnc-tech-hero-accent {
+    left: 80%;
+    opacity: 0.65;
+  }
+
+  .mnc-tech-hero-inner {
+    padding-top: 42px;
+    padding-bottom: 50px;
+  }
+
+  .mnc-tech-breadcrumb {
+    margin-bottom: 38px;
+    font-size: 12px;
+  }
+
+  .mnc-tech-hero-content h1 {
+    font-size: clamp(39px, 10vw, 57px);
+    letter-spacing: -1.8px;
+  }
+
+  .mnc-tech-hero-content > p {
+    font-size: 14px;
+  }
+
+  .mnc-tech-hero-side-label {
+    display: none;
+  }
+
+  .mnc-tech-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mnc-tech-benefits-grid {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .mnc-tech-benefit {
+    gap: 9px;
+    padding: 7px 10px;
+  }
+
+  .mnc-tech-benefit-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .mnc-tech-benefit-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mnc-tech-benefit h3 {
+    font-size: 12px;
+  }
+
+  .mnc-tech-benefit p {
+    font-size: 11px;
+  }
+
+  .mnc-tech-section {
+    padding: 55px 0;
+  }
+
+  .mnc-tech-section-heading {
+    gap: 11px;
+    margin-bottom: 25px;
+  }
+
+  .mnc-tech-heading-line {
+    flex-basis: 27px;
+    margin-top: 11px;
+  }
+
+  .mnc-tech-section-heading h2 {
+    font-size: 27px;
+  }
+
+  .mnc-tech-card-grid {
+    gap: 14px;
+  }
+
+  .mnc-tech-card-image {
+    height: 165px;
+  }
+
+  .mnc-tech-card-content {
+    padding: 13px;
+  }
+
+  .mnc-tech-card-title-row {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .mnc-tech-card-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .mnc-tech-card-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mnc-tech-card-title h3 {
+    font-size: 14px;
+  }
+
+  .mnc-tech-card-title span {
+    font-size: 11px;
+  }
+
+  .mnc-tech-card-content > p {
+    min-height: 75px;
+    font-size: 12px;
+  }
+
+  .mnc-tech-card-items span {
+    font-size: 11px;
+  }
+
+  .mnc-tech-feature {
+    padding: 55px 0;
+  }
+
+  .mnc-tech-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mnc-tech-feature-image {
+    min-height: 310px;
+  }
+
+  .mnc-tech-feature-content h2 {
+    font-size: 36px;
+  }
+
+  .mnc-tech-enquiry {
+    padding: 55px 0;
+  }
+
+  .mnc-tech-enquiry-box {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-tech-enquiry-info {
+    padding: 36px 25px;
+  }
+
+  .mnc-tech-enquiry-form {
+    padding: 28px 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .mnc-tech-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-tech-card-image {
+    height: 215px;
+  }
+
+  .mnc-tech-card-content > p {
+    min-height: auto;
+  }
+
+  .mnc-tech-card-items {
+    min-height: auto;
+  }
+
+  .mnc-tech-benefits-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mnc-tech-benefit {
+    border-right: 0;
+    padding-left: 0;
+  }
+
+  .mnc-tech-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mnc-tech-hero-content h1 {
+    font-size: 39px;
+  }
+
+  .mnc-tech-feature-image {
+    min-height: 260px;
+  }
+
+  .mnc-tech-enquiry-info h2 {
+    font-size: 32px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-technology-page *,
+  .mnc-technology-page *::before,
+  .mnc-technology-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mnc-technology-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================
+   MNC TECHNOLOGY PAGE POLISH
+========================================= */
+
+.mnc-technology-page {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.mnc-tech-container {
+  width: min(91%, 1360px);
+}
+
+/* HERO POLISH */
+
+.mnc-tech-hero {
+  min-height: 550px;
+}
+
+.mnc-tech-hero-image {
+  background-position: center;
+  transform: scale(1.015);
+}
+
+.mnc-tech-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.98) 0%,
+    rgba(10, 10, 10, 0.92) 38%,
+    rgba(10, 10, 10, 0.58) 70%,
+    rgba(10, 10, 10, 0.22) 100%
+  );
+}
+
+.mnc-tech-hero-content h1 {
+  line-height: 1.06;
+  letter-spacing: -2px;
+}
+
+.mnc-tech-hero-content > p {
+  max-width: 540px;
+}
+
+.mnc-tech-primary-btn,
+.mnc-tech-submit-btn {
+  box-shadow: 0 7px 20px rgba(255, 148, 23, 0.16);
+}
+
+.mnc-tech-primary-btn:focus-visible,
+.mnc-tech-text-btn:focus-visible,
+.mnc-tech-card-link:focus-visible,
+.mnc-tech-submit-btn:focus-visible {
+  outline: 3px solid var(--mnc-tech-orange);
+  outline-offset: 4px;
+}
+
+/* BENEFITS */
+
+.mnc-tech-benefit {
+  min-height: 68px;
+}
+
+.mnc-tech-benefit-icon {
+  border-radius: 8px;
+  background: #fff7ed;
+}
+
+/* SECTION HEADING */
+
+.mnc-tech-section {
+  padding-top: 68px;
+  padding-bottom: 72px;
+}
+
+.mnc-tech-section-heading {
+  margin-bottom: 38px;
+}
+
+.mnc-tech-section-heading h2 {
+  letter-spacing: -0.8px;
+}
+
+/* COMPONENT CARDS */
+
+.mnc-tech-card-grid {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.mnc-tech-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 9px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.055);
+}
+
+.mnc-tech-card-image {
+  aspect-ratio: 1.55 / 1;
+  height: auto;
+}
+
+.mnc-tech-card-image img {
+  object-position: center;
+}
+
+.mnc-tech-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px;
+}
+
+.mnc-tech-card-content > p {
+  min-height: 65px;
+}
+
+.mnc-tech-card-items {
+  min-height: 48px;
+}
+
+.mnc-tech-card-items span {
+  font-size: 12px;
+}
+
+.mnc-tech-card-link {
+  margin-top: auto;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+
+/* FEATURED ARCUBE */
+
+.mnc-tech-feature {
+  padding: 78px 0;
+}
+
+.mnc-tech-feature-image {
+  min-height: 430px;
+  border-radius: 9px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.09);
+}
+
+.mnc-tech-feature-content h2 {
+  letter-spacing: -1px;
+}
+
+.mnc-tech-feature-image-label span {
+  font-size: 12px;
+}
+
+/* ENQUIRY */
+
+.mnc-tech-enquiry {
+  padding: 75px 0;
+}
+
+.mnc-tech-enquiry-box {
+  border-radius: 10px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.11);
+}
+
+.mnc-tech-enquiry-form {
+  gap: 18px;
+}
+
+.mnc-tech-form-heading > span,
+.mnc-tech-enquiry-contact > span {
+  font-size: 12px;
+}
+
+.mnc-tech-enquiry-form > small {
+  font-size: 12px;
+}
+
+.mnc-tech-form-group input,
+.mnc-tech-form-group select,
+.mnc-tech-form-group textarea {
+  border-radius: 6px;
+}
+
+.mnc-tech-form-group input:hover,
+.mnc-tech-form-group select:hover,
+.mnc-tech-form-group textarea:hover {
+  border-color: #cfcfcf;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .mnc-tech-feature-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .mnc-tech-card-image {
+    aspect-ratio: 1.5 / 1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .mnc-tech-hero {
+    min-height: 470px;
+  }
+
+  .mnc-tech-hero-inner {
+    padding-top: 38px;
+    padding-bottom: 45px;
+  }
+
+  .mnc-tech-hero-content h1 {
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: -1.2px;
+  }
+
+  .mnc-tech-benefit p {
+    font-size: 12px;
+  }
+
+  .mnc-tech-section {
+    padding: 48px 0;
+  }
+
+  .mnc-tech-card-grid {
+    gap: 16px;
+  }
+
+  .mnc-tech-card-image {
+    aspect-ratio: 1.45 / 1;
+    height: auto;
+  }
+
+  .mnc-tech-card-content {
+    padding: 15px;
+  }
+
+  .mnc-tech-card-title h3 {
+    font-size: 15px;
+  }
+
+  .mnc-tech-card-title span {
+    font-size: 12px;
+  }
+
+  .mnc-tech-card-content > p {
+    min-height: 65px;
+  }
+
+  .mnc-tech-feature {
+    padding: 50px 0;
+  }
+
+  .mnc-tech-feature-image {
+    min-height: 300px;
+  }
+
+  .mnc-tech-feature-content h2 {
+    font-size: 34px;
+  }
+
+  .mnc-tech-enquiry {
+    padding: 48px 0;
+  }
+
+  .mnc-tech-enquiry-form {
+    padding: 26px 20px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .mnc-tech-card-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mnc-tech-card-image {
+    aspect-ratio: 1.6 / 1;
+  }
+
+  .mnc-tech-card-content > p {
+    min-height: auto;
+  }
+
+  .mnc-tech-card-items {
+    min-height: auto;
+  }
+
+  .mnc-tech-benefits-grid {
+    row-gap: 12px;
+  }
+
+  .mnc-tech-benefit {
+    gap: 8px;
+  }
+
+  .mnc-tech-hero-content h1 {
+    font-size: 39px;
+  }
+
+  .mnc-tech-feature-image {
+    min-height: 260px;
+  }
+
+  .mnc-tech-enquiry-info {
+    padding: 34px 22px;
+  }
+
+  .mnc-tech-enquiry-form {
+    padding: 24px 17px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .mnc-technology-page *,
+  .mnc-technology-page *::before,
+  .mnc-technology-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .mnc-technology-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

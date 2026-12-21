@@ -114,10 +114,6 @@ const ElevatorShowcase = () => {
               </button>
             </div>
 
-            <div className="showcase-bottom-note">
-              <span className="note-line"></span>
-              <span>ENGINEERED TO ELEVATE</span>
-            </div>
 
           </div>
 

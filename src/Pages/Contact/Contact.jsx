@@ -13,14 +13,19 @@ import {
   Layers,
   ChevronDown,
   Clock,
-  Building2,
   CheckCircle2,
 } from "lucide-react";
 
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 import "./Contact.css";
 
-const phoneNumber = "+917592056788";
+const phoneNumber = "+919686878652";
+const alternatePhoneNumber = "+919880600442";
+const officePhoneNumber = "+918068446667";
+
+const officeAddress =
+  "No. 774, R K Nilaya, 2nd Floor, 1st Main, 4th Cross, ITI Layout, Bengaluru 560 068";
+
 const whatsappMessage = encodeURIComponent(
   "Hello MNC ELEVATOR, I would like to discuss an elevator enquiry."
 );
@@ -40,21 +45,32 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Call Us",
-    value: "+91 75920 56788",
-    description: "Speak directly with our team",
+    value: "+91 96868 78652",
+    description: "Primary business contact",
     href: `tel:${phoneNumber}`,
+  },
+  {
+    icon: Phone,
+    title: "Alternate Number",
+    value: "+91 98806 00442",
+    description: "Reach our team on this number",
+    href: `tel:${alternatePhoneNumber}`,
   },
   {
     icon: Mail,
     title: "Email Us",
-    value: "Contact us for email details",
-    description: "Share your enquiry with our team",
+    value: "info@mncelevator.com",
+    description: "Service: service@mncelevator.com",
+    href: "mailto:info@mncelevator.com",
   },
   {
     icon: MapPin,
     title: "Visit Our Office",
-    value: "Contact us for office address",
-    description: "Confirm the location before visiting",
+    value: officeAddress,
+    description: "Bengaluru, Karnataka 560 068",
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      officeAddress
+    )}`,
   },
 ];
 
@@ -62,7 +78,7 @@ const faqs = [
   {
     question: "What can I enquire about through this contact form?",
     answer:
-      "You can enquire about new elevator projects, product details, installation, EMI options, maintenance and general support.",
+      "You can enquire about passenger lifts, home lifts, goods lifts, hospital bed lifts, hydraulic lifts, installation, modernization and service.",
   },
   {
     question: "How soon will I get a response?",
@@ -89,6 +105,7 @@ const faqs = [
 const Contact = () => {
   const pageRef = useRef(null);
   const [activeFaq, setActiveFaq] = useState(0);
+
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -96,6 +113,7 @@ const Contact = () => {
     projectType: "",
     message: "",
   });
+
   const [formStatus, setFormStatus] = useState("");
 
   useEffect(() => {
@@ -144,8 +162,25 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const enquiry = [
+      "Hello MNC ELEVATOR, I would like to submit an enquiry.",
+      "",
+      `Name: ${formData.name.trim()}`,
+      `Phone: ${formData.phone.trim()}`,
+      `Email: ${formData.email.trim() || "Not provided"}`,
+      `Project Type: ${formData.projectType}`,
+      `Message: ${formData.message.trim()}`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${phoneNumber.replace(
+      "+",
+      ""
+    )}?text=${encodeURIComponent(enquiry)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
     setFormStatus(
-      "Your details are ready. Connect this form to your email or backend API to receive enquiries."
+      "Your enquiry is ready in WhatsApp. Please review it and press Send to share it with MNC ELEVATOR."
     );
   };
 
@@ -176,7 +211,9 @@ const Contact = () => {
                 <ShieldCheck size={19} />
                 <span>Quick Response</span>
               </div>
+
               <i></i>
+
               <div>
                 <UserRound size={19} />
                 <span>Expert Guidance</span>
@@ -188,7 +225,10 @@ const Contact = () => {
                 Send An Enquiry <ArrowUpRight size={18} />
               </a>
 
-              <a href="#contact-details" className="mnc-contact-outline-btn">
+              <a
+                href="#contact-details"
+                className="mnc-contact-outline-btn"
+              >
                 Contact Details <ArrowRight size={18} />
               </a>
             </div>
@@ -244,33 +284,35 @@ const Contact = () => {
                   </>
                 );
 
-                return item.href ? (
+                return (
                   <a
                     href={item.href}
                     className="mnc-contact-info-card"
                     key={item.title}
                     style={{ "--card-index": index }}
+                    target={
+                      item.href.startsWith("https://") ? "_blank" : undefined
+                    }
+                    rel={
+                      item.href.startsWith("https://")
+                        ? "noreferrer"
+                        : undefined
+                    }
                   >
                     {content}
                   </a>
-                ) : (
-                  <div
-                    className="mnc-contact-info-card"
-                    key={item.title}
-                    style={{ "--card-index": index }}
-                  >
-                    {content}
-                  </div>
                 );
               })}
             </div>
 
             <div className="mnc-contact-working-hours">
               <Clock size={20} />
+
               <div>
                 <h4>Business Enquiries</h4>
                 <p>Connect with our team for assistance.</p>
               </div>
+
               <ArrowRight size={17} />
             </div>
           </div>
@@ -299,8 +341,10 @@ const Contact = () => {
                   <label htmlFor="contact-name">
                     Full Name <span>*</span>
                   </label>
+
                   <div className="mnc-contact-input-wrap">
                     <UserRound size={17} />
+
                     <input
                       id="contact-name"
                       name="name"
@@ -318,8 +362,10 @@ const Contact = () => {
                   <label htmlFor="contact-phone">
                     Phone Number <span>*</span>
                   </label>
+
                   <div className="mnc-contact-input-wrap">
                     <Phone size={17} />
+
                     <input
                       id="contact-phone"
                       name="phone"
@@ -328,7 +374,7 @@ const Contact = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       autoComplete="tel"
-                      pattern="[0-9+\s()-]{8,18}"
+                      pattern="[0-9+\\s()-]{8,18}"
                       title="Enter a valid phone number"
                       required
                     />
@@ -336,9 +382,13 @@ const Contact = () => {
                 </div>
 
                 <div className="mnc-contact-field">
-                  <label htmlFor="contact-email">Email Address</label>
+                  <label htmlFor="contact-email">
+                    Email Address
+                  </label>
+
                   <div className="mnc-contact-input-wrap">
                     <Mail size={17} />
+
                     <input
                       id="contact-email"
                       name="email"
@@ -355,8 +405,10 @@ const Contact = () => {
                   <label htmlFor="contact-project">
                     Project Type <span>*</span>
                   </label>
+
                   <div className="mnc-contact-input-wrap">
                     <Layers size={17} />
+
                     <select
                       id="contact-project"
                       name="projectType"
@@ -365,12 +417,14 @@ const Contact = () => {
                       required
                     >
                       <option value="">Select project type</option>
+
                       {projectTypes.map((type) => (
                         <option key={type} value={type}>
                           {type}
                         </option>
                       ))}
                     </select>
+
                     <ChevronDown size={16} />
                   </div>
                 </div>
@@ -380,6 +434,7 @@ const Contact = () => {
                 <label htmlFor="contact-message">
                   Message / Requirement <span>*</span>
                 </label>
+
                 <textarea
                   id="contact-message"
                   name="message"
@@ -428,7 +483,9 @@ const Contact = () => {
             </p>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=MNC+ELEVATOR"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                officeAddress
+              )}`}
               target="_blank"
               rel="noreferrer"
               className="mnc-contact-map-btn"
@@ -442,7 +499,9 @@ const Contact = () => {
           <div className="mnc-contact-map-frame" data-reveal>
             <iframe
               title="MNC ELEVATOR map"
-              src="https://maps.google.com/maps?q=MNC%20ELEVATOR&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                officeAddress
+              )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -473,7 +532,10 @@ const Contact = () => {
             </div>
 
             <a
-              href={`https://wa.me/${phoneNumber.replace("+", "")}?text=${whatsappMessage}`}
+              href={`https://wa.me/${phoneNumber.replace(
+                "+",
+                ""
+              )}?text=${whatsappMessage}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -495,7 +557,7 @@ const Contact = () => {
             </div>
 
             <a href={`tel:${phoneNumber}`}>
-              +91 75920 56788 <ArrowRight size={16} />
+              +91 96868 78652 <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -577,7 +639,10 @@ const Contact = () => {
 
           <div className="mnc-contact-final-actions" data-reveal>
             <a
-              href={`https://wa.me/${phoneNumber.replace("+", "")}?text=${whatsappMessage}`}
+              href={`https://wa.me/${phoneNumber.replace(
+                "+",
+                ""
+              )}?text=${whatsappMessage}`}
               target="_blank"
               rel="noreferrer"
               className="mnc-contact-btn"

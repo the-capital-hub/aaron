@@ -7,10 +7,6 @@ import {
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
-  FaLinkedinIn,
-  FaInstagram,
-  FaFacebookF,
-  FaYoutube,
   FaHome,
   FaUsers,
   FaBuilding,
@@ -23,7 +19,6 @@ import {
   FaWrench,
   FaSyncAlt,
   FaHeadset,
-  FaGlobeAsia,
   FaChevronRight,
 } from "react-icons/fa";
 import "./Footer.css";
@@ -58,27 +53,30 @@ const services = [
   { name: "Technical Support", path: "/services/technical-support", icon: FaHeadset },
 ];
 
-const cities = [
-  "Delhi", "Mumbai", "Navi Mumbai", "Thane", "Pune",
-  "Bengaluru", "Chennai", "Hyderabad", "Kolkata", "Ahmedabad",
-  "Surat", "Vadodara", "Jaipur", "Lucknow", "Chandigarh",
-  "Noida", "Gurugram", "Faridabad", "Ghaziabad", "Indore",
-  "Bhopal", "Nagpur", "Nashik", "Raipur", "Ranchi", "Patna",
-  "Bhubaneswar", "Visakhapatnam", "Vijayawada", "Coimbatore",
-  "Madurai", "Mangaluru", "Goa", "Thiruvananthapuram",
-  "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
-  "Idukki", "Ernakulam", "Kochi", "Thrissur", "Palakkad",
-  "Malappuram", "Calicut", "Kannur", "Kasaragod", "Keralam",
-];
-
 const Footer = () => {
   const year = new Date().getFullYear();
 
+  const address =
+    "No. 774, R K Nilaya, 2nd Floor, 1st Main, 4th Cross, ITI Layout, Bengaluru 560068";
+
   const mapUrl =
-    "https://www.google.com/maps/search/?api=1&query=Building+No.100+KHB+Colony+Koramangala+Bengaluru+Karnataka+560095";
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(
+      "No. 774, R K Nilaya, 2nd Floor, 1st Main, 4th Cross, ITI Layout, Bengaluru 560068"
+    );
+
+  const mapEmbedUrl =
+    "https://maps.google.com/maps?q=" +
+    encodeURIComponent(
+      "No. 774 R K Nilaya, 1st Main, 4th Cross, ITI Layout, Bengaluru 560068"
+    ) +
+    "&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
   const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -87,16 +85,13 @@ const Footer = () => {
       {/* MAIN FOOTER */}
 
       <div className="af-main">
-        <div className="af-container">
+        <div className="af-container af-main-grid">
 
           {/* BRAND */}
 
           <div className="af-brand">
             <Link to="/" className="af-logo" aria-label="MNC ELEVATOR home">
-              <img
-                src="/images/logo1.png"
-                alt="MNC ELEVATOR"
-              />
+              <img src="/images/logo1.png" alt="MNC ELEVATOR" />
             </Link>
 
             <h3 className="af-tagline">
@@ -104,26 +99,10 @@ const Footer = () => {
             </h3>
 
             <p className="af-description">
-              Discover dependable elevator solutions for residential,
-              commercial and industrial spaces. From modern home lifts
-              to passenger and goods elevators, MNC ELEVATOR focuses
-              on quality, functionality and reliable elevator services.
+              MNC ELEVATOR delivers elevator solutions for residential,
+              commercial and industrial spaces. Our focus is on quality,
+              safety, reliable installation and dependable service.
             </p>
-
-            <div className="af-socials">
-              <a href="#" aria-label="LinkedIn">
-                <FaLinkedinIn />
-              </a>
-              <a href="#" aria-label="Instagram">
-                <FaInstagram />
-              </a>
-              <a href="#" aria-label="YouTube">
-                <FaYoutube />
-              </a>
-              <a href="#" aria-label="Facebook">
-                <FaFacebookF />
-              </a>
-            </div>
           </div>
 
           {/* QUICK LINKS */}
@@ -186,49 +165,64 @@ const Footer = () => {
             <h3 className="af-office-heading">
               <FaMapMarkerAlt />
               <span>HEAD OFFICE</span>
-              <strong> BENGALURU</strong>
+              <strong>BENGALURU</strong>
             </h3>
 
             <div className="af-office-card">
+
+              {/* ADDRESS */}
 
               <div className="af-contact-row">
                 <div className="af-contact-icon">
                   <FaMapMarkerAlt />
                 </div>
 
-                <p>
-                  Building No.100, 2nd Floor, Opp. Emerald Suites,
-                  KHB Colony, 5th Block, Koramangala,
-                  Bengaluru, Karnataka - 560095
-                </p>
+                <p>{address}</p>
               </div>
+
+              {/* PHONE */}
 
               <div className="af-contact-row">
                 <div className="af-contact-icon">
                   <FaPhoneAlt />
                 </div>
 
-                <div className="af-phone-list">
-                  <a href="tel:+917592056788">+91 75920 56788</a>
-                  <span />
-                  <a href="tel:+916362034164">+91 63620 34164</a>
+                <div className="af-contact-content">
+                  <a href="tel:+919686878652">
+                    +91 96868 78652
+                  </a>
+                  <a href="tel:+919880600442">
+                    +91 98806 00442
+                  </a>
+                  <a href="tel:+918068446667">
+                    Office: +91 80 68446667
+                  </a>
                 </div>
               </div>
+
+              {/* EMAIL */}
 
               <div className="af-contact-row">
                 <div className="af-contact-icon">
                   <FaEnvelope />
                 </div>
 
-                <a href="mailto:info@aaronelevators.com">
-                  info@aaronelevators.com
-                </a>
+                <div className="af-contact-content">
+                  <a href="mailto:info@mncelevator.com">
+                    info@mncelevator.com
+                  </a>
+                  <a href="mailto:service@mncelevator.com">
+                    service@mncelevator.com
+                  </a>
+                </div>
               </div>
+
+              {/* MAP */}
 
               <div className="af-map">
                 <iframe
-                  title="MNC ELEVATOR Bengaluru Office"
-                  src="https://maps.google.com/maps?q=KHB%20Colony%205th%20Block%20Koramangala%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  title="MNC ELEVATOR Bengaluru Head Office Location"
+                  src={mapEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
@@ -249,43 +243,28 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* PAN INDIA NETWORK */}
+      {/* SOLUTIONS STRIP */}
 
       <div className="af-network">
-        <div className="af-container">
+        <div className="af-container af-network-inner">
 
-          <div className="af-network-top">
+          <div className="af-network-title">
+            <FaBuilding className="af-network-icon" />
 
-            <div className="af-network-title">
-              <FaGlobeAsia className="af-india-icon" />
-
-              <span className="af-network-divider" />
-
+            <div>
+              <span>ENGINEERED FOR EVERY SPACE</span>
               <h3>
-                PAN INDIA NETWORK &
-                <strong> REGIONAL SERVICE CENTERS</strong>
+                ELEVATOR SOLUTIONS FOR
+                <strong> EVERY NEED</strong>
               </h3>
             </div>
-
-            <div className="af-network-benefits">
-              <span><FaHeadset /> Nationwide Support</span>
-              <i />
-              <span><FaBuilding /> Reliable Service</span>
-              <i />
-              <span><FaArrowRight /> Faster Response</span>
-            </div>
-
           </div>
 
-          <div className="af-city-list">
-            {cities.map((city, index) => (
-              <React.Fragment key={city}>
-                <span>{city}</span>
-                {index !== cities.length - 1 && (
-                  <i className="af-city-separator">|</i>
-                )}
-              </React.Fragment>
-            ))}
+          <div className="af-network-benefits">
+            <span><FaHome /> Residential</span>
+            <span><FaBuilding /> Commercial</span>
+            <span><FaTools /> Industrial</span>
+            <span><FaHeadset /> Service Support</span>
           </div>
 
         </div>
@@ -297,13 +276,13 @@ const Footer = () => {
         <div className="af-container af-bottom-inner">
 
           <p>
-            © {year} The Capital Hub. All Rights Reserved.
+            © {year} MNC ELEVATOR. All Rights Reserved.
           </p>
 
           <div className="af-legal">
             <Link to="/privacy-policy">Privacy Policy</Link>
             <span />
-            <Link to="/terms-and-conditions">Terms & Conditions</Link>
+            <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <span />
             <Link to="/sitemap">Sitemap</Link>
           </div>

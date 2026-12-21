@@ -5,7 +5,6 @@
    Premium Industrial Modern
 ========================================= */
 
-
 /* 01. DESIGN TOKENS */
 
 :root {
@@ -83,7 +82,7 @@
 
   /* Layout */
   --container-width: 1200px;
-  --page-gutter: 60px;
+  --page-gutter: 48px;
   --header-height: 80px;
   --section-padding: 25px;
 
@@ -127,7 +126,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-
 /* 02. RESET */
 
 *,
@@ -166,6 +164,7 @@ body {
 
 main {
   flex: 1;
+  width: 100%;
 }
 
 button,
@@ -206,7 +205,6 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
-
 
 /* 03. TYPOGRAPHY */
 
@@ -266,7 +264,6 @@ small {
   font-size: var(--text-xs);
 }
 
-
 /* 04. LINKS */
 
 a {
@@ -283,7 +280,6 @@ a:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 4px;
 }
-
 
 /* 05. GLOBAL BUTTONS */
 
@@ -364,7 +360,6 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-
 /* 06. IMAGES AND MEDIA */
 
 img {
@@ -387,7 +382,6 @@ iframe {
   max-width: 100%;
   border: 0;
 }
-
 
 /* 07. FORMS */
 
@@ -442,7 +436,6 @@ label {
   font-weight: var(--weight-semibold);
 }
 
-
 /* 08. GLOBAL LAYOUT */
 
 .container {
@@ -482,7 +475,6 @@ label {
 .section-dark p {
   color: var(--white);
 }
-
 
 /* 09. COMMON COMPONENTS */
 
@@ -542,7 +534,6 @@ label {
   box-shadow: var(--shadow-md);
 }
 
-
 /* 10. ANIMATIONS */
 
 .fade-up {
@@ -565,7 +556,6 @@ label {
 .hover-lift:hover {
   transform: translateY(-5px);
 }
-
 
 /* 11. SCROLLBAR */
 
@@ -591,19 +581,20 @@ html {
   background: var(--orange-dark);
 }
 
-
 /* 12. RESPONSIVE DESIGN */
 
 /* Laptop */
+
 @media (max-width: 1200px) {
   :root {
-    --page-gutter: 40px;
+    --page-gutter: 36px;
     --text-hero: 52px;
     --text-4xl: 42px;
   }
 }
 
 /* Tablet */
+
 @media (max-width: 768px) {
   :root {
     --page-gutter: 28px;
@@ -616,9 +607,14 @@ html {
   .section {
     padding-block: 22px;
   }
+
+  .section-title {
+    margin-bottom: 12px;
+  }
 }
 
 /* Mobile */
+
 @media (max-width: 480px) {
   :root {
     --page-gutter: 16px;
@@ -634,9 +630,13 @@ html {
 
   .btn {
     min-height: var(--button-height);
+    padding-inline: 16px;
+  }
+
+  .section-description {
+    font-size: var(--text-sm);
   }
 }
-
 
 /* 13. REDUCED MOTION */
 

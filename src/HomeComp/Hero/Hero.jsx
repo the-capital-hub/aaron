@@ -66,10 +66,12 @@ const Hero = () => {
         <div className="aaron-hero-content">
 
           <Eyebrow>ENGINEERED TO ELEVATE</Eyebrow>
+          <h1 style={{color:"white"}}>Elevate Your Lifestyle</h1>
 
           <h1 className="aaron-hero-heading">
-            <span className="heading-first-line">
-              Elevate Your Lifestyle
+            <h2></h2>
+            <span className="heading-line">
+              
             </span>
 
             <span className="heading-second-line">

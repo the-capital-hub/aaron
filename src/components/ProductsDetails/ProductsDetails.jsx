@@ -17,7 +17,9 @@ import {
   FaHeadset,
   FaClipboardList,
   FaTools,
-  FaDownload
+  FaBolt,
+  FaBuilding,
+  FaBox,
 } from "react-icons/fa";
 
 import gsap from "gsap";
@@ -29,6 +31,8 @@ import "./ProductsDetails.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const fallbackImage = "/images/elevators/standard-ss-elevator.png";
+
 const iconMap = {
   home: FaHome,
   shield: FaShieldAlt,
@@ -36,14 +40,17 @@ const iconMap = {
   palette: FaPalette,
   settings: FaCog,
   gem: FaGem,
-  layers: FaLayerGroup
+  layers: FaLayerGroup,
+  bolt: FaBolt,
+  building: FaBuilding,
+  box: FaBox,
 };
 
 const processIcons = [
   FaHeadset,
   FaClipboardList,
   FaTools,
-  FaHeadset
+  FaHeadset,
 ];
 
 const ProductsDetails = () => {
@@ -54,7 +61,17 @@ const ProductsDetails = () => {
   const product = productsData.find((item) => item.slug === slug);
 
   useEffect(() => {
+    setActiveFaq(0);
+  }, [slug]);
+
+  useEffect(() => {
     if (!product || !rootRef.current) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion) return;
 
     const ctx = gsap.context(() => {
       const revealElements = gsap.utils.toArray(".mnc-product-reveal");
@@ -64,7 +81,7 @@ const ProductsDetails = () => {
           element,
           {
             y: 35,
-            opacity: 0
+            opacity: 0,
           },
           {
             y: 0,
@@ -74,8 +91,8 @@ const ProductsDetails = () => {
             scrollTrigger: {
               trigger: element,
               start: "top 88%",
-              once: true
-            }
+              once: true,
+            },
           }
         );
       });
@@ -84,13 +101,13 @@ const ProductsDetails = () => {
         ".mnc-product-hero-content",
         {
           x: -45,
-          opacity: 0
+          opacity: 0,
         },
         {
           x: 0,
           opacity: 1,
           duration: 1,
-          ease: "power3.out"
+          ease: "power3.out",
         }
       );
 
@@ -98,13 +115,13 @@ const ProductsDetails = () => {
         ".mnc-product-hero-image",
         {
           scale: 1.08,
-          opacity: 0.5
+          opacity: 0.5,
         },
         {
           scale: 1,
           opacity: 1,
           duration: 1.3,
-          ease: "power2.out"
+          ease: "power2.out",
         }
       );
     }, rootRef);
@@ -124,7 +141,7 @@ const ProductsDetails = () => {
     );
   }
 
-  const relatedProducts = product.relatedProducts
+  const relatedProducts = (product.relatedProducts || [])
     .map((relatedSlug) =>
       productsData.find((item) => item.slug === relatedSlug)
     )
@@ -134,14 +151,31 @@ const ProductsDetails = () => {
     setActiveFaq(activeFaq === index ? -1 : index);
   };
 
+  const handleImageError = (event) => {
+    const image = event.currentTarget;
+
+    if (image.src.includes("standard-ss-elevator.png")) return;
+
+    image.src = fallbackImage;
+  };
+
+  const features = product.features || [];
+  const applications = product.applications || [];
+  const designOptions = product.designOptions || [];
+  const process = product.process || [];
+  const faqs = product.faqs || [];
+  const heroHighlights = product.heroHighlights || [];
+  const overviewPoints = product.overviewPoints || [];
+
   return (
     <main className="mnc-product-detail" ref={rootRef}>
-
       {/* HERO SECTION */}
       <section className="mnc-product-hero">
         <div
           className="mnc-product-hero-image"
-          style={{ backgroundImage: `url("${product.heroImage}")` }}
+          style={{
+            backgroundImage: `url("${product.heroImage || fallbackImage}")`,
+          }}
         />
 
         <div className="mnc-product-hero-overlay" />
@@ -171,17 +205,20 @@ const ProductsDetails = () => {
                 Enquire Now <FaArrowRight />
               </a>
 
-              <a href="#product-overview" className="mnc-product-outline-btn">
+              <a
+                href="#product-overview"
+                className="mnc-product-outline-btn"
+              >
                 Discover More <FaArrowRight />
               </a>
             </div>
 
             <div className="mnc-product-hero-highlights">
-              {product.heroHighlights.map((item, index) => {
+              {heroHighlights.map((item, index) => {
                 const HighlightIcon = [
                   FaHome,
                   FaShieldAlt,
-                  FaGem
+                  FaGem,
                 ][index % 3];
 
                 return (
@@ -202,9 +239,13 @@ const ProductsDetails = () => {
         id="product-overview"
       >
         <div className="mnc-product-container mnc-product-overview-grid">
-
           <div className="mnc-product-overview-image mnc-product-reveal">
-            <img src={product.overviewImage} alt={product.name} />
+            <img
+              src={product.overviewImage || fallbackImage}
+              alt={product.name}
+              onError={handleImageError}
+            />
+
             <div className="mnc-product-image-caption">
               <span className="mnc-product-play">
                 <FaArrowRight />
@@ -221,7 +262,7 @@ const ProductsDetails = () => {
             <p>{product.overviewDescription}</p>
 
             <div className="mnc-product-overview-points">
-              {product.overviewPoints.map((point) => (
+              {overviewPoints.map((point) => (
                 <div className="mnc-product-check" key={point}>
                   <FaCheck />
                   <span>{point}</span>
@@ -233,15 +274,13 @@ const ProductsDetails = () => {
               Discuss Your Project <FaArrowRight />
             </a>
           </div>
-
         </div>
       </section>
 
       {/* FEATURES SECTION */}
-      {product.features.length > 0 && (
+      {features.length > 0 && (
         <section className="mnc-product-features mnc-product-section">
           <div className="mnc-product-container">
-
             <div className="mnc-product-section-heading mnc-product-reveal">
               <Eyebrow>KEY FEATURES</Eyebrow>
               <h2>{product.featuresTitle}</h2>
@@ -249,7 +288,7 @@ const ProductsDetails = () => {
             </div>
 
             <div className="mnc-product-feature-grid">
-              {product.features.map((feature, index) => {
+              {features.map((feature, index) => {
                 const FeatureIcon = iconMap[feature.icon] || FaCog;
 
                 return (
@@ -262,7 +301,7 @@ const ProductsDetails = () => {
                     </div>
 
                     <span className="mnc-product-card-number">
-                      0{index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <h3>{feature.title}</h3>
@@ -271,16 +310,14 @@ const ProductsDetails = () => {
                 );
               })}
             </div>
-
           </div>
         </section>
       )}
 
       {/* APPLICATIONS SECTION */}
-      {product.applications.length > 0 && (
+      {applications.length > 0 && (
         <section className="mnc-product-applications mnc-product-section">
           <div className="mnc-product-container mnc-product-split-heading">
-
             <div className="mnc-product-side-heading mnc-product-reveal">
               <Eyebrow>APPLICATIONS</Eyebrow>
               <h2>Where {product.name} Work Best.</h2>
@@ -291,7 +328,7 @@ const ProductsDetails = () => {
             </div>
 
             <div className="mnc-product-application-grid">
-              {product.applications.map((item, index) => {
+              {applications.map((item) => {
                 const ApplicationIcon = iconMap[item.icon] || FaHome;
 
                 return (
@@ -299,7 +336,11 @@ const ProductsDetails = () => {
                     className="mnc-product-application-card mnc-product-reveal"
                     key={item.title}
                   >
-                    <img src={item.image} alt={item.title} />
+                    <img
+                      src={item.image || fallbackImage}
+                      alt={item.title}
+                      onError={handleImageError}
+                    />
 
                     <div className="mnc-product-application-caption">
                       <ApplicationIcon />
@@ -313,101 +354,104 @@ const ProductsDetails = () => {
                 );
               })}
             </div>
-
           </div>
         </section>
       )}
 
       {/* DESIGN OPTIONS SECTION */}
-      {product.designOptions.length > 0 && (
+      {designOptions.length > 0 && (
         <section className="mnc-product-design mnc-product-section">
           <div className="mnc-product-container mnc-product-split-heading">
-
             <div className="mnc-product-side-heading mnc-product-reveal">
               <Eyebrow>DESIGN POSSIBILITIES</Eyebrow>
-              <h2>A Look That Complements Your Home.</h2>
+              <h2>Explore Available Design Options.</h2>
               <p>
-                Explore interior finish and design possibilities
+                Explore the available door, finish and interior options
                 for your elevator project.
               </p>
             </div>
 
             <div className="mnc-product-design-grid">
-              {product.designOptions.map((item) => (
+              {designOptions.map((item) => (
                 <article
                   className="mnc-product-design-card mnc-product-reveal"
                   key={item.title}
                 >
-                  <img src={item.image} alt={item.title} />
+                  <img
+                    src={item.image || fallbackImage}
+                    alt={item.title}
+                    onError={handleImageError}
+                  />
                   <h3>{item.title}</h3>
                 </article>
               ))}
             </div>
-
           </div>
         </section>
       )}
 
       {/* PROCESS SECTION */}
-      {product.process.length > 0 && (
+      {process.length > 0 && (
         <section className="mnc-product-process mnc-product-section">
           <div className="mnc-product-container">
-
             <div className="mnc-product-section-heading mnc-product-reveal">
               <Eyebrow>OUR PROCESS</Eyebrow>
               <h2>From Discussion to Your Project.</h2>
             </div>
 
             <div className="mnc-product-process-grid">
-              {product.process.map((item, index) => {
-                const ProcessIcon = processIcons[index % processIcons.length];
+              {process.map((item, index) => {
+                const ProcessIcon =
+                  processIcons[index % processIcons.length];
 
                 return (
                   <div
                     className="mnc-product-process-item mnc-product-reveal"
-                    key={item.number}
+                    key={item.number || item.title}
                   >
                     <div className="mnc-product-process-icon">
                       <ProcessIcon />
                     </div>
 
                     <div>
-                      <span>STEP {item.number}</span>
+                      <span>STEP {item.number || index + 1}</span>
                       <h3>{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
 
-                    {index !== product.process.length - 1 && (
+                    {index !== process.length - 1 && (
                       <FaArrowRight className="mnc-product-process-arrow" />
                     )}
                   </div>
                 );
               })}
             </div>
-
           </div>
         </section>
       )}
 
       {/* FAQ SECTION */}
-      {product.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <section className="mnc-product-faq mnc-product-section">
           <div className="mnc-product-container mnc-product-faq-grid">
-
             <div className="mnc-product-faq-intro mnc-product-reveal">
               <Eyebrow>COMMON QUESTIONS</Eyebrow>
               <h2>Frequently Asked Questions.</h2>
               <p>
-                Find answers to common questions about {product.name.toLowerCase()}.
+                Find answers to common questions about{" "}
+                {product.name.toLowerCase()}.
               </p>
 
-              <a href="#product-contact" className="mnc-product-outline-light">
+              <a
+                href="#product-contact"
+                className="mnc-product-outline-light"
+              >
                 Ask Our Team <FaArrowRight />
               </a>
             </div>
 
             <div className="mnc-product-faq-list mnc-product-reveal">
-              {product.faqs.map((faq, index) => (
+              {faqs.map((faq, index) => (
                 <div
                   className={`mnc-product-faq-item ${
                     activeFaq === index ? "active" : ""
@@ -444,7 +488,6 @@ const ProductsDetails = () => {
                 <FaPhoneAlt /> Get in Touch Today <FaArrowRight />
               </a>
             </div>
-
           </div>
         </section>
       )}
@@ -465,7 +508,11 @@ const ProductsDetails = () => {
                   className="mnc-product-related-card"
                   key={item.id}
                 >
-                  <img src={item.heroImage} alt={item.name} />
+                  <img
+                    src={item.heroImage || fallbackImage}
+                    alt={item.name}
+                    onError={handleImageError}
+                  />
                   <h3>{item.name}</h3>
                   <FaArrowRight />
                 </Link>
@@ -486,17 +533,17 @@ const ProductsDetails = () => {
               Your Project. Your Comfort. <span>Your Elevator.</span>
             </h2>
             <p>
-              Connect with MNC ELEVATOR to discuss your {product.name.toLowerCase()}
-              requirements and explore suitable solutions.
+              Connect with MNC ELEVATOR to discuss your{" "}
+              {product.name.toLowerCase()} requirements and explore
+              suitable solutions.
             </p>
           </div>
 
-          <a href="/contact" className="mnc-product-btn">
+          <Link to="/contact" className="mnc-product-btn">
             Get in Touch <FaArrowRight />
-          </a>
+          </Link>
         </div>
       </section>
-
     </main>
   );
 };

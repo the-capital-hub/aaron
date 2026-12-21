@@ -5,8 +5,8 @@ import "./BrandIntro.css";
 const values = [
   {
     number: "01",
-    title: "Design",
-    subtitle: "Excellence",
+    title: "Quality",
+    subtitle: "Manufacturing",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
@@ -26,8 +26,8 @@ const values = [
   },
   {
     number: "02",
-    title: "Engineering",
-    subtitle: "Precision",
+    title: "Project",
+    subtitle: "Management",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
@@ -48,8 +48,8 @@ const values = [
   },
   {
     number: "03",
-    title: "Trusted",
-    subtitle: "Performance",
+    title: "Safety",
+    subtitle: " & Reliability",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path
@@ -132,10 +132,12 @@ const BrandIntro = () => {
           </div>
 
           <p className="brand-intro-description reveal-item">
-            MNC ELEVATOR brings together thoughtful design,
-            engineering precision and modern technology to
-            deliver dependable vertical mobility solutions
-            for residential and commercial spaces.
+            MNC ELEVATOR brings together manufacturing,
+            project management, erection and commissioning
+            to deliver elevator solutions for residential,
+            commercial, hospital, educational and public
+            sector applications. Our focus remains on
+            safety, quality and dependable service.
           </p>
 
           {/* BRAND VALUES */}
@@ -208,15 +210,11 @@ const BrandIntro = () => {
 
             <div className="brand-image-caption">
               <span className="brand-caption-line" />
-
-              
             </div>
 
           </div>
 
           <div className="brand-image-outline" />
-
-          
 
         </div>
 

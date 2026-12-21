@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
@@ -11,7 +10,6 @@ import {
   FaLayerGroup,
   FaHospital,
   FaBox,
-  FaCar,
   FaBuilding,
   FaArrowRight,
   FaShieldAlt,
@@ -19,7 +17,6 @@ import {
   FaBolt,
   FaSlidersH,
   FaPhoneAlt,
-  FaUtensils,
 } from "react-icons/fa";
 
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
@@ -31,115 +28,83 @@ const fallbackImage = "/images/elevators/standard-ss-elevator.png";
 
 const products = [
   {
-    name: "Home Elevators",
+    name: "Home Lift",
     path: "/products/home-elevators",
     icon: FaHome,
     image: fallbackImage,
     tag: "Residential",
     number: "01",
     description:
-      "Comfortable elevator solutions designed for modern homes and private residences.",
+      "Lift solutions for private homes and residential spaces, planned around the building and user requirements.",
   },
   {
-    name: "Passenger Elevators",
+    name: "Passenger Lift",
     path: "/products/passenger-elevators",
     icon: FaUsers,
     image: fallbackImage,
-    tag: "Popular Choice",
+    tag: "Passenger Movement",
     number: "02",
     description:
-      "Vertical transportation solutions for residential, commercial and institutional buildings.",
+      "Passenger transportation solutions for residential, commercial and institutional buildings.",
   },
   {
-    name: "Glass Elevators",
+    name: "Glass Door",
     path: "/products/glass-elevators",
     icon: FaGlassMartiniAlt,
     image: fallbackImage,
-    tag: "Modern Design",
+    tag: "Door Collection",
     number: "03",
     description:
-      "Contemporary elevator designs that complement modern architecture.",
+      "Glass door options presented in the MNC ELEVATOR brochure for selected elevator installations.",
   },
   {
-    name: "Capsule Elevators",
-    path: "/products/capsule-elevators",
-    icon: FaLayerGroup,
-    image: fallbackImage,
-    tag: "Premium",
-    number: "04",
-    description:
-      "Panoramic elevator solutions designed for distinctive architectural spaces.",
-  },
-  {
-    name: "Hospital Elevators",
+    name: "Hospital Bed Lift",
     path: "/products/hospital-elevators",
     icon: FaHospital,
-    image: "/assets/images/specialized/mediguard-hospital-lift.webp",
+    image: fallbackImage,
     tag: "Healthcare",
-    number: "05",
+    number: "04",
     description:
-      "Elevator solutions designed for patient movement and healthcare facilities.",
+      "Lift solutions for hospital environments and the movement of patients on beds.",
   },
   {
-    name: "Goods Elevators",
+    name: "Goods Lift",
     path: "/products/goods-elevators",
     icon: FaBox,
-    image: "/assets/images/specialized/titan-freight-lift.webp",
-    tag: "Industrial",
-    number: "06",
+    image: fallbackImage,
+    tag: "0.5 to 3 Ton",
+    number: "05",
     description:
-      "Practical vertical transportation solutions for goods and industrial operations.",
+      "Machine room type goods lift with brochure listed capacity from 0.5 ton to 3 ton and speed of 1 mtr/sec.",
   },
   {
-    name: "Car Elevators",
-    path: "/products/car-elevators",
-    icon: FaCar,
-    image: "/assets/images/specialized/apex-autovault-car-lift.webp",
-    tag: "Specialized",
-    number: "07",
-    description:
-      "Specialized elevator solutions for vehicle movement in parking and commercial spaces.",
-  },
-  {
-    name: "MRL Elevators",
+    name: "MRL Lift",
     path: "/products/mrl-elevators",
     icon: FaBuilding,
     image: fallbackImage,
-    tag: "Space Efficient",
-    number: "08",
+    tag: "Machine Room Less",
+    number: "06",
     description:
-      "Machine room less elevator solutions designed for efficient building space utilization.",
+      "Machine room less elevator option included in the MNC ELEVATOR product range.",
   },
 ];
 
-const carLiftImages = [
-  {
-    name: "Apex Autovault",
-    image: "/assets/images/specialized/apex-autovault-car-lift.webp",
-  },
-  {
-    name: "Grand Autodrive",
-    image: "/assets/images/specialized/grand-autodrive-car-lift.webp",
-  },
-  {
-    name: "Phantom Stealth",
-    image: "/assets/images/specialized/phantom-stealth-car-lift.webp",
-  },
+const doorCollection = [
+  { name: "Glass Edge Door", image: fallbackImage },
+  { name: "Glass Frame Door", image: fallbackImage },
+  { name: "Telescopic Door", image: fallbackImage },
+  { name: "SS Automatic Center Opening Door", image: fallbackImage },
+  { name: "Glass Frame Half Vision Door", image: fallbackImage },
+  { name: "IFG Manual Gate", image: fallbackImage },
 ];
 
-const kitchenLiftImages = [
-  {
-    name: "Chefmaster Food Lift",
-    image: "/assets/images/specialized/chefmaster-food-lift.webp",
-  },
-  {
-    name: "CulinaryPro Kitchen Lift",
-    image: "/assets/images/specialized/culinarypro-kitchen-dumbwaiter.webp",
-  },
-  {
-    name: "Express Pantry Lift",
-    image: "/assets/images/specialized/express-pantry-kitchen-lift.webp",
-  },
+const accessoryCollection = [
+  { name: "LOP and COP", image: fallbackImage },
+  { name: "Dot Matrix Display", image: fallbackImage },
+  { name: "Touch Display", image: fallbackImage },
+  { name: "Fingerprint and RFID", image: fallbackImage },
+  { name: "Handles and Lighting", image: fallbackImage },
+  { name: "Blowers and Steel Rope", image: fallbackImage },
 ];
 
 const benefits = [
@@ -340,9 +305,8 @@ const Products = () => {
             </h1>
 
             <p>
-              Discover elevator solutions for homes, commercial
-              spaces, healthcare facilities and industrial
-              requirements.
+              Explore MNC ELEVATOR solutions for residential,
+              commercial, healthcare and other building requirements.
             </p>
 
             <div className="products-hero-points">
@@ -382,8 +346,8 @@ const Products = () => {
             </div>
 
             <p>
-              Explore our elevator categories and discover
-              solutions for different building requirements.
+              Browse the elevator products and options presented in the
+              MNC ELEVATOR brochure.
             </p>
           </div>
 
@@ -515,14 +479,14 @@ const Products = () => {
             <Eyebrow>FEATURED PRODUCT</Eyebrow>
 
             <h2>
-              Passenger
-              <span> Elevators</span>
+              Goods
+              <span> Lift</span>
             </h2>
 
             <p>
-              Designed for comfortable and convenient movement
-              across residential, commercial and institutional
-              buildings.
+              MNC ELEVATOR brochure lists a machine room type goods lift
+              with a capacity range of 0.5 ton to 3 ton and a speed of
+              1 mtr/sec.
             </p>
 
             <div className="products-featured-points">
@@ -530,37 +494,37 @@ const Products = () => {
                 <span className="featured-point-icon"><FaUsers /></span>
                 <span>
                   <strong>Capacity</strong>
-                  <small>Based on project requirements</small>
+                  <small>0.5 ton to 3 ton</small>
                 </span>
               </div>
 
               <div>
                 <span className="featured-point-icon"><FaBolt /></span>
                 <span>
-                  <strong>Drive Options</strong>
-                  <small>Configuration dependent</small>
+                  <strong>Type</strong>
+                  <small>Machine Room</small>
                 </span>
               </div>
 
               <div>
                 <span className="featured-point-icon"><FaCogs /></span>
                 <span>
-                  <strong>Interior Design</strong>
-                  <small>Multiple finish options</small>
+                  <strong>Speed</strong>
+                  <small>1 mtr/sec</small>
                 </span>
               </div>
 
               <div>
                 <span className="featured-point-icon"><FaShieldAlt /></span>
                 <span>
-                  <strong>Safety Features</strong>
-                  <small>Based on selected configuration</small>
+                  <strong>Listed Features</strong>
+                  <small>ARD, Alarm Call, Fireman Switch</small>
                 </span>
               </div>
             </div>
 
             <Link
-              to="/products/passenger-elevators"
+              to="/products/goods-elevators"
               className="products-primary-btn"
             >
               View Full Details <FaArrowRight />
@@ -569,28 +533,29 @@ const Products = () => {
         </div>
       </section>
 
-      {/* SPECIALIZED LIFTS */}
+      {/* DOORS AND ACCESSORIES */}
       <section className="specialized-lifts">
         <div className="products-container">
           <div className="specialized-section-heading">
-            <Eyebrow>SPECIALIZED SOLUTIONS</Eyebrow>
+            <Eyebrow>DOORS AND ACCESSORIES</Eyebrow>
             <h2>
-              More Solutions for
-              <span> Specialized Spaces.</span>
+              Details That Complete
+              <span> Your Lift.</span>
             </h2>
             <p>
-              Explore selected vehicle, kitchen and food lift
-              solutions from our specialized image collection.
+              Explore door designs and elevator accessories listed in the
+              MNC ELEVATOR brochure. Availability depends on the selected
+              product and project configuration.
             </p>
           </div>
 
           <div className="specialized-subheading">
-            <FaCar />
-            <h3>Car Lift Solutions</h3>
+            <FaBuilding />
+            <h3>Elevator Door Collection</h3>
           </div>
 
           <div className="specialized-lift-grid">
-            {carLiftImages.map((item, index) => (
+            {doorCollection.map((item, index) => (
               <article className="specialized-lift-card" key={item.name}>
                 <div className="specialized-lift-image">
                   <img
@@ -599,12 +564,13 @@ const Products = () => {
                     loading="lazy"
                     onError={handleImageError}
                   />
-                  <span>0{index + 1}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
+
                 <div className="specialized-lift-content">
                   <h4>{item.name}</h4>
-                  <Link to="/products/car-elevators">
-                    Explore Car Elevators <FaArrowRight />
+                  <Link to="/contact">
+                    Ask About This Option <FaArrowRight />
                   </Link>
                 </div>
               </article>
@@ -612,12 +578,12 @@ const Products = () => {
           </div>
 
           <div className="specialized-subheading kitchen-heading">
-            <FaUtensils />
-            <h3>Kitchen and Food Lifts</h3>
+            <FaSlidersH />
+            <h3>Elevator Accessories</h3>
           </div>
 
           <div className="specialized-lift-grid">
-            {kitchenLiftImages.map((item, index) => (
+            {accessoryCollection.map((item, index) => (
               <article className="specialized-lift-card" key={item.name}>
                 <div className="specialized-lift-image">
                   <img
@@ -626,12 +592,13 @@ const Products = () => {
                     loading="lazy"
                     onError={handleImageError}
                   />
-                  <span>0{index + 1}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
+
                 <div className="specialized-lift-content">
                   <h4>{item.name}</h4>
-                  <Link to="/products/goods-elevators">
-                    Explore Lift Solutions <FaArrowRight />
+                  <Link to="/contact">
+                    Ask About This Option <FaArrowRight />
                   </Link>
                 </div>
               </article>

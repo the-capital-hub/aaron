@@ -239,7 +239,7 @@ const WhyChooseUs = () => {
 
                   <div>
                     <small>THE ART OF ELEVATION</small>
-                    <h3>Elevate Your Lifestyle</h3>
+                    <h3 style={{color:"white"}}>Elevate Your Lifestyle</h3>
                   </div>
                 </div>
               </div>

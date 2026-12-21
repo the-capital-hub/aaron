@@ -23,10 +23,12 @@ import Contact from "./Pages/Contact/Contact";
 import Appointment from "./Pages/Appointment/Appointment";
 import GetQuote from "./Pages/GetQuote/GetQuote";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
-import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
+// import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
 import TermsAndConditions from "./Pages/TermsAndConditions/TermsAndConditions";
 import Sitemap from "./Pages/Sitemap/Sitemap";
 import Search from "./Pages/Search/Search";
+import TechnologyComponents from "./Pages/TechnologyComponents/TechnologyComponents";
+import Applications from "./Pages/Applications/Applications";
 
 const App = () => {
   return (
@@ -44,6 +46,14 @@ const App = () => {
 
           {/* ABOUT */}
           <Route path="/about" element={<AboutUs />} />
+          <Route
+  path="/technology-components"
+  element={
+    
+      <TechnologyComponents />
+    
+  }
+/>
 
           {/* PRODUCTS */}
           <Route path="/products" element={<Products />} />
@@ -61,6 +71,8 @@ const App = () => {
             path="/services/installation"
             element={<ServiceDetails serviceKey="installation" />}
           />
+
+          <Route path="/applications" element={<Applications />} />
 
           {/* MAINTENANCE */}
           <Route
@@ -101,8 +113,8 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/appointment" element={<Appointment />} />
           <Route path="/get-quote" element={<GetQuote />} />
-
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+{/* 
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} /> */}
           <Route
   path="/terms-and-conditions"
   element={<TermsAndConditions />}

@@ -1,11 +1,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
-
 import {
   ShieldCheck,
   Headset,
   Building2,
   Wrench,
+  ArrowUpRight,
 } from "lucide-react";
 
 import "./AboutUs.css";
@@ -14,23 +14,23 @@ import Eyebrow from "../../components/Eyebrow/Eyebrow";
 const trustFeatures = [
   {
     icon: ShieldCheck,
-    title: "Safety Conscious",
-    subtitle: "Safety remains a key consideration",
+    title: "Safety & Quality",
+    subtitle: "Safety and quality in every solution",
   },
   {
     icon: Building2,
-    title: "Residential & Commercial",
-    subtitle: "Solutions for different building needs",
+    title: "Multiple Applications",
+    subtitle: "Residential, commercial and public spaces",
   },
   {
     icon: Wrench,
-    title: "Installation & Maintenance",
-    subtitle: "Support across the elevator lifecycle",
+    title: "Project Execution",
+    subtitle: "Manufacturing, erection and commissioning",
   },
   {
     icon: Headset,
     title: "Customer Assistance",
-    subtitle: "Responsive service and guidance",
+    subtitle: "Customer guidance and project support",
   },
 ];
 
@@ -40,7 +40,6 @@ const AboutUs = () => {
 
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
     if (
@@ -58,9 +57,7 @@ const AboutUs = () => {
           observer.unobserve(entry.target);
         }
       },
-      {
-        threshold: 0.12,
-      }
+      { threshold: 0.12 }
     );
 
     observer.observe(section);
@@ -77,30 +74,41 @@ const AboutUs = () => {
     >
       <div className="about-container">
 
-        {/* COMPANY INTRODUCTION */}
+        {/* MAIN ABOUT CONTENT */}
 
         <div className="about-intro">
 
           {/* IMAGE */}
 
           <div className="about-image-column reveal-left">
-
             <div className="about-image-frame">
+
               <img
                 src="/images/elevators/standard-ss-elevator.png"
-                alt="Modern elevator interior by MNC ELEVATOR"
+                alt="Modern elevator installation by MNC ELEVATOR"
                 loading="lazy"
                 decoding="async"
               />
 
-              
+              <div className="about-image-overlay" />
 
-              
+              <div className="about-image-index">
+                <span>01</span>
+                <strong>OUR EXPERTISE</strong>
+              </div>
+
+              <div className="about-image-caption">
+                <div className="about-caption-icon">
+                  <ShieldCheck size={30} />
+                </div>
+
+                <div>
+                  <h3>Built Around Quality</h3>
+                  <p>Focused on safety and precision</p>
+                </div>
+              </div>
+
             </div>
-
-
-            
-
           </div>
 
           {/* CONTENT */}
@@ -108,7 +116,7 @@ const AboutUs = () => {
           <div className="about-content">
 
             <div className="about-eyebrow reveal-item">
-              <Eyebrow>ABOUT US</Eyebrow>
+              <Eyebrow>ABOUT MNC ELEVATOR</Eyebrow>
             </div>
 
             <h2
@@ -124,50 +132,71 @@ const AboutUs = () => {
             </div>
 
             <p className="about-description reveal-item">
-              MNC ELEVATOR focuses on providing elevator
-              solutions for residential and commercial
-              environments. Our approach considers the
-              needs of each space, with attention to
-              functionality, safety and everyday comfort.
+              MNC ELEVATOR provides elevator solutions for
+              residential, commercial, hospital, educational
+              and public sector applications. Our work brings
+              together manufacturing, project management,
+              erection and commissioning, with a strong focus
+              on safety, quality and dependable service.
             </p>
 
-            {/* COMPANY STORY */}
+            {/* APPROACH */}
 
             <div className="about-story reveal-item">
 
               <div className="about-story-heading">
+
                 <span className="about-story-number">01</span>
-                <h3>Our Approach</h3>
+
+                <span className="about-story-divider" />
+
+                <div className="about-story-title">
+                  <span>WHAT DRIVES US</span>
+                  <h3>Our Approach</h3>
+                </div>
+
               </div>
 
               <p>
-                Every building has different mobility
-                requirements. We aim to understand those
-                requirements and guide customers towards
-                suitable elevator solutions, from product
-                selection and installation planning to
-                ongoing maintenance support.
+                We understand that every building has its own
+                mobility requirements. Our approach focuses on
+                identifying suitable elevator solutions and
+                supporting projects through manufacturing,
+                project management, erection and commissioning.
+                We remain committed to quality, safety and
+                customer requirements throughout the process.
               </p>
 
             </div>
 
-            {/* COMPANY PROMISE */}
+            {/* PROMISE */}
 
             <div className="about-promise reveal-item">
-              <span className="about-promise-icon">
-                <ShieldCheck size={21} strokeWidth={1.8} />
-              </span>
+
+              <ShieldCheck
+                size={37}
+                strokeWidth={1.8}
+                className="about-promise-icon"
+              />
+
+              <span className="about-promise-divider" />
 
               <p>
-                Thoughtful solutions. Clear communication.
-                Support that puts customer needs first.
+                Safety in focus. Quality in execution.
+                Service built around customer needs.
               </p>
+
+              <ArrowUpRight
+                size={27}
+                className="about-promise-arrow"
+              />
+
             </div>
 
           </div>
         </div>
 
-        {/* TRUST AND SERVICE HIGHLIGHTS */}
+        {/* FEATURES */}
 
         <div className="about-trust-panel">
 
@@ -178,16 +207,24 @@ const AboutUs = () => {
               <div
                 className="about-trust-item"
                 key={feature.title}
-                style={{ "--item-index": index }}
               >
-                <div className="about-trust-icon">
-                  <Icon size={25} strokeWidth={1.8} />
+
+                <div className="about-trust-top">
+                  <div className="about-trust-icon">
+                    <Icon size={36} strokeWidth={1.7} />
+                  </div>
+
+                  <span className="about-trust-number">
+                    0{index + 1}
+                  </span>
                 </div>
 
-                <div className="about-trust-text">
-                  <h3>{feature.title}</h3>
-                  <p>{feature.subtitle}</p>
-                </div>
+                <h3>{feature.title}</h3>
+
+                <p>{feature.subtitle}</p>
+
+                <span className="about-trust-bottom-line" />
+
               </div>
             );
           })}

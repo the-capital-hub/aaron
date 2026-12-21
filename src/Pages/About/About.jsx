@@ -2,29 +2,24 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 import {
   FaArrowRight,
   FaBuilding,
-  FaUsers,
-  FaAward,
-  FaHardHat,
   FaLayerGroup,
+  FaTools,
   FaShieldAlt,
   FaHeadset,
-  FaBullseye,
-  FaGem,
-  FaHandshake,
-  FaCheckCircle,
-  FaLightbulb,
-  FaCogs,
-  FaClipboardCheck,
-  FaTools,
-  FaCity,
+  FaUsers,
+  FaHome,
   FaHospital,
   FaGraduationCap,
-  FaHome,
-  FaIndustry,
+  FaLandmark,
+  FaCheckCircle,
+  FaAward,
+  FaCog,
+  FaHardHat,
+  FaTruck,
+  FaArrowUp,
 } from "react-icons/fa";
 
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
@@ -32,170 +27,107 @@ import "./AboutUs.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const storyFeatures = [
-  {
-    icon: FaHardHat,
-    title: "Expertise & Experience",
-    description:
-      "A professional approach to elevator planning, installation and service.",
-  },
-  {
-    icon: FaLayerGroup,
-    title: "Complete Solutions",
-    description:
-      "Support across consultation, design, installation and maintenance.",
-  },
-  {
-    icon: FaShieldAlt,
-    title: "Safety Conscious",
-    description:
-      "Attention to safety considerations at every stage of a project.",
-  },
-  {
-    icon: FaHeadset,
-    title: "Customer Support",
-    description:
-      "Responsive assistance and support built around customer requirements.",
-  },
+const capabilities = [
+  { icon: FaBuilding, title: "Elevator", sub: "Manufacturing" },
+  { icon: FaLayerGroup, title: "Project", sub: "Management" },
+  { icon: FaTools, title: "Erection &", sub: "Commissioning" },
+  { icon: FaShieldAlt, title: "Quality &", sub: "Safety" },
+  { icon: FaHeadset, title: "Service", sub: "Support" },
 ];
 
-const foundationItems = [
+const solutions = [
   {
-    icon: FaBullseye,
-    title: "Our Vision",
-    description:
-      "To contribute to better vertical mobility through innovation, reliability and thoughtful engineering.",
+    title: "Passenger Lift",
+    image: "/images/elevators/standard-ss-elevator.png",
+    icon: FaUsers,
   },
   {
-    icon: FaLightbulb,
-    title: "Our Mission",
-    description:
-      "To provide modern elevator solutions designed around the needs of people and buildings.",
+    title: "Home Lift",
+    image: "/images/elevators/home-lift.png",
+    icon: FaHome,
   },
   {
-    icon: FaGem,
-    title: "Our Values",
-    description:
-      "Quality, safety, integrity, innovation and customer satisfaction guide our approach.",
+    title: "Goods Lift",
+    image: "/images/elevators/goods-lift.png",
+    icon: FaTruck,
   },
   {
-    icon: FaHandshake,
-    title: "Our Commitment",
-    description:
-      "To focus on dependable products, responsible execution and long term customer support.",
+    title: "Hospital Bed Lift",
+    image: "/images/elevators/hospital-bed-lift.png",
+    icon: FaHospital,
   },
 ];
 
 const reasons = [
-  "Solutions planned around individual project requirements",
-  "Modern elevator technology and thoughtful design",
-  "Attention to installation quality and safety",
-  "Maintenance and service support",
-  "Focus on dependable long term performance",
+  "Vast technical knowledge in elevator manufacturing",
+  "Experience in elevator project management",
+  "Execution from manufacturing to commissioning",
+  "Focus on equipment quality and workmanship",
+  "Concern for safety and services towards clients",
 ];
 
 const industries = [
   {
-    icon: FaHome,
     title: "Residential",
-    subtitle: "Homes & Villas",
+    sub: "Apartments & Houses",
     image: "/images/projects/skywood-residences.webp",
+    icon: FaHome,
   },
   {
-    icon: FaBuilding,
     title: "Commercial",
-    subtitle: "Business Spaces",
+    sub: "Commercial Spaces",
     image: "/images/projects/vertex-business-park.webp",
-  },
-  {
-    icon: FaHospital,
-    title: "Healthcare",
-    subtitle: "Hospitals & Clinics",
-    image: "/images/projects/city-care-hospital.webp",
-  },
-  {
-    icon: FaGraduationCap,
-    title: "Education",
-    subtitle: "Schools & Institutions",
-    image: "/images/projects/maple-heights.webp",
-  },
-  {
-    icon: FaCity,
-    title: "Infrastructure",
-    subtitle: "Residential Developments",
-    image: "/images/projects/central-avenue-mall.webp",
-  },
-  {
-    icon: FaIndustry,
-    title: "Industrial",
-    subtitle: "Industrial Facilities",
-    image: "/images/projects/rivon-industrial.webp",
-  },
-];
-
-const journeyItems = [
-  {
-    number: "01",
-    icon: FaLightbulb,
-    title: "The Vision",
-    description:
-      "A commitment to developing practical and dependable elevator solutions.",
-  },
-  {
-    number: "02",
-    icon: FaUsers,
-    title: "Building Expertise",
-    description:
-      "Strengthening technical capabilities and customer focused processes.",
-  },
-  {
-    number: "03",
-    icon: FaCogs,
-    title: "Expanding Solutions",
-    description:
-      "Addressing different building requirements with suitable elevator options.",
-  },
-  {
-    number: "04",
     icon: FaBuilding,
-    title: "Project Development",
-    description:
-      "Working towards better mobility across diverse building environments.",
   },
   {
-    number: "05",
-    icon: FaAward,
-    title: "Moving Forward",
-    description:
-      "Continuing to focus on quality, innovation and lasting relationships.",
+    title: "Hospitals",
+    sub: "Healthcare Buildings",
+    image: "/images/projects/city-care-hospital.webp",
+    icon: FaHospital,
+  },
+  {
+    title: "Educational",
+    sub: "Educational Institutions",
+    image: "/images/projects/maple-heights.webp",
+    icon: FaGraduationCap,
+  },
+  {
+    title: "Public Sector",
+    sub: "Public Sector Undertakings",
+    image: "/images/projects/central-avenue-mall.webp",
+    icon: FaLandmark,
   },
 ];
 
-const qualityFeatures = [
+const quality = [
   {
     icon: FaAward,
-    title: "Quality Components",
-    description:
-      "A focus on suitable components and carefully selected materials.",
+    title: "Equipment Quality",
+    description: "Concern for the quality of elevator equipment.",
   },
   {
     icon: FaShieldAlt,
-    title: "Safety First",
-    description:
-      "Safety conscious planning and attention to secure operation.",
+    title: "Safety",
+    description: "Safety remains an important priority.",
   },
   {
-    icon: FaClipboardCheck,
-    title: "Quality Checks",
-    description:
-      "Attention to inspection and quality checks throughout the process.",
+    icon: FaCog,
+    title: "Workmanship",
+    description: "Attention to workmanship and project execution.",
   },
   {
-    icon: FaTools,
-    title: "Ongoing Support",
-    description:
-      "Maintenance guidance and assistance for long term operation.",
+    icon: FaHeadset,
+    title: "Client Services",
+    description: "A focus on services towards our clients.",
   },
+];
+
+const partners = [
+  "ARKEL",
+  "MONTEFERRO",
+  "MONADRIVE",
+  "TORINDRIVE",
+  "MONTANARI GROUP",
 ];
 
 const AboutUs = () => {
@@ -203,135 +135,42 @@ const AboutUs = () => {
 
   useEffect(() => {
     const page = pageRef.current;
-
     if (!page) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reduceMotion) {
-      page.querySelectorAll(".about-animate").forEach((element) => {
-        element.classList.add("about-animated");
-      });
-      return;
-    }
-
     const ctx = gsap.context(() => {
-      // Hero entrance
-      const heroTimeline = gsap.timeline({
-        defaults: { ease: "power3.out" },
+      gsap.from(".about-hero-content > *", {
+        y: 25,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power3.out",
       });
 
-      heroTimeline
-        .from(".about-hero-image img", {
-          scale: 1.14,
-          duration: 1.5,
-        })
-        .from(
-          ".about-breadcrumb, .about-hero-content .about-eyebrow",
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.12,
-          },
-          "-=1"
-        )
-        .from(
-          ".about-hero-content h1, .about-hero-description",
-          {
-            y: 35,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.15,
-          },
-          "-=0.55"
-        )
-        .from(
-          ".about-hero-highlight",
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.13,
-          },
-          "-=0.4"
-        );
-
-      // Reveal individual sections
-      const revealGroups = [
-        ".about-story-image",
-        ".about-story-content",
-        ".about-story-feature",
-        ".about-foundation-card",
-        ".about-choose-image",
-        ".about-choose-content",
-        ".about-industry-card",
-        ".about-journey-heading",
-        ".about-timeline-item",
-        ".about-quality-image",
-        ".about-quality-content",
-        ".about-quality-feature",
-        ".about-final-content",
-      ];
-
-      revealGroups.forEach((selector) => {
-        gsap.from(selector, {
-          y: 35,
+      gsap.utils.toArray(".about-reveal").forEach((item) => {
+        gsap.from(item, {
+          y: 28,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: selector,
+            trigger: item,
             start: "top 88%",
             once: true,
           },
         });
       });
 
-      // Image reveal
-      gsap.utils.toArray(".about-image-frame").forEach((frame) => {
-        const image = frame.querySelector("img");
-
-        if (!image) return;
-
-        gsap.from(image, {
-          scale: 1.15,
-          duration: 1.15,
+      gsap.utils.toArray(".about-image-frame img").forEach((img) => {
+        gsap.from(img, {
+          scale: 1.1,
+          duration: 1.1,
           ease: "power2.out",
           scrollTrigger: {
-            trigger: frame,
-            start: "top 85%",
+            trigger: img,
+            start: "top 88%",
             once: true,
           },
         });
-      });
-
-      // Timeline line animation
-      gsap.from(".about-timeline-line", {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 1.5,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".about-timeline",
-          start: "top 80%",
-          once: true,
-        },
-      });
-
-      // Final CTA image movement
-      gsap.from(".about-final-image img", {
-        scale: 1.12,
-        duration: 1.5,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".about-final-cta",
-          start: "top 90%",
-          once: true,
-        },
       });
     }, page);
 
@@ -340,18 +179,12 @@ const AboutUs = () => {
 
   return (
     <main className="mnc-about" ref={pageRef}>
-
       {/* HERO */}
       <section className="about-hero">
-        <div className="about-hero-image" aria-hidden="true">
-          <img
-            src="/images/home/elevator-poster.png"
-            alt=""
-            fetchPriority="high"
-          />
+        <div className="about-hero-image">
+          <img src="/images/home/elevator-poster.png" alt="MNC Elevator" />
         </div>
-
-        <div className="about-hero-shade" aria-hidden="true" />
+        <div className="about-hero-shade" />
 
         <div className="about-container about-hero-container">
           <div className="about-hero-content">
@@ -361,144 +194,92 @@ const AboutUs = () => {
               <span>About Us</span>
             </div>
 
-            <div className="about-eyebrow">
-              <Eyebrow>GET TO KNOW US</Eyebrow>
-            </div>
+            <Eyebrow>ABOUT US</Eyebrow>
 
             <h1>
-              About <span>MNC ELEVATOR</span>
+              ABOUT MNC <span>ELEVATOR</span>
             </h1>
 
-            <p className="about-hero-description">
-              Elevating everyday experiences through thoughtfully
-              designed elevator solutions that bring together
-              engineering, safety and modern vertical mobility.
+            <p>
+              MNC ELEVATOR has enormous experience and vast technical
+              knowledge in all aspects of elevator manufacturing and
+              project management, ensuring execution from manufacturing
+              to project erection and commissioning.
             </p>
-
-            <div className="about-hero-highlights">
-              <div className="about-hero-highlight">
-                <FaBuilding />
-                <div>
-                  <strong>Residential</strong>
-                  <span>Elevator Solutions</span>
-                </div>
-              </div>
-
-              <div className="about-hero-highlight">
-                <FaUsers />
-                <div>
-                  <strong>Customer First</strong>
-                  <span>Project Approach</span>
-                </div>
-              </div>
-
-              <div className="about-hero-highlight">
-                <div>
-                  <strong>Quality Focus</strong>
-                  <span>Engineering Approach</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
-
-        
       </section>
 
-      {/* OUR STORY */}
-      <section className="about-story about-section">
-        <div className="about-container about-story-grid">
-
-          <div className="about-story-image about-image-frame">
+      {/* DIRECTOR AND COMPANY INTRODUCTION */}
+      <section className="about-intro about-container">
+        <div className="about-director-card about-reveal">
+          <div className="about-director-photo">
             <img
-              src="/images/elevators/standard-ss-elevator.png"
-              alt="Modern elevator interior"
-              loading="lazy"
-              decoding="async"
+              src="/images/mnc.png"
+              alt="Mr. Chandrashekhara MN"
             />
-            <span className="about-image-accent" />
           </div>
-
-          <div className="about-story-content">
-            <Eyebrow>OUR STORY</Eyebrow>
-
-            <h2>
-              Elevating Spaces
-              <span> with Engineering Excellence</span>
-            </h2>
-
-            <p>
-              MNC ELEVATOR is focused on providing practical,
-              dependable and modern elevator solutions for
-              different types of buildings.
-            </p>
-
-            <p>
-              From residential spaces to commercial and
-              institutional environments, every project deserves
-              careful planning, suitable technology and attention
-              to the needs of the people who use it.
-            </p>
-
-            <p>
-              Our approach brings together thoughtful design,
-              installation, quality focused execution and
-              customer support to create better vertical
-              mobility experiences.
-            </p>
-
-            <a href="/products" className="about-primary-btn">
-              Explore Our Solutions
-              <FaArrowRight />
-            </a>
+          <div className="about-director-name">
+            <strong>MR. CHANDRASHEKHARA MN</strong>
+            <span>DIRECTOR</span>
           </div>
+        </div>
 
-          <div className="about-story-features">
-            {storyFeatures.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <article className="about-story-feature" key={item.title}>
-                  <div className="about-feature-icon">
-                    <Icon />
-                  </div>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                </article>
-              );
-            })}
+        <div className="about-director-message about-reveal">
+          <Eyebrow>DIRECTOR’S MESSAGE</Eyebrow>
+          <div className="about-quote">
+            <span className="about-quote-mark">“</span>
+            <p>
+              We’re doing something different, and we'd like to explain
+              how. Our journey in elevators now reaches records in
+              number around India, and more people than we expected
+              have supported our elevators. We continue to face
+              challenges, but we haven’t compromised on quality and
+              service. We want MNC ELEVATOR to remain accessible to
+              all, regardless of where they live or what they can afford.
+            </p>
+            <span className="about-quote-end">”</span>
           </div>
+        </div>
 
+        <div className="about-company-content about-reveal">
+          <Eyebrow>A COMMITMENT TO QUALITY AND SERVICE</Eyebrow>
+          <p>
+            MNC ELEVATOR has enormous experience and vast technical
+            knowledge in all aspects of elevator manufacturing and
+            project management. This has ensured execution from
+            manufacturing, project erection and commissioning.
+          </p>
+          <p>
+            We have completed numerous installations in residential
+            apartments and houses, commercial spaces, hospitals,
+            educational institutions and public sector undertakings.
+            We are concerned about the safety, quality of equipment,
+            workmanship and services towards our clients.
+          </p>
         </div>
       </section>
 
-      {/* FOUNDATION */}
-      <section className="about-foundation">
-        <div className="about-container">
-          <div className="about-foundation-heading">
-            <Eyebrow>WHAT DEFINES US</Eyebrow>
-            <h2>
-              The Foundation of
-              <span> Everything We Do</span>
-            </h2>
+      {/* CAPABILITIES */}
+      <section className="about-capabilities">
+        <div className="about-container about-capabilities-layout">
+          <div className="about-side-heading">
+            <Eyebrow>OUR CORE</Eyebrow>
+            <h2>CAPABILITIES</h2>
+            <p>
+              End to end elevator solutions with a focus on quality,
+              safety and reliable execution.
+            </p>
           </div>
 
-          <div className="about-foundation-grid">
-            {foundationItems.map((item) => {
+          <div className="about-capabilities-grid">
+            {capabilities.map((item) => {
               const Icon = item.icon;
-
               return (
-                <article
-                  className="about-foundation-card"
-                  key={item.title}
-                >
-                  <div className="about-foundation-icon">
-                    <Icon />
-                  </div>
+                <article className="about-capability-card about-reveal" key={item.title}>
+                  <Icon />
                   <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+                  <h3>{item.sub}</h3>
                 </article>
               );
             })}
@@ -506,190 +287,99 @@ const AboutUs = () => {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="about-choose about-section">
-        <div className="about-container about-choose-grid">
+      {/* ELEVATOR SOLUTIONS */}
+      <section className="about-solutions about-container">
+        <div className="about-side-heading">
+          <Eyebrow>OUR ELEVATOR</Eyebrow>
+          <h2>SOLUTIONS</h2>
+          <p>
+            A wide range of elevator solutions for different
+            building requirements.
+          </p>
+        </div>
 
-          <div className="about-choose-image about-image-frame">
-            <img
-              src="/images/elevators/standard-ss-elevator.png"
-              alt="Premium elevator installation"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="about-image-accent" />
+        <div className="about-solutions-grid">
+          {solutions.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a className="about-solution-card about-reveal" href="/products" key={item.title}>
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <div className="about-solution-caption">
+                  <Icon />
+                  <h3>{item.title}</h3>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* WHY MNC */}
+      <section className="about-why">
+        <div className="about-container about-why-layout">
+          <div className="about-why-heading">
+            <Eyebrow>WHY MNC</Eyebrow>
+            <h2>ELEVATOR</h2>
           </div>
-
-          <div className="about-choose-content">
-            <Eyebrow>WHY CHOOSE MNC ELEVATOR</Eyebrow>
-
-            <h2>
-              A Partner You Can
-              <span> Rely On</span>
-            </h2>
-
-            <p>
-              We combine engineering knowledge, suitable
-              products and responsive service to develop elevator
-              solutions around the unique requirements of every
-              project.
-            </p>
-
-            <ul className="about-reasons">
-              {reasons.map((reason) => (
-                <li key={reason}>
-                  <FaCheckCircle />
-                  <span>{reason}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a href="/services" className="about-text-link">
-              Discover Our Services
-              <FaArrowRight />
-            </a>
+          <div className="about-reasons-grid">
+            {reasons.map((reason) => (
+              <div className="about-reason about-reveal" key={reason}>
+                <FaCheckCircle />
+                <span>{reason}</span>
+              </div>
+            ))}
           </div>
-
         </div>
       </section>
 
       {/* INDUSTRIES */}
-      <section className="about-industries about-section">
-        <div className="about-container">
-          <div className="about-section-heading">
-            <div>
-              <Eyebrow>INDUSTRIES WE SERVE</Eyebrow>
-              <h2>
-                Solutions for
-                <span> Every Environment</span>
-              </h2>
-            </div>
-            <p>
-              Different spaces have different mobility needs.
-              We focus on understanding those requirements
-              before recommending a solution.
-            </p>
-          </div>
-
-          <div className="about-industries-grid">
-            {industries.map((industry) => {
-              const Icon = industry.icon;
-
-              return (
-                <article
-                  className="about-industry-card"
-                  key={industry.title}
-                >
-                  <img
-                    src={industry.image}
-                    alt={`${industry.title} environment`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-
-                  <div className="about-industry-overlay">
-                    <Icon />
-                    <h3>{industry.title}</h3>
-                    <span>{industry.subtitle}</span>
-                  </div>
-
-                  <span className="about-industry-arrow">
-                    <FaArrowRight />
-                  </span>
-                </article>
-              );
-            })}
-          </div>
+      <section className="about-industries about-container">
+        <div className="about-side-heading">
+          <Eyebrow>INDUSTRIES</Eyebrow>
+          <h2>WE SERVE</h2>
+          <p>
+            MNC ELEVATOR has completed installations across
+            different sectors.
+          </p>
         </div>
-      </section>
 
-      {/* JOURNEY */}
-      <section className="about-journey about-section">
-        <div className="about-container">
-          <div className="about-journey-heading">
-            <div>
-              <Eyebrow>OUR JOURNEY</Eyebrow>
-              <h2>
-                Moving Forward
-                <span> with Purpose</span>
-              </h2>
-            </div>
-
-            <p>
-              Every project is an opportunity to learn, improve
-              and deliver better vertical mobility solutions.
-              Our journey is guided by continuous improvement
-              and customer focused thinking.
-            </p>
-          </div>
-
-          <div className="about-timeline">
-            <span className="about-timeline-line" />
-
-            {journeyItems.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <article
-                  className="about-timeline-item"
-                  key={item.number}
-                >
-                  <div className="about-timeline-icon">
-                    <Icon />
+        <div className="about-industries-grid">
+          {industries.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article className="about-industry-card about-reveal" key={item.title}>
+                <img src={item.image} alt={item.title} loading="lazy" />
+                <div className="about-industry-overlay">
+                  <Icon />
+                  <div>
+                    <h3>{item.title}</h3>
+                    <span>{item.sub}</span>
                   </div>
-
-                  <span className="about-timeline-number">
-                    {item.number}
-                  </span>
-
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* QUALITY */}
-      <section className="about-quality about-section">
-        <div className="about-container about-quality-grid">
-
-          <div className="about-quality-image about-image-frame">
-            <img
-              src="/images/elevators/standard-ss-elevator.png"
-              alt="Elevator engineering and quality"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="about-image-accent" />
-          </div>
-
-          <div className="about-quality-content">
-            <Eyebrow>QUALITY & SAFETY</Eyebrow>
-
-            <h2>
-              Built on Quality,
-              <span> Driven by Safety</span>
-            </h2>
-
+      <section className="about-quality-section">
+        <div className="about-container about-quality-layout">
+          <div className="about-side-heading">
+            <Eyebrow>QUALITY, SAFETY</Eyebrow>
+            <h2>& SERVICE</h2>
             <p>
-              Every elevator solution requires careful planning,
-              suitable components and responsible execution.
-              We place importance on quality checks, safety
-              considerations and dependable performance.
+              We are very concerned about the safety, quality of
+              equipment, workmanship and services towards our clients.
             </p>
           </div>
 
-          <div className="about-quality-features">
-            {qualityFeatures.map((item) => {
+          <div className="about-quality-grid">
+            {quality.map((item) => {
               const Icon = item.icon;
-
               return (
-                <article className="about-quality-feature" key={item.title}>
-                  <div className="about-quality-icon">
-                    <Icon />
-                  </div>
+                <article className="about-quality-card about-reveal" key={item.title}>
+                  <Icon />
                   <div>
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
@@ -698,48 +388,46 @@ const AboutUs = () => {
               );
             })}
           </div>
-
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="about-final-cta">
-        <div className="about-final-image" aria-hidden="true">
-          <img
-            src="/images/home/elevator-poster.png"
-            alt=""
-            loading="lazy"
-          />
+      {/* GLOBAL PARTNERS */}
+      <section className="about-partners">
+        <div className="about-container about-partners-layout">
+          <div className="about-partners-heading">
+            <Eyebrow>GLOBAL</Eyebrow>
+            <h2>TECHNOLOGY PARTNERS</h2>
+          </div>
+          <div className="about-partners-list">
+            {partners.map((partner) => (
+              <div className="about-partner-item" key={partner}>
+                {partner}
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
 
+      {/* CTA */}
+      <section className="about-final-cta">
+        <div className="about-final-image">
+          <img src="/images/home/elevator-poster.png" alt="" loading="lazy" />
+        </div>
         <div className="about-final-overlay" />
 
-        <div className="about-final-content">
-          <div className="about-final-brand">
-            <img
-              src="/images/logo1.png"
-              alt="MNC ELEVATOR"
-              loading="lazy"
-            />
-          </div>
-
+        <div className="about-container about-final-content">
           <div className="about-final-copy">
-            <h2>
-              Let's Build Better
-              <span> Vertical Mobility Solutions.</span>
-            </h2>
+            <h2>We’re Available for Everyone</h2>
             <p>
-              Discuss your next elevator project with our team.
+              Get in touch with MNC ELEVATOR for your elevator
+              requirements, from planning to commissioning.
             </p>
           </div>
-
           <a href="/contact" className="about-primary-btn">
-            Talk to Our Team
-            <FaArrowRight />
+            CONTACT US <FaArrowRight />
           </a>
         </div>
       </section>
-
     </main>
   );
 };
