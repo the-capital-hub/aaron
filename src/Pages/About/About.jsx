@@ -382,7 +382,7 @@ const AboutUs = () => {
         <div className="about-container about-quality-layout">
           <div className="about-side-heading">
             <Eyebrow>QUALITY, SAFETY</Eyebrow>
-            <h2>& SERVICE</h2>
+            <h2>SERVICE</h2>
             <p>
               We are very concerned about the safety, quality of
               equipment, workmanship and services towards our clients.
