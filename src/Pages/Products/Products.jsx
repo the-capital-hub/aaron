@@ -450,8 +450,8 @@ const Products = () => {
                       onError={handleImageError}
                     />
 
-                    <span className="product-card-tag">
-                      {product.tag}
+                    <span className="product-card-tag" style={{color:"white"}}>
+                      {}
                     </span>
 
                     <span className="product-card-icon">

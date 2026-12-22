@@ -344,7 +344,7 @@ const ProductsDetails = () => {
 
                     <div className="mnc-product-application-caption">
                       <ApplicationIcon />
-                      <h3>{item.title}</h3>
+                      <h3 style={{color:"white"}}>{item.title}</h3>
                     </div>
 
                     <div className="mnc-product-application-description">
