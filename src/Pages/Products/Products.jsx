@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
@@ -24,14 +25,18 @@ import "./Products.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const fallbackImage = "/images/elevators/standard-ss-elevator.png";
+// IMAGE PATHS
+const IMAGE_BASE = "/assets/images";
 
+const fallbackImage = `${IMAGE_BASE}/01-main-product-images/elevators/standard-ss-elevator.png`;
+
+// MAIN PRODUCTS
 const products = [
   {
     name: "Home Lift",
     path: "/products/home-elevators",
     icon: FaHome,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/02-overview-images/home-elevator-overview.webp`,
     tag: "Residential",
     number: "01",
     description:
@@ -41,7 +46,7 @@ const products = [
     name: "Passenger Lift",
     path: "/products/passenger-elevators",
     icon: FaUsers,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/01-main-product-images/specialized/passenger-elevator.webp`,
     tag: "Passenger Movement",
     number: "02",
     description:
@@ -51,7 +56,7 @@ const products = [
     name: "Glass Door",
     path: "/products/glass-elevators",
     icon: FaGlassMartiniAlt,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/01-main-product-images/specialized/glass-elevator.webp`,
     tag: "Door Collection",
     number: "03",
     description:
@@ -61,7 +66,7 @@ const products = [
     name: "Hospital Bed Lift",
     path: "/products/hospital-elevators",
     icon: FaHospital,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/01-main-product-images/specialized/mediguard-hospital-lift.webp`,
     tag: "Healthcare",
     number: "04",
     description:
@@ -71,7 +76,7 @@ const products = [
     name: "Goods Lift",
     path: "/products/goods-elevators",
     icon: FaBox,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/01-main-product-images/specialized/titan-freight-lift.webp`,
     tag: "0.5 to 3 Ton",
     number: "05",
     description:
@@ -81,7 +86,7 @@ const products = [
     name: "MRL Lift",
     path: "/products/mrl-elevators",
     icon: FaBuilding,
-    image: fallbackImage,
+    image: `${IMAGE_BASE}/01-main-product-images/specialized/mrl-elevator.webp`,
     tag: "Machine Room Less",
     number: "06",
     description:
@@ -89,24 +94,63 @@ const products = [
   },
 ];
 
+// DOOR COLLECTION
 const doorCollection = [
-  { name: "Glass Edge Door", image: fallbackImage },
-  { name: "Glass Frame Door", image: fallbackImage },
-  { name: "Telescopic Door", image: fallbackImage },
-  { name: "SS Automatic Center Opening Door", image: fallbackImage },
-  { name: "Glass Frame Half Vision Door", image: fallbackImage },
-  { name: "IFG Manual Gate", image: fallbackImage },
+  {
+    name: "Glass Edge Door",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/glass-edge-door.webp`,
+  },
+  {
+    name: "Glass Frame Door",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/glass-frame-door.webp`,
+  },
+  {
+    name: "Telescopic Door",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/telescopic-door.webp`,
+  },
+  {
+    name: "SS Automatic Center Opening Door",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/ss-automatic-center-opening-door.webp`,
+  },
+  {
+    name: "Glass Frame Half Vision Door",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/glass-frame-half-vision-door.webp`,
+  },
+  {
+    name: "IFG Manual Gate",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/ifg-manual-gate.webp`,
+  },
 ];
 
+// ACCESSORY COLLECTION
 const accessoryCollection = [
-  { name: "LOP and COP", image: fallbackImage },
-  { name: "Dot Matrix Display", image: fallbackImage },
-  { name: "Touch Display", image: fallbackImage },
-  { name: "Fingerprint and RFID", image: fallbackImage },
-  { name: "Handles and Lighting", image: fallbackImage },
-  { name: "Blowers and Steel Rope", image: fallbackImage },
+  {
+    name: "LOP and COP",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/lop-cop-control-panel.webp`,
+  },
+  {
+    name: "Dot Matrix Display",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/dot-matrix-floor-display.webp`,
+  },
+  {
+    name: "Touch Display",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/touch-display-and-cabin-lighting.webp`,
+  },
+  {
+    name: "Fingerprint and RFID",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/fingerprint-rfid-access-control.webp`,
+  },
+  {
+    name: "Handles and Lighting",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/stainless-steel-handrail.webp`,
+  },
+  {
+    name: "Blowers and Steel Rope",
+    image: `${IMAGE_BASE}/05-doors-and-accessories/blower-ventilation-and-cabin-lighting.webp`,
+  },
 ];
 
+// BENEFITS
 const benefits = [
   {
     icon: FaShieldAlt,
@@ -132,6 +176,7 @@ const benefits = [
 
 const Products = () => {
   const pageRef = useRef(null);
+
   const [activeCategory, setActiveCategory] = useState("All Products");
 
   const categories = [
@@ -150,8 +195,10 @@ const Products = () => {
     );
   }, [activeCategory]);
 
+  // GSAP PAGE ANIMATIONS
   useEffect(() => {
     const page = pageRef.current;
+
     if (!page) return;
 
     const reduceMotion = window.matchMedia(
@@ -250,6 +297,7 @@ const Products = () => {
     return () => ctx.revert();
   }, []);
 
+  // PRODUCT FILTER ANIMATION
   useEffect(() => {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -258,6 +306,7 @@ const Products = () => {
     if (reduceMotion) return;
 
     const cards = pageRef.current?.querySelectorAll(".product-card");
+
     if (!cards?.length) return;
 
     gsap.fromTo(
@@ -274,11 +323,13 @@ const Products = () => {
     );
   }, [activeCategory]);
 
+  // IMAGE FALLBACK
   const handleImageError = (event) => {
     const image = event.currentTarget;
 
-    if (image.src.includes("standard-ss-elevator.png")) return;
+    if (image.dataset.fallbackApplied === "true") return;
 
+    image.dataset.fallbackApplied = "true";
     image.src = fallbackImage;
   };
 
@@ -339,6 +390,7 @@ const Products = () => {
           <div className="products-section-heading">
             <div>
               <Eyebrow>OUR ELEVATOR RANGE</Eyebrow>
+
               <h2>
                 Explore Our
                 <span> Product Collection.</span>
@@ -376,6 +428,7 @@ const Products = () => {
             <span>
               Showing <strong>{filteredProducts.length}</strong> products
             </span>
+
             <span>MNC Elevator Solutions</span>
           </div>
 
@@ -414,8 +467,9 @@ const Products = () => {
                       <span>MNC ELEVATOR</span>
                     </div>
 
-                    <h3>{product.name}</h3>
-                    <p>{product.description}</p>
+                    <h3 style={{color:"white"}}>{product.name}</h3>
+
+                    <p style={{color:"white"}}>{product.description}</p>
 
                     <Link to={product.path} className="product-card-link">
                       View Details <FaArrowRight />
@@ -433,6 +487,7 @@ const Products = () => {
         <div className="products-container products-benefits-inner">
           <div className="products-benefits-title">
             <Eyebrow>THE MNC ADVANTAGE</Eyebrow>
+
             <h2>
               Why Choose
               <span> MNC ELEVATOR?</span>
@@ -463,8 +518,8 @@ const Products = () => {
         <div className="products-container products-featured-grid">
           <div className="products-featured-image">
             <img
-              src={fallbackImage}
-              alt="Passenger elevator interior"
+              src={`${IMAGE_BASE}/02-overview-images/goods-lift-overview.webp`}
+              alt="Goods lift installation"
               loading="lazy"
               onError={handleImageError}
             />
@@ -491,7 +546,10 @@ const Products = () => {
 
             <div className="products-featured-points">
               <div>
-                <span className="featured-point-icon"><FaUsers /></span>
+                <span className="featured-point-icon">
+                  <FaUsers />
+                </span>
+
                 <span>
                   <strong>Capacity</strong>
                   <small>0.5 ton to 3 ton</small>
@@ -499,7 +557,10 @@ const Products = () => {
               </div>
 
               <div>
-                <span className="featured-point-icon"><FaBolt /></span>
+                <span className="featured-point-icon">
+                  <FaBolt />
+                </span>
+
                 <span>
                   <strong>Type</strong>
                   <small>Machine Room</small>
@@ -507,7 +568,10 @@ const Products = () => {
               </div>
 
               <div>
-                <span className="featured-point-icon"><FaCogs /></span>
+                <span className="featured-point-icon">
+                  <FaCogs />
+                </span>
+
                 <span>
                   <strong>Speed</strong>
                   <small>1 mtr/sec</small>
@@ -515,7 +579,10 @@ const Products = () => {
               </div>
 
               <div>
-                <span className="featured-point-icon"><FaShieldAlt /></span>
+                <span className="featured-point-icon">
+                  <FaShieldAlt />
+                </span>
+
                 <span>
                   <strong>Listed Features</strong>
                   <small>ARD, Alarm Call, Fireman Switch</small>
@@ -538,10 +605,12 @@ const Products = () => {
         <div className="products-container">
           <div className="specialized-section-heading">
             <Eyebrow>DOORS AND ACCESSORIES</Eyebrow>
+
             <h2>
               Details That Complete
               <span> Your Lift.</span>
             </h2>
+
             <p>
               Explore door designs and elevator accessories listed in the
               MNC ELEVATOR brochure. Availability depends on the selected
@@ -564,11 +633,13 @@ const Products = () => {
                     loading="lazy"
                     onError={handleImageError}
                   />
+
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
                 <div className="specialized-lift-content">
                   <h4>{item.name}</h4>
+
                   <Link to="/contact">
                     Ask About This Option <FaArrowRight />
                   </Link>
@@ -592,11 +663,13 @@ const Products = () => {
                     loading="lazy"
                     onError={handleImageError}
                   />
+
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
                 <div className="specialized-lift-content">
                   <h4>{item.name}</h4>
+
                   <Link to="/contact">
                     Ask About This Option <FaArrowRight />
                   </Link>

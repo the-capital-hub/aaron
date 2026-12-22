@@ -602,12 +602,16 @@
 
 .products-featured-content h2 {
   margin: 12px 0;
-  color: var(--black);
+  color: white;
   font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 850;
   line-height: 1.12;
   letter-spacing: -1px;
 }
+.products-featured-content h3 {
+  color: white;
+}
+
 
 .products-featured-content > p {
   margin: 0;
@@ -1085,4 +1089,12 @@
   .specialized-section-heading h2 {
     font-size: 30px;
   }
+}
+/* Application Cards Text */
+.application-card h3,
+.application-card h4,
+.application-card p,
+.application-card .application-title,
+.application-card .application-name {
+  color: #ffffff !important;
 }

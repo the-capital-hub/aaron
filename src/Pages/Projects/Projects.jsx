@@ -359,7 +359,7 @@ const Projects = () => {
                 <div className="mnc-project-card-content">
 
                   <div>
-                    <h3>{project.name}</h3>
+                    <h3 style={{color:"white"}}>{project.name}</h3>
 
                     <p>
                       <FaMapMarkerAlt />
