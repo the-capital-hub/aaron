@@ -284,33 +284,45 @@
 
 /* FEATURES */
 
+/* AMC FEATURES SECTION */
 .mnc-detail-features {
   padding: 8px 0 44px;
   background: #ffffff;
 }
 
+/* FEATURES GRID */
 .mnc-detail-feature-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
+  align-items: stretch;
 }
 
+/* FEATURE CARD */
 .mnc-detail-feature-card {
+  min-width: 0;
   min-height: 120px;
+  height: 100%;
   padding: 12px 30px;
+  margin: 0;
   border: 1px solid #ededed;
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.055);
-  transition: 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
+/* CARD HOVER */
 .mnc-detail-feature-card:hover {
   transform: translateY(-4px);
   border-color: #ffbd70;
   box-shadow: 0 9px 19px rgba(0, 0, 0, 0.08);
 }
 
+/* FEATURE ICON */
 .mnc-detail-feature-icon {
   width: 46px;
   height: 43px;
@@ -324,13 +336,16 @@
   font-size: 25px;
 }
 
+/* FEATURE TITLE */
 .mnc-detail-feature-card h3 {
   margin: 0 0 4px;
   color: #111111;
   font-size: 14px;
   font-weight: 850;
+  line-height: 1.35;
 }
 
+/* FEATURE DESCRIPTION */
 .mnc-detail-feature-card p {
   margin: 0;
   color: #555555;
@@ -338,6 +353,29 @@
   line-height: 1.45;
 }
 
+/* TABLET */
+@media (max-width: 992px) {
+  .mnc-detail-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .mnc-detail-features {
+    padding: 8px 0 30px;
+  }
+
+  .mnc-detail-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mnc-detail-feature-card {
+    padding: 14px 18px;
+  }
+}
 /* PROCESS */
 
 .mnc-detail-process {
@@ -1046,4 +1084,24 @@
   .mnc-detail-highlights div {
     font-size: 12px;
   }
+}
+.mnc-detail-feature-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: start !important;
+}
+
+.mnc-detail-feature-grid > .mnc-detail-feature-card {
+  position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  transform: none !important;
+  align-self: start !important;
+}
+
+/* Remove staggered positioning */
+.mnc-detail-feature-grid > .mnc-detail-feature-card:nth-child(n) {
+  top: 0 !important;
+  margin-top: 0 !important;
+  transform: none !important;
 }
