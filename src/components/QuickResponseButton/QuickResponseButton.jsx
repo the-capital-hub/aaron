@@ -18,7 +18,7 @@ const QuickResponseButton = () => {
   const [isOpen, setIsOpen] = useState(false);
   const closeButtonRef = useRef(null);
 
-  const supportNumber = "917592056788";
+  const supportNumber = "919686878652";
 
   const emergencyMessage =
     "Hello MNC ELEVATOR, I am stuck inside an elevator and need immediate assistance. Please help me.";

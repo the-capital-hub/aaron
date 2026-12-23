@@ -344,7 +344,7 @@ const FAQ = () => {
                 </p>
 
                 <a
-                  href="https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20have%20a%20technical%20query."
+                  href="https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20have%20a%20technical%20query."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="aaron-faq-whatsapp"

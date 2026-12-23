@@ -207,7 +207,7 @@ const Services = () => {
                 Enquire Now <FaArrowRight />
               </Link>
 
-              <a href="#service-process" className="mnc-btn mnc-btn-outline">
+              <a href="/video/video2.mp4" className="mnc-btn mnc-btn-outline" target="_blanck">
                 <span className="mnc-play-icon">▶</span>
                 Our Service Process
               </a>

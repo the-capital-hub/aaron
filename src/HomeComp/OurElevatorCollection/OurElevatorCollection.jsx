@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./OurElevatorCollection.css";
 
-const PHONE = "917592056788";
+const PHONE = "919686878652";
 
 const products = [
   {

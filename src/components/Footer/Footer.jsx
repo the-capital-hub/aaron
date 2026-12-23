@@ -208,12 +208,12 @@ const Footer = () => {
                 </div>
 
                 <div className="af-contact-content">
-                  <a href="mailto:info@mncelevator.com">
+                  <Link to="mailto:info@mncelevator.com">
                     info@mncelevator.com
-                  </a>
-                  <a href="mailto:service@mncelevator.com">
+                  </Link>
+                  <Link to="mailto:service@mncelevator.com">
                     service@mncelevator.com
-                  </a>
+                  </Link>
                 </div>
               </div>
 

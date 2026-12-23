@@ -20,7 +20,7 @@ const products = [
     ],
     price: "₹40 to ₹45 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Single%20Car%20Elevator.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Single%20Car%20Elevator.",
   },
   {
     name: "MRL Heavy Twin Car Elevator",
@@ -38,7 +38,7 @@ const products = [
     ],
     price: "₹38 to ₹40 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Heavy%20Twin%20Car%20Elevator.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Heavy%20Twin%20Car%20Elevator.",
   },
   {
     name: "MRL Stealth Luxury Car Elevator",
@@ -56,7 +56,7 @@ const products = [
     ],
     price: "₹42 to ₹44 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Stealth%20Luxury%20Car%20Elevator.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20MRL%20Stealth%20Luxury%20Car%20Elevator.",
   },
   {
     name: "Small Stainless Kitchen Lift",
@@ -74,7 +74,7 @@ const products = [
     ],
     price: "₹4 to ₹5 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Small%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Small%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Medium Stainless Kitchen Lift",
@@ -92,7 +92,7 @@ const products = [
     ],
     price: "₹5 to ₹6 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Medium%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Medium%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Heavy Duty Stainless Kitchen Lift",
@@ -110,7 +110,7 @@ const products = [
     ],
     price: "₹7 to ₹8 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Stainless%20Kitchen%20Lift.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Stainless%20Kitchen%20Lift.",
   },
   {
     name: "Stretcher and Bed Hospital Elevator",
@@ -128,7 +128,7 @@ const products = [
     ],
     price: "₹12 to ₹24 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Stretcher%20and%20Bed%20Hospital%20Elevator.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Stretcher%20and%20Bed%20Hospital%20Elevator.",
   },
   {
     name: "Heavy Duty Industrial Freight Elevator",
@@ -146,7 +146,7 @@ const products = [
     ],
     price: "₹9.5 to ₹25 L*",
     whatsapp:
-      "https://wa.me/917592056788?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Industrial%20Freight%20Elevator.",
+      "https://wa.me/919686878652?text=Hello%20MNC%20ELEVATOR%2C%20I%20would%20like%20a%20price%20quote%20for%20the%20Heavy%20Duty%20Industrial%20Freight%20Elevator.",
   },
 ];
 

@@ -4,7 +4,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import "./WhatsAppButton.css";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "917592056788";
+  const phoneNumber = "919686878652";
 
   const message = encodeURIComponent(
     "Hello MNC ELEVATOR, I want to know more about your elevator solutions."

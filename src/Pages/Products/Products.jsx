@@ -467,9 +467,9 @@ const Products = () => {
                       <span>MNC ELEVATOR</span>
                     </div>
 
-                    <h3 style={{color:"white"}}>{product.name}</h3>
+                    <h3 >{product.name}</h3>
 
-                    <p style={{color:"white"}}>{product.description}</p>
+                    <p >{product.description}</p>
 
                     <Link to={product.path} className="product-card-link">
                       View Details <FaArrowRight />

@@ -199,7 +199,7 @@ const Projects = () => {
         <div className="mnc-projects-container mnc-projects-hero-content">
 
           <div className="mnc-projects-eyebrow">
-            <span />
+            
             OUR PROJECTS
           </div>
 
@@ -225,7 +225,7 @@ const Projects = () => {
           </div>
 
           <div className="mnc-hero-bottom-label">
-            <span className="mnc-hero-line" />
+            
             ENGINEERING ELEVATION. BUILDING CONFIDENCE.
           </div>
 
