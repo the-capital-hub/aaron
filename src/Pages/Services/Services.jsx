@@ -337,7 +337,7 @@ const Services = () => {
             </div>
           </div>
 
-          <div className="mnc-service-faq">
+          {/* <div className="mnc-service-faq">
             <Eyebrow>COMMON QUESTIONS</Eyebrow>
             <h2>Frequently Asked Questions</h2>
 
@@ -369,7 +369,7 @@ const Services = () => {
                 );
               })}
             </div>
-          </div>
+          </div> */}
 
         </div>
       </section>

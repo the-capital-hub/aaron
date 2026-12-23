@@ -227,6 +227,7 @@
     color 0.35s ease,
     background 0.35s ease,
     transform 0.4s ease;
+    display: none;
 }
 
 .os-card:hover .os-icon {

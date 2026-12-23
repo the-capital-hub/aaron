@@ -367,8 +367,14 @@ const Projects = () => {
                     </p>
                   </div>
 
-                  <span className="mnc-project-card-arrow">
-                    <FaArrowRight />
+                  <Link to='/contact' className="mnc-project-card-arrow">
+                   <FaArrowRight />
+
+                  </Link>
+
+                  <span>
+                   
+                    
                   </span>
 
                 </div>

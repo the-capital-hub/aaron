@@ -106,7 +106,7 @@ const Hero = () => {
             </Link>
 
             <a
-              href="/videos/hero-elevator.mp4"
+              href="/video/video2.mp4"
               target="_blank"
               rel="noopener noreferrer"
               className="aaron-btn-outline"

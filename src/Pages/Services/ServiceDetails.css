@@ -285,7 +285,7 @@
 /* FEATURES */
 
 .mnc-detail-features {
-  padding: 8px 0 24px;
+  padding: 8px 0 44px;
   background: #ffffff;
 }
 
@@ -297,7 +297,7 @@
 
 .mnc-detail-feature-card {
   min-height: 120px;
-  padding: 12px 14px;
+  padding: 12px 30px;
   border: 1px solid #ededed;
   border-radius: 12px;
   background: #ffffff;

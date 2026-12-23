@@ -386,7 +386,7 @@ const FAQ = () => {
                 </p>
 
                 <a
-                  href="#contact"
+                  href="contact"
                   className="aaron-faq-contact-link"
                 >
                   Contact Our Team

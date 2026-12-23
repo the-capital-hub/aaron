@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import "./ElevatorShowcase.css";
 import Eyebrow from "../../components/Eyebrow/Eyebrow";
 
-const VIDEO_URL = "/videos/mnc-elevator-showcase.mp4";
+const VIDEO_URL = "/video/video2.mp4";
 const POSTER_URL = "/images/elevator-video-poster.webp";
 
 const ElevatorShowcase = () => {

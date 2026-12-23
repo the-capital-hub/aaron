@@ -203,7 +203,7 @@ const OurProjects = () => {
                       <span className="op-divider" />
 
                       <a
-                        href="#contact"
+                        href="/contact"
                         className="op-view-button"
                         aria-label={`Discuss ${project.title}`}
                       >
@@ -231,7 +231,7 @@ const OurProjects = () => {
         <div className="op-bottom">
           <span className="op-bottom-line" />
 
-          <a href="#contact" className="op-all-button">
+          <a href="/contact" className="op-all-button">
             Discuss Your Project
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>

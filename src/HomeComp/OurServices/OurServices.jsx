@@ -156,7 +156,7 @@ const OurServices = () => {
                     <p>{service.description}</p>
 
                     <a
-                      href="#contact"
+                      href="contact"
                       className="os-button"
                       aria-label={`Explore ${service.title}`}
                     >

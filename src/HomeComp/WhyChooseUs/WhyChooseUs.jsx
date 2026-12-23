@@ -211,7 +211,7 @@ const WhyChooseUs = () => {
               })}
             </div>
 
-            <a href="#services" className="why-button">
+            <a href="/services" className="why-button">
               <span>Explore Our Services</span>
 
               <span className="why-button-icon" aria-hidden="true">
