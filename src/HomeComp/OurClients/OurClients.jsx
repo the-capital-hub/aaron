@@ -5,58 +5,54 @@ import "./OurClients.css";
 const clientRows = [
   [
     {
-      name: "The Rameshwaram Cafe",
-      logo: "/assets/images/clients/rameshwaram-cafe.webp",
+      name: "Altius Hospitals",
+      logo: "/assets/images/clients/01_Altius_Hospitals.png",
     },
     {
-      name: "State Bank of India",
-      logo: "/assets/images/clients/sbi.webp",
+      name: "Sukino",
+      logo: "/assets/images/clients/02_Sukino.png",
     },
     {
-      name: "City Union Bank",
-      logo: "/assets/images/clients/city-union-bank.webp",
+      name: "Zepto",
+      logo: "/assets/images/clients/03_Zepto.png",
     },
     {
-      name: "IDFC FIRST Bank",
-      logo: "/assets/images/clients/idfc-first.webp",
+      name: "Kaveri Super Station",
+      logo: "/assets/images/clients/04_Kaveri_Super_Station.png",
     },
     {
-      name: "ZUDIO",
-      logo: "/assets/images/clients/zudio.webp",
+      name: "Shree Narayana Kids School",
+      logo: "/assets/images/clients/05_Shree_Narayana_Kids_School.png",
     },
     {
-      name: "TRENDS",
-      logo: "/assets/images/clients/trends.webp",
-    },
-    {
-      name: "Skyline Builders",
-      logo: "/assets/images/clients/skyline-builders.webp",
+      name: "OYUM",
+      logo: "/assets/images/clients/06_OYUM.png",
     },
   ],
   [
     {
-      name: "Indel Money",
-      logo: "/assets/images/clients/indel-money.webp",
+      name: "FAD House",
+      logo: "/assets/images/clients/07_FAD_House.png",
     },
     {
-      name: "Creo Homes",
-      logo: "/assets/images/clients/creo-homes.webp",
+      name: "BIBA",
+      logo: "/assets/images/clients/08_BIBA.png",
     },
     {
-      name: "Breadworld",
-      logo: "/assets/images/clients/breadworld.webp",
+      name: "Palladium Hotels & Resorts",
+      logo: "/assets/images/clients/09_Palladium_Hotels_and_Resorts.png",
     },
     {
-      name: "Silpi Architects",
-      logo: "/assets/images/clients/silpi-architects.webp",
+      name: "365 Spaces",
+      logo: "/assets/images/clients/10_365_Spaces.png",
     },
     {
-      name: "SAN Builders",
-      logo: "/assets/images/clients/san-builders.webp",
+      name: "Pooja Appliances",
+      logo: "/assets/images/clients/11_Pooja_Appliances.png",
     },
     {
-      name: "CMI Public School",
-      logo: "/assets/images/clients/cmi-public-school.webp",
+      name: "VSM",
+      logo: "/assets/images/clients/12_VSM.png",
     },
   ],
 ];
@@ -84,7 +80,7 @@ const industries = [
   },
 ];
 
-// Client logo card
+// CLIENT LOGO CARD
 const ClientCard = ({ client }) => {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -110,7 +106,7 @@ const ClientCard = ({ client }) => {
   );
 };
 
-// Infinite marquee
+// INFINITE MARQUEE
 const ClientMarquee = ({ clients, reverse = false }) => {
   return (
     <div
@@ -145,7 +141,7 @@ const ClientMarquee = ({ clients, reverse = false }) => {
 const OurClients = () => {
   const [visible, setVisible] = useState(false);
 
-  // Scroll reveal with fallback
+  // SCROLL REVEAL
   useEffect(() => {
     const section = document.getElementById("our-clients");
 
@@ -188,7 +184,7 @@ const OurClients = () => {
       }`}
       aria-labelledby="aoc-title"
     >
-      {/* Background decorations */}
+      {/* BACKGROUND DECORATIONS */}
       <div
         className="aoc-background-glow"
         aria-hidden="true"
@@ -210,14 +206,14 @@ const OurClients = () => {
 
       <div className="aoc-container">
 
-        {/* Section heading */}
+        {/* SECTION HEADING */}
         <div className="aoc-heading aoc-reveal">
           <span className="aoc-eyebrow">
             <span
               className="aoc-eyebrow-dot"
               aria-hidden="true"
             />
-            TRUSTED PARTNERS
+            OUR ESTEEMED CLIENTS
           </span>
 
           <h2 id="aoc-title">
@@ -233,7 +229,7 @@ const OurClients = () => {
           </p>
         </div>
 
-        {/* Client logo rows */}
+        {/* CLIENT LOGO ROWS */}
         <div className="aoc-rows aoc-reveal aoc-delay-one">
           <ClientMarquee clients={clientRows[0]} />
 
@@ -243,7 +239,7 @@ const OurClients = () => {
           />
         </div>
 
-        {/* Industries strip */}
+        {/* INDUSTRIES STRIP */}
         <div className="aoc-industry-strip aoc-reveal aoc-delay-two">
           <div className="aoc-industry-heading">
             <span
@@ -278,7 +274,7 @@ const OurClients = () => {
           </div>
         </div>
 
-        {/* Decorative bottom line */}
+        {/* DECORATIVE BOTTOM LINE */}
         <div
           className="aoc-bottom-line aoc-reveal aoc-delay-three"
           aria-hidden="true"

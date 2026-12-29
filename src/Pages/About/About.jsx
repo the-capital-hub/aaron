@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -145,6 +144,96 @@ const partners = [
   },
 ];
 
+/* CLIENT LOGOS */
+
+const clients = [
+  {
+    name: "Altius Hospitals",
+    image: "/assets/images/clients/01_Altius_Hospitals.png",
+  },
+  {
+    name: "Sukino",
+    image: "/assets/images/clients/02_Sukino.png",
+  },
+  {
+    name: "Zepto",
+    image: "/assets/images/clients/03_Zepto.png",
+  },
+  {
+    name: "Kaveri Super Station",
+    image: "/assets/images/clients/04_Kaveri_Super_Station.png",
+  },
+  {
+    name: "Shree Narayana Kids School",
+    image: "/assets/images/clients/05_Shree_Narayana_Kids_School.png",
+  },
+  {
+    name: "OYUM",
+    image: "/assets/images/clients/06_OYUM.png",
+  },
+  {
+    name: "FAD House",
+    image: "/assets/images/clients/07_FAD_House.png",
+  },
+  {
+    name: "BIBA",
+    image: "/assets/images/clients/08_BIBA.png",
+  },
+  {
+    name: "Palladium Hotels & Resorts",
+    image: "/assets/images/clients/09_Palladium_Hotels_and_Resorts.png",
+  },
+  {
+    name: "365 Spaces",
+    image: "/assets/images/clients/10_365_Spaces.png",
+  },
+  {
+    name: "Pooja Appliances",
+    image: "/assets/images/clients/11_Pooja_Appliances.png",
+  },
+  {
+    name: "VSM",
+    image: "/assets/images/clients/12_VSM.png",
+  },
+];
+
+const clientRows = [
+  clients.slice(0, 6),
+  clients.slice(6, 12),
+];
+
+/* REUSABLE CLIENT MARQUEE */
+
+const AboutClientMarquee = ({ items, reverse = false }) => (
+  <div className="about-client-marquee">
+    <div
+      className={`about-client-track${
+        reverse ? " about-client-track-reverse" : ""
+      }`}
+    >
+      {[0, 1].map((copy) => (
+        <div
+          className="about-client-marquee-group"
+          key={copy}
+          aria-hidden={copy === 1 ? "true" : undefined}
+        >
+          {items.map((client) => (
+            <div className="about-client-card" key={client.name}>
+              <img
+                src={client.image}
+                alt={copy === 0 ? client.name : ""}
+                title={client.name}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const AboutUs = () => {
   const pageRef = useRef(null);
 
@@ -199,6 +288,7 @@ const AboutUs = () => {
         <div className="about-hero-image">
           <img src="/images/home/elevator-poster.png" alt="MNC Elevator" />
         </div>
+
         <div className="about-hero-shade" />
 
         <div className="about-container about-hero-container">
@@ -234,6 +324,7 @@ const AboutUs = () => {
               alt="Mr. Chandrashekhara MN"
             />
           </div>
+
           <div className="about-director-name">
             <strong>MR. CHANDRASHEKHARA MN</strong>
             <span>DIRECTOR</span>
@@ -242,8 +333,10 @@ const AboutUs = () => {
 
         <div className="about-director-message about-reveal">
           <Eyebrow>DIRECTOR’S MESSAGE</Eyebrow>
+
           <div className="about-quote">
             <span className="about-quote-mark">“</span>
+
             <p>
               We’re doing something different, and we'd like to explain
               how. Our journey in elevators now reaches records in
@@ -253,18 +346,21 @@ const AboutUs = () => {
               service. We want MNC ELEVATOR to remain accessible to
               all, regardless of where they live or what they can afford.
             </p>
+
             <span className="about-quote-end">”</span>
           </div>
         </div>
 
         <div className="about-company-content about-reveal">
           <Eyebrow>A COMMITMENT TO QUALITY AND SERVICE</Eyebrow>
+
           <p>
             MNC ELEVATOR has enormous experience and vast technical
             knowledge in all aspects of elevator manufacturing and
             project management. This has ensured execution from
             manufacturing, project erection and commissioning.
           </p>
+
           <p>
             We have completed numerous installations in residential
             apartments and houses, commercial spaces, hospitals,
@@ -281,6 +377,7 @@ const AboutUs = () => {
           <div className="about-side-heading">
             <Eyebrow>OUR CORE</Eyebrow>
             <h2>CAPABILITIES</h2>
+
             <p>
               End to end elevator solutions with a focus on quality,
               safety and reliable execution.
@@ -290,8 +387,12 @@ const AboutUs = () => {
           <div className="about-capabilities-grid">
             {capabilities.map((item) => {
               const Icon = item.icon;
+
               return (
-                <article className="about-capability-card about-reveal" key={item.title}>
+                <article
+                  className="about-capability-card about-reveal"
+                  key={item.title}
+                >
                   <Icon />
                   <h3>{item.title}</h3>
                   <h3>{item.sub}</h3>
@@ -307,6 +408,7 @@ const AboutUs = () => {
         <div className="about-side-heading">
           <Eyebrow>OUR ELEVATOR</Eyebrow>
           <h2>SOLUTIONS</h2>
+
           <p>
             A wide range of elevator solutions for different
             building requirements.
@@ -316,9 +418,15 @@ const AboutUs = () => {
         <div className="about-solutions-grid">
           {solutions.map((item) => {
             const Icon = item.icon;
+
             return (
-              <a className="about-solution-card about-reveal" href="/products" key={item.title}>
+              <a
+                className="about-solution-card about-reveal"
+                href="/products"
+                key={item.title}
+              >
                 <img src={item.image} alt={item.title} loading="lazy" />
+
                 <div className="about-solution-caption">
                   <Icon />
                   <h3>{item.title}</h3>
@@ -336,6 +444,7 @@ const AboutUs = () => {
             <Eyebrow>WHY MNC</Eyebrow>
             <h2>ELEVATOR</h2>
           </div>
+
           <div className="about-reasons-grid">
             {reasons.map((reason) => (
               <div className="about-reason about-reveal" key={reason}>
@@ -352,6 +461,7 @@ const AboutUs = () => {
         <div className="about-side-heading">
           <Eyebrow>INDUSTRIES</Eyebrow>
           <h2>WE SERVE</h2>
+
           <p>
             MNC ELEVATOR has completed installations across
             different sectors.
@@ -361,11 +471,17 @@ const AboutUs = () => {
         <div className="about-industries-grid">
           {industries.map((item) => {
             const Icon = item.icon;
+
             return (
-              <article className="about-industry-card about-reveal" key={item.title}>
+              <article
+                className="about-industry-card about-reveal"
+                key={item.title}
+              >
                 <img src={item.image} alt={item.title} loading="lazy" />
+
                 <div className="about-industry-overlay">
                   <Icon />
+
                   <div>
                     <h3>{item.title}</h3>
                     <span>{item.sub}</span>
@@ -383,6 +499,7 @@ const AboutUs = () => {
           <div className="about-side-heading">
             <Eyebrow>QUALITY, SAFETY</Eyebrow>
             <h2>SERVICE</h2>
+
             <p>
               We are very concerned about the safety, quality of
               equipment, workmanship and services towards our clients.
@@ -392,9 +509,14 @@ const AboutUs = () => {
           <div className="about-quality-grid">
             {quality.map((item) => {
               const Icon = item.icon;
+
               return (
-                <article className="about-quality-card about-reveal" key={item.title}>
+                <article
+                  className="about-quality-card about-reveal"
+                  key={item.title}
+                >
                   <Icon />
+
                   <div>
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
@@ -407,47 +529,53 @@ const AboutUs = () => {
       </section>
 
       {/* GLOBAL PARTNERS */}
-      
-<section className="about-partners">
-  <div className="about-container about-partners-layout">
-    <div className="about-partners-heading">
-      <Eyebrow>GLOBAL</Eyebrow>
-      <h2>TECHNOLOGY PARTNERS</h2>
-    </div>
-
-    <div className="about-partners-list">
-      {partners.map((partner) => (
-        <div
-          className="about-partner-item"
-          key={partner.name}
-        >
-          <img
-            src={partner.image}
-            alt={partner.name}
-            loading="lazy"
-          />
+      <section className="about-partners">
+        <div className="about-container about-partners-layout">
+          <div className="about-partners-heading">
+            <Eyebrow>GLOBAL</Eyebrow>
+            <h2>TECHNOLOGY PARTNERS</h2>
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
+      {/* CLIENT LOGOS MARQUEE */}
+      <section className="about-clients">
+        <div className="about-container">
+          
+
+          <div className="about-client-rows about-reveal">
+            <AboutClientMarquee items={clientRows[0]} />
+
+            <AboutClientMarquee
+              items={clientRows[1]}
+              reverse
+            />
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="about-final-cta">
         <div className="about-final-image">
-          <img src="/images/home/elevator-poster.png" alt="" loading="lazy" />
+          <img
+            src="/images/home/elevator-poster.png"
+            alt=""
+            loading="lazy"
+          />
         </div>
+
         <div className="about-final-overlay" />
 
         <div className="about-container about-final-content">
           <div className="about-final-copy">
             <h2>We’re Available for Everyone</h2>
+
             <p>
               Get in touch with MNC ELEVATOR for your elevator
               requirements, from planning to commissioning.
             </p>
           </div>
+
           <a href="/contact" className="about-primary-btn">
             CONTACT US <FaArrowRight />
           </a>

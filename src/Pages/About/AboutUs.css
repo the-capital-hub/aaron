@@ -999,3 +999,152 @@
     scroll-behavior: auto !important;
   }
 }
+/* CLIENT LOGO MARQUEE */
+
+.about-clients {
+  width: 100%;
+  padding: 30px 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.about-clients-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.about-clients-heading h2 {
+  color: #111111;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+.about-clients-heading h2 span {
+  color: #ff9417;
+}
+
+.about-client-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.about-client-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-client-track {
+  display: flex;
+  width: max-content;
+  animation: aboutClientScroll 36s linear infinite;
+  will-change: transform;
+}
+
+.about-client-track-reverse {
+  animation-direction: reverse;
+}
+
+.about-client-marquee:hover .about-client-track {
+  animation-play-state: paused;
+}
+
+.about-client-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 15px;
+  padding-right: 15px;
+}
+
+.about-client-card {
+  width: 170px;
+  height: 85px;
+  flex: 0 0 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.about-client-card:hover {
+  border-color: #ff9417;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-client-card img {
+  width: 100%;
+  height: 100%;
+  max-width: 140px;
+  max-height: 55px;
+  object-fit: contain;
+  object-position: center;
+}
+
+@keyframes aboutClientScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-clients {
+    padding: 25px 0;
+  }
+
+  .about-client-card {
+    width: 145px;
+    height: 78px;
+    flex-basis: 145px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-clients-heading h2 {
+    font-size: 23px;
+  }
+
+  .about-client-card {
+    width: 125px;
+    height: 70px;
+    flex-basis: 125px;
+    padding: 9px;
+  }
+
+  .about-client-card img {
+    max-width: 105px;
+    max-height: 45px;
+  }
+
+  .about-client-track {
+    animation-duration: 30s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-client-track {
+    animation: none;
+    transform: none;
+  }
+
+  .about-client-marquee {
+    overflow-x: auto;
+  }
+
+  .about-client-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}

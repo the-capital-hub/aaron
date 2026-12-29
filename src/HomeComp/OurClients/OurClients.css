@@ -296,8 +296,8 @@
 
   object-fit: contain;
 
-  filter: grayscale(100%);
-  opacity: 0.78;
+  
+  /* opacity: 0.78; */
 
   transition:
     filter 0.35s ease,
